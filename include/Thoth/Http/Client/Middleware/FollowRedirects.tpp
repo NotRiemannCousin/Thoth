@@ -8,7 +8,7 @@ namespace Thoth::Http::details_ {
 
         const auto authA{ a.GetAuthority() }, authB{ b.GetAuthority() };
         if (!authA || !authB) return false;
-        if (authA->GetHostString() != authB->GetHostString()) return false;
+        if (authA->host != authB->host) return false;
 
         const auto portA{ authA->port.or_else([&] { return GetDefaultPort(schemeA); }) };
         const auto portB{ authB->port.or_else([&] { return GetDefaultPort(schemeB); }) };
@@ -47,7 +47,7 @@ namespace Thoth::Http {
                 }
                 current.url = std::move(*newUrl);
                 if (const auto authority{ current.url.GetAuthority() })
-                    current.headers.Host().Set(authority->GetHostString());
+                    current.headers.Host().Set(std::format("{}", authority->host));
             }
         };
     }

@@ -185,7 +185,7 @@ TEST_F(UrlTest, Copy_ShortUrl_PreservesAllViews) {
     EXPECT_EQ(copy.GetScheme(), "https");
     ASSERT_TRUE(copy.GetAuthority());
     EXPECT_EQ(copy.GetAuthority()->userinfo, "u:p");
-    EXPECT_EQ(copy.GetAuthority()->GetHostString(), "example.com");
+    EXPECT_EQ(copy.GetAuthority()->host, "example.com");
     ASSERT_TRUE(copy.GetAuthority()->port);
     EXPECT_EQ(*copy.GetAuthority()->port, 8443u);
     EXPECT_EQ(copy.GetPath(), "/a");
@@ -205,7 +205,7 @@ TEST_F(UrlTest, Copy_LongUrl_Heap_PreservesAllViews) {
     EXPECT_EQ(copy.GetScheme(), "https");
     ASSERT_TRUE(copy.GetAuthority());
     EXPECT_EQ(copy.GetAuthority()->userinfo, "user:password");
-    EXPECT_EQ(copy.GetAuthority()->GetHostString(), "very-long-hostname.example.com");
+    EXPECT_EQ(copy.GetAuthority()->host, "very-long-hostname.example.com");
     ASSERT_TRUE(copy.GetAuthority()->port);
     EXPECT_EQ(*copy.GetAuthority()->port, 9443u);
     EXPECT_EQ(copy.GetPath(), "/a/long/path/that/forces/a/heap/allocation");
@@ -220,7 +220,7 @@ TEST_F(UrlTest, Move_ShortUrl_PreservesAllViews) {
     Url moved{ std::move(*parsed) };
     EXPECT_EQ(moved.GetScheme(), "https");
     ASSERT_TRUE(moved.GetAuthority());
-    EXPECT_EQ(moved.GetAuthority()->GetHostString(), "example.com");
+    EXPECT_EQ(moved.GetAuthority()->host, "example.com");
     EXPECT_EQ(moved.GetPath(), "/sso/path");
     EXPECT_EQ(moved.GetQuery(), "q=1");
     EXPECT_EQ(moved.GetFragment(), "frag");
@@ -237,7 +237,7 @@ TEST_F(UrlTest, Move_LongUrl_Heap_PreservesAllViews) {
     Url moved{ std::move(*parsed) };
     EXPECT_EQ(moved.GetScheme(), "https");
     ASSERT_TRUE(moved.GetAuthority());
-    EXPECT_EQ(moved.GetAuthority()->GetHostString(), "very-long-hostname.example.com");
+    EXPECT_EQ(moved.GetAuthority()->host, "very-long-hostname.example.com");
     EXPECT_EQ(moved.GetPath(), "/a/long/path/that/forces/a/heap/allocation");
     EXPECT_EQ(moved.GetQuery(), "query=with-many-values");
     EXPECT_EQ(moved.GetFragment(), "fragment");
@@ -250,7 +250,7 @@ TEST_F(UrlTest, Copy_SsoUrl_PreservesViews) {
     const Url copy{ *parsed };
     EXPECT_EQ(copy.GetScheme(), "http");
     ASSERT_TRUE(copy.GetAuthority());
-    EXPECT_EQ(copy.GetAuthority()->GetHostString(), "a");
+    EXPECT_EQ(copy.GetAuthority()->host, "a");
     EXPECT_TRUE(copy.GetPath().empty());
     EXPECT_TRUE(copy.GetQuery().empty());
     EXPECT_TRUE(copy.GetFragment().empty());
@@ -263,7 +263,7 @@ TEST_F(UrlTest, Move_SsoUrl_PreservesViews) {
     Url moved{ std::move(*parsed) };
     EXPECT_EQ(moved.GetScheme(), "http");
     ASSERT_TRUE(moved.GetAuthority());
-    EXPECT_EQ(moved.GetAuthority()->GetHostString(), "a");
+    EXPECT_EQ(moved.GetAuthority()->host, "a");
     EXPECT_TRUE(moved.GetPath().empty());
     EXPECT_TRUE(moved.GetQuery().empty());
     EXPECT_TRUE(moved.GetFragment().empty());
@@ -277,7 +277,7 @@ TEST_F(UrlTest, MoveAssignment_ExistingTarget_PreservesMovedViews) {
     *target = std::move(*source);
     EXPECT_EQ(target->GetScheme(), "https");
     ASSERT_TRUE(target->GetAuthority());
-    EXPECT_EQ(target->GetAuthority()->GetHostString(), "source.example.com");
+    EXPECT_EQ(target->GetAuthority()->host, "source.example.com");
     EXPECT_EQ(target->GetPath(), "/source/path");
     EXPECT_EQ(target->GetQuery(), "q=source");
     EXPECT_EQ(target->GetFragment(), "source");
@@ -291,7 +291,7 @@ TEST_F(UrlTest, CopyAssignment_ExistingTarget_PreservesCopiedViews) {
     *target = *source;
     EXPECT_EQ(target->GetScheme(), "https");
     ASSERT_TRUE(target->GetAuthority());
-    EXPECT_EQ(target->GetAuthority()->GetHostString(), "source.example.com");
+    EXPECT_EQ(target->GetAuthority()->host, "source.example.com");
     EXPECT_EQ(target->GetPath(), "/source/path");
     EXPECT_EQ(target->GetQuery(), "q=source");
     EXPECT_EQ(target->GetFragment(), "source");
@@ -309,7 +309,7 @@ TEST_F(UrlTest, CopyAccessors_ReturnIndependentValues) {
     const auto authority{ parsed->CopyAuthority() };
     ASSERT_TRUE(authority);
     EXPECT_EQ(authority->userinfo, "user");
-    EXPECT_EQ(authority->GetHostString(), "example.com");
+    EXPECT_EQ(authority->host, "example.com");
     ASSERT_TRUE(authority->port);
     EXPECT_EQ(*authority->port, 8443u);
 }
@@ -319,7 +319,7 @@ TEST_F(UrlTest, Parse_Ipv4Host_ExtractsAddress) {
     ASSERT_TRUE(parsed);
     const auto authority{ parsed->GetAuthority() };
     ASSERT_TRUE(authority);
-    EXPECT_EQ(authority->GetHostString(), "192.0.2.1");
+    EXPECT_EQ(authority->host, "192.0.2.1");
 }
 
 TEST_F(UrlTest, Parse_Ipv6Host_ExtractsAddress) {
@@ -327,7 +327,7 @@ TEST_F(UrlTest, Parse_Ipv6Host_ExtractsAddress) {
     ASSERT_TRUE(parsed);
     const auto authority{ parsed->GetAuthority() };
     ASSERT_TRUE(authority);
-    EXPECT_EQ(authority->GetHostString(), "2001:db8::1");
+    EXPECT_EQ(authority->host, "2001:db8::1");
 }
 
 TEST_F(UrlTest, GetUrlWithoutFragment_EmptyFragment_RemovesDelimiter) {
@@ -358,7 +358,7 @@ TEST_F(UrlTest, Parse_Host_IsExtracted) {
     ASSERT_TRUE(r);
     const auto auth{ r->GetAuthority() };
     ASSERT_TRUE(auth);
-    EXPECT_EQ(auth->GetHostString(), "example.com");
+    EXPECT_EQ(auth->host, "example.com");
 }
 
 TEST_F(UrlTest, Parse_Path_IsExtracted) {
@@ -388,7 +388,7 @@ TEST_F(UrlTest, Parse_Ipv6Host_WithPort_PreservesAuthority) {
 
     const auto authority{ r->GetAuthority() };
     ASSERT_TRUE(authority);
-    EXPECT_EQ(authority->GetHostString(), "2001:db8::1");
+    EXPECT_EQ(authority->host, "2001:db8::1");
     ASSERT_TRUE(authority->port);
     EXPECT_EQ(*authority->port, 8080u);
     EXPECT_EQ(r->GetUrlWithoutFragment(), "http://[2001:db8::1]:8080/resource");

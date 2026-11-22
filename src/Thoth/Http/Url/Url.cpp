@@ -113,25 +113,6 @@ namespace {
         r.path = rest;
         return r;
     }
-} // anonymous namespace
-
-
-std::string Thoth::Http::Authority::GetHostString() const {
-    using Hermes::IpAddress;
-
-    return std::visit(Hermes::Utils::Overloaded{
-        [](string    str){ return std::move(str); },
-        [](IpAddress ip ){ return std::format("{}", ip); }
-    }, host);
-}
-
-std::string Thoth::Http::AuthorityView::GetHostString() const {
-    using Hermes::IpAddress;
-
-    return std::visit(Hermes::Utils::Overloaded{
-        [](string_view str){ return std::string{ str }; },
-        [](IpAddress   ip ){ return std::format("{}", ip); }
-    }, host);
 }
 
 std::optional<std::uint16_t> Thoth::Http::GetDefaultPort(const std::string_view scheme) noexcept {
@@ -568,14 +549,7 @@ std::expected<Url, Thoth::ThothError> Url::Resolve(std::string_view reference) c
     std::string s;
     if (!auth->userinfo.empty()) { s += auth->userinfo; s += '@'; }
 
-    // URL authority requer brackets em IPv6 (RFC 3986 §3.2.2: IP-literal = "[" IPv6address "]")
-    // Não usar GetHostString() aqui — ele omite os brackets intencionalmente para uso em SNI/DNS.
-    s += std::visit([]<class T>(T host) -> std::string {
-        if constexpr (std::same_as<T, std::string_view>)
-            return std::string{ host };
-        else
-            return std::format("{:b}", host); // :b = com brackets
-    }, auth->host);
+    std::format_to(std::back_inserter(s), "{:b}", auth->host);
 
     if (auth->port) { s += ':'; s += std::to_string(*auth->port); }
     return s;

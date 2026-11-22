@@ -5,8 +5,6 @@
 #include <variant>
 #include <vector>
 
-#include <exec/task.hpp>
-
 #include <Thoth/Http/Request/Request.hpp>
 #include <Thoth/Http/Request/RequestHead.hpp>
 #include <Thoth/Http/_base/BodyIo/_base/_pch.hpp>
@@ -59,12 +57,12 @@ namespace Thoth::Http {
         //! with the mapped status and closes, the body dies with its own RAII.
         template<IncomingBodyConcept Body, class F>
             requires RequestBodyFactoryConcept<F, Body>
-        exec::task<Body> ReadAs(F&& factory);
+        stdexec::task<Body> ReadAs(F&& factory);
 
         //! @brief `ReadAs` with the stock factory (a default constructed body), already assembled into the typed
         //! @ref Request the route callbacks take. The head is copied in, the callback owns its request.
         template<MethodConcept Method, IncomingBodyConcept Body>
-        exec::task<Request<Method, Body>> ReadRequest();
+        stdexec::task<Request<Method, Body>> ReadRequest();
 
 
         [[nodiscard]] bool HasBody() const noexcept;
@@ -82,7 +80,7 @@ namespace Thoth::Http {
     //! into the same shape, a `ConnectionErrorEnum` inside means the socket itself died mid-read and there is
     //! nobody left to answer.
     template<CommonSocketConcept Socket>
-    exec::task<Exchange<Socket>> ReceiveHead(ReadContext<Socket>& context, const HostPolicy& hosts);
+    stdexec::task<Exchange<Socket>> ReceiveHead(ReadContext<Socket>& context, const HostPolicy& hosts);
 }
 
 #include <Thoth/Http/Server/Definitions.tpp>

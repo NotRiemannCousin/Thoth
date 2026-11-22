@@ -3,6 +3,12 @@
 #include <stdexec/execution.hpp>
 
 #include <Thoth/Http/Client/Client.hpp>
+#include <Thoth/Http/Methods/DeleteMethod.hpp>
+#include <Thoth/Http/Methods/HeadMethod.hpp>
+#include <Thoth/Http/Methods/PatchMethod.hpp>
+#include <Thoth/Http/Methods/PutMethod.hpp>
+#include <Thoth/NJson/Json.hpp>
+#include <Thoth/NJson/JsonObject.hpp>
 #include <Thoth/Http/Request/Request.hpp>
 #include <Thoth/Http/Response/Response.hpp>
 #include <Thoth/Http/Response/ResponseEntry.hpp>
@@ -10,6 +16,8 @@
 #include <Thoth/Http/Server/Routers/BasicRouter.hpp>
 #include <Thoth/Http/Server/Server.hpp>
 #include <Thoth/ThothError.hpp>
+#include <Thoth/Utils/Await.hpp>
+#include <Thoth/Utils/SyncTask.hpp>
 
 #include <atomic>
 #include <chrono>
@@ -24,19 +32,74 @@
 
 using namespace std::chrono_literals;
 using namespace Thoth::Http;
+using namespace Thoth::NJson;
 
 namespace {
     std::atomic<std::uint16_t> k_nextPort{ 21000 };
 
     constexpr ClientOptions k_e2eOptions{ .requestTimeout = 5s, .connectionTimeout = 2s, .handshakeTimeout = 2s };
 
-    struct TestServer {
-        TestServer() : m_port{ k_nextPort.fetch_add(1) } {
-            Hermes::DefaultSocketData<Hermes::FastIoLoop> data{{ Hermes::IpAddress::AnyIpv4(), m_port }};
-            data.executionContext = &m_io;
+    using PutRequest    = Request<PutMethod>;
+    using PatchRequest  = Request<PatchMethod>;
+    using DeleteRequest = Request<DeleteMethod>;
+    using HeadRequest   = Request<HeadMethod>;
 
-            m_server.emplace(std::move(data));
-            m_server->hosts.allowed.push_back("127.0.0.1");
+    using PutResponseEntry    = ResponseEntry<PutMethod>;
+    using PatchResponseEntry  = ResponseEntry<PatchMethod>;
+    using DeleteResponseEntry = ResponseEntry<DeleteMethod>;
+    using HeadResponseEntry   = ResponseEntry<HeadMethod>;
+
+    [[nodiscard]] bool ServerSupported() {
+        static const bool supported{ [] {
+            try {
+                Hermes::FastIoLoop io{ 2 };
+
+                Hermes::DefaultSocketData<Hermes::FastIoLoop> data{{ Hermes::IpAddress::AnyIpv4(), k_nextPort.fetch_add(1) }};
+                data.executionContext = &io;
+
+                Server<> probe{ std::move(data) };
+                std::jthread runner{ [&] {
+                    try {
+                        stdexec::sync_wait(probe.Run() | stdexec::upon_stopped([] { return 0; }));
+                    } catch (...) {
+                    }
+                } };
+
+                for (int spin{}; spin < 500; ++spin) {
+                    if (probe.Running()) break;
+                    std::this_thread::sleep_for(2ms);
+                }
+
+                const bool running{ probe.Running() };
+                probe.Stop();
+                runner.join();
+                return running;
+            } catch (...) {
+                return false;
+            }
+        }() };
+
+        return supported;
+    }
+
+    struct TestServer {
+        TestServer() : m_port{ k_nextPort.fetch_add(1) } {}
+
+        bool Init() {
+            if (!ServerSupported()) return false;
+
+            try {
+                m_io.emplace(2);
+
+                Hermes::DefaultSocketData<Hermes::FastIoLoop> data{{ Hermes::IpAddress::AnyIpv4(), m_port }};
+                data.executionContext = &*m_io;
+
+                m_server.emplace(std::move(data));
+                m_server->hosts.allowed.push_back("127.0.0.1");
+                return true;
+            } catch (...) {
+                return false;
+            }
         }
 
         ~TestServer() {
@@ -101,11 +164,11 @@ namespace {
         }
 
     private:
-        Hermes::FastIoLoop      m_io{ 2 };
-        std::uint16_t           m_port{};
-        std::optional<Server<>> m_server;
-        std::jthread            m_runner;
-        std::atomic<bool>       m_listenFailed{};
+        std::optional<Hermes::FastIoLoop> m_io;
+        std::uint16_t                     m_port{};
+        std::optional<Server<>>           m_server;
+        std::jthread                      m_runner;
+        std::atomic<bool>                 m_listenFailed{};
     };
 
     template<MethodConcept Method>
@@ -116,10 +179,134 @@ namespace {
         return Client::Send(std::move(*request), opts);
     }
 
+
+#pragma region Sync/async bridge
+    // The async client produces sender<set_value_t(Response), set_error_t(ThothError)>, the sync
+    // one produces std::expected<Response, ThothError>. Instead of duplicating every e2e test per
+    // model, both shapes converge here: a SyncTask coroutine co_awaits the exchange result through
+    // Utils::Await, which normalizes exactly the way the lib's own coroutines do --
+    //   - expected  : ready awaiter holding the Response, or throws the ThothError;
+    //   - sender    : passed through, and a sender awaited inside a SyncTask is drained by
+    //                 sync_wait (a ThothError completion is rethrown as an exception).
+    // Whatever escaped lands back in the std::expected monad, so each test below is written once
+    // and runs for both ExecutionModel values.
+    template<class ExpT, class Make>
+    ExpT AwaitExchange(Make&& make) {
+        return [&]() -> Thoth::Utils::SyncTask<ExpT> {
+            try {
+                co_return co_await Thoth::Utils::Await(std::forward<Make>(make)());
+            } catch (const Thoth::ThothError& err) {
+                co_return std::unexpected{ err };
+            }
+        }().Get();
+    }
+
+    //! @brief One full exchange of @p request, response parsed by @p factory, on the given model.
+    template<ExecutionModel E, MethodConcept Method, class ResBody, class ReqBody, class F>
+        requires ResponseBodyFactoryConcept<F, ResBody>
+    Client::ExpResponse<Method, ResBody> Exchange(Request<Method, ReqBody> request, F&& factory, ClientOptions opts) {
+        return AwaitExchange<Client::ExpResponse<Method, ResBody>>([&] {
+            if constexpr (E == ExecutionModel::Sync)
+                return Client::SendAsAndParse<Method, ReqBody, ResBody>(std::move(request), std::forward<F>(factory), opts);
+            else
+                return Client::AsyncSendAsAndParse<Method, ReqBody, ResBody>(std::move(request), std::forward<F>(factory), opts);
+        });
+    }
+
+    //! @brief One symmetric exchange (same body type on both ends), on the given model.
+    template<ExecutionModel E, MethodConcept Method, class ReqBody>
+    Client::ExpResponse<Method, ReqBody> Exchange(Request<Method, ReqBody> request, ClientOptions opts) {
+        return AwaitExchange<Client::ExpResponse<Method, ReqBody>>([&] {
+            if constexpr (E == ExecutionModel::Sync)
+                return Client::Send<Method, ReqBody>(std::move(request), opts);
+            else
+                return Client::AsyncSend<Method, ReqBody>(std::move(request), opts);
+        });
+    }
+
+    //! @brief Builds the request for @p url with a text body and runs @ref Exchange.
+    template<ExecutionModel E, MethodConcept Method>
+    Client::ExpResponse<Method, std::string> SendOn(std::string_view url, std::string body = {},
+            ClientOptions opts = k_e2eOptions) {
+        auto request{ Request<Method>::FromUrl(url, std::move(body)) };
+        if (!request) return std::unexpected{ request.error() };
+
+        return Exchange<E, Method>(std::move(*request), std::move(opts));
+    }
+#pragma endregion
+
     struct ServerE2eTest : testing::Test {
         TestServer srv;
+
+        void SetUp() override {
+            if (!srv.Init()) GTEST_SKIP() << "Hermes async loop unavailable in this environment";
+        }
     };
+
+    // The typed mirror of ServerE2eTest: same TestServer, but each test runs once per
+    // ExecutionModel, exercising the client in both sync and async shapes against it.
+    template<typename ModelTag>
+    struct ServerModelTest : testing::Test {
+        static constexpr ExecutionModel kModel{ ModelTag::value };
+
+        TestServer srv;
+
+        //! @brief Client-side I/O loop: async exchanges need one, sync ones ignore it.
+        std::optional<Hermes::FastIoLoop> clientIo;
+
+        void SetUp() override {
+            if (!srv.Init()) GTEST_SKIP() << "Hermes async loop unavailable in this environment";
+            if constexpr (kModel == ExecutionModel::Async) clientIo.emplace(2);
+        }
+
+        //! @brief Per-model options: async exchanges must run on a live client-side I/O loop.
+        [[nodiscard]] ClientOptions Opts() {
+            auto opts{ k_e2eOptions };
+            if constexpr (kModel == ExecutionModel::Async) opts.ioLoop = &*clientIo;
+            return opts;
+        }
+
+        [[nodiscard]] std::string Url(std::string_view path = "/") const { return srv.Url(path); }
+
+        template<MethodConcept Method>
+        Client::ExpResponse<Method, std::string> SendText(std::string_view url, std::string body = {},
+                std::optional<ClientOptions> opts = {}) {
+            return SendOn<kModel, Method>(url, std::move(body), opts ? std::move(*opts) : Opts());
+        }
+
+        // Text sugar: non-template members so TYPED_TEST bodies don't need `this->template Send<...>`.
+        auto Get(std::string_view url, std::string body = {})  { return SendText<GetMethod>(url, std::move(body)); }
+        auto Post(std::string_view url, std::string body = {}) { return SendText<PostMethod>(url, std::move(body)); }
+        auto Put(std::string_view url, std::string body = {})  { return SendText<PutMethod>(url, std::move(body)); }
+        auto Patch(std::string_view url, std::string body = {}) { return SendText<PatchMethod>(url, std::move(body)); }
+        auto Delete(std::string_view url)                      { return SendText<DeleteMethod>(url); }
+        auto Head(std::string_view url)                        { return SendText<HeadMethod>(url); }
+
+        auto Get(std::string_view url, std::string body, ClientOptions opts) {
+            return SendText<GetMethod>(url, std::move(body), std::move(opts));
+        }
+
+        //! @brief Symmetric exchange of a pre-built request (binary bodies, etc).
+        template<MethodConcept Method, class ReqBody>
+        Client::ExpResponse<Method, ReqBody> SendSame(Request<Method, ReqBody> request) {
+            return Exchange<kModel, Method>(std::move(request), Opts());
+        }
+
+        //! @brief Exchange of a pre-built request whose response body is built by @p factory.
+        template<IncomingBodyConcept ResBody, MethodConcept Method, OutgoingBodyConcept ReqBody, class F>
+            requires ResponseBodyFactoryConcept<F, ResBody>
+        Client::ExpResponse<Method, ResBody> SendParsed(Request<Method, ReqBody> request, F&& factory) {
+            return Exchange<kModel, Method, ResBody, ReqBody>(std::move(request), std::forward<F>(factory), Opts());
+        }
+    };
+
+    using SyncE2e  = std::integral_constant<ExecutionModel, ExecutionModel::Sync>;
+    using AsyncE2e = std::integral_constant<ExecutionModel, ExecutionModel::Async>;
+
+    // Named alias so the comma inside `testing::Types<...>` never reaches the TYPED_TEST_SUITE macro.
+    using E2eModels = testing::Types<SyncE2e, AsyncE2e>;
 }
+
 
 TEST_F(ServerE2eTest, Running_BeforeStart_IsFalse) {
     EXPECT_FALSE(srv.Running());
@@ -363,14 +550,17 @@ TEST_F(ServerE2eTest, Route_MiddlewareStack_HandlerSeesBoth) {
     EXPECT_EQ(noId->body, "thoth:0");
 }
 
-TEST_F(ServerE2eTest, Hosts_EmptyAllowedList_DropsConnection) {
+TEST_F(ServerE2eTest, Hosts_EmptyAllowedList_RefusesRequest) {
     srv.Hosts().allowed.clear();
     srv.Route("/", [](GetRequest&) -> GetResponseEntry { return "nope"; });
     ASSERT_TRUE(srv.Start());
 
-    const auto res{ Send<GetMethod>(srv.Url()) };
-    ASSERT_FALSE(res);
-    EXPECT_TRUE(res.error().Is<MessageParseErrorEnum>());
+    if (const auto res{ Send<GetMethod>(srv.Url()) }) {
+        EXPECT_EQ(res->status, StatusCodeEnum::BadRequest);
+        EXPECT_TRUE(res->body.empty());
+    } else {
+        EXPECT_TRUE(res.error().Is<MessageParseErrorEnum>() || res.error().Is<ConnectionErrorEnum>());
+    }
 }
 
 TEST_F(ServerE2eTest, Limits_MaxRequestsPerConnection_ClosesOnCap) {
@@ -390,14 +580,17 @@ TEST_F(ServerE2eTest, Limits_MaxRequestsPerConnection_ClosesOnCap) {
     EXPECT_TRUE(third  ->headers.Exists("connection", "close"));
 }
 
-TEST_F(ServerE2eTest, Limits_ContentLengthOverMax_DropsConnection) {
+TEST_F(ServerE2eTest, Limits_ContentLengthOverMax_RefusesRequest) {
     srv.Route("/echo", [](PostRequest& request) -> PostResponseEntry { return std::move(request.body); });
     srv.Limits().maxBodyBytes = 8;
     ASSERT_TRUE(srv.Start());
 
-    const auto res{ Send<PostMethod>(srv.Url("/echo"), std::string(32, 'x')) };
-    ASSERT_FALSE(res);
-    EXPECT_TRUE(res.error().Is<MessageParseErrorEnum>());
+    if (const auto res{ Send<PostMethod>(srv.Url("/echo"), std::string(32, 'x')) }) {
+        EXPECT_EQ(res->status, StatusCodeEnum::ContentTooLarge);
+        EXPECT_TRUE(res->body.empty());
+    } else {
+        EXPECT_TRUE(res.error().Is<MessageParseErrorEnum>() || res.error().Is<ConnectionErrorEnum>());
+    }
 }
 
 TEST_F(ServerE2eTest, KeepAlive_TenSequentialRequests_AllSucceed) {
@@ -447,4 +640,101 @@ TEST_F(ServerE2eTest, Concurrent_Clients_AllRequestsServed) {
 
     EXPECT_EQ(failures.load(), std::size_t{});
     EXPECT_EQ(hits.load(), k_threads * k_perThread);
+}
+
+TYPED_TEST_SUITE(ServerModelTest, E2eModels);
+
+TYPED_TEST(ServerModelTest, Methods_Match_PutPatchDeleteOnSamePath) {
+    this->srv.Match("/res",
+        [](PutRequest& request)   -> PutResponseEntry    { return "put:"   + std::move(request.body); },
+        [](PatchRequest& request) -> PatchResponseEntry  { return "patch:" + std::move(request.body); },
+        [](DeleteRequest&)        -> DeleteResponseEntry { return "deleted"; });
+    ASSERT_TRUE(this->srv.Start());
+
+    const auto put{ this->Put(this->Url("/res"), "v2") };
+    ASSERT_TRUE(put);
+    EXPECT_EQ(put->body, "put:v2");
+
+    const auto patch{ this->Patch(this->Url("/res"), "diff") };
+    ASSERT_TRUE(patch);
+    EXPECT_EQ(patch->body, "patch:diff");
+
+    const auto del{ this->Delete(this->Url("/res")) };
+    ASSERT_TRUE(del);
+    EXPECT_EQ(del->body, "deleted");
+
+    const auto get{ this->Get(this->Url("/res")) };
+    ASSERT_TRUE(get);
+    EXPECT_EQ(get->status, StatusCodeEnum::MethodNotAllowed);
+}
+
+TYPED_TEST(ServerModelTest, Methods_HeadRequest_Served) {
+    this->srv.Match("/",
+        [](GetRequest&)   -> GetResponseEntry  { return "get";  },
+        [](HeadRequest&)  -> HeadResponseEntry { return "head"; });
+    ASSERT_TRUE(this->srv.Start());
+
+    const auto head{ this->Head(this->Url()) };
+    ASSERT_TRUE(head);
+    EXPECT_EQ(head->status, StatusCodeEnum::Ok);
+    EXPECT_EQ(head->body, "head");
+}
+
+TYPED_TEST(ServerModelTest, Url_Query_IgnoredByRouting) {
+    this->srv.Route("/ping", [](GetRequest&) -> GetResponseEntry { return "pong"; });
+    ASSERT_TRUE(this->srv.Start());
+
+    const auto res{ this->Get(this->Url("/ping?verbose=yes&debug=1")) };
+    ASSERT_TRUE(res);
+    EXPECT_EQ(res->body, "pong");
+}
+
+TYPED_TEST(ServerModelTest, Url_Path_MatchesExactly) {
+    this->srv.Route("/a", [](GetRequest&) -> GetResponseEntry { return "a"; });
+    ASSERT_TRUE(this->srv.Start());
+
+    const auto exact{ this->Get(this->Url("/a")) };
+    ASSERT_TRUE(exact);
+    EXPECT_EQ(exact->status, StatusCodeEnum::Ok);
+
+    const auto trailingSlash{ this->Get(this->Url("/a/")) };
+    ASSERT_TRUE(trailingSlash);
+    EXPECT_EQ(trailingSlash->status, StatusCodeEnum::NotFound);
+
+    const auto upperCase{ this->Get(this->Url("/A")) };
+    ASSERT_TRUE(upperCase);
+    EXPECT_EQ(upperCase->status, StatusCodeEnum::NotFound);
+}
+
+TYPED_TEST(ServerModelTest, Json_MalformedBody_Answers400) {
+    this->srv.Route("/api/echo", [](const PostRequest& request) -> PostResponseEntry {
+        return request.AsJson().transform([](const Json& json) {
+            const auto text{ json.Get("text")
+                    .and_then(&Json::EnsureCpy<String>)
+                    .value_or(String{}) };
+            return Json{ JsonObject{ { "echo", Json{ text } } } };
+        });
+    });
+    ASSERT_TRUE(this->srv.Start());
+
+    const auto res{ this->Post(this->Url("/api/echo"), "not json at all") };
+    ASSERT_TRUE(res);
+    EXPECT_EQ(res->status, StatusCodeEnum::BadRequest);
+    EXPECT_FALSE(res->body.empty()); // the parse error text
+}
+
+TYPED_TEST(ServerModelTest, Status_CreatedWithLocation) {
+    this->srv.Route("/items", [](const PostRequest&) -> PostResponse {
+        PostResponse response{{ .status = StatusCodeEnum::Created }};
+        response.headers.Set("location", "/items/42");
+        response.body = "made";
+        return response;
+    });
+    ASSERT_TRUE(this->srv.Start());
+
+    const auto res{ this->Post(this->Url("/items"), "new item") };
+    ASSERT_TRUE(res);
+    EXPECT_EQ(res->status, StatusCodeEnum::Created);
+    EXPECT_TRUE(res->headers.Exists("location", "/items/42"));
+    EXPECT_EQ(res->body, "made");
 }

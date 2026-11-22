@@ -15,6 +15,6 @@ namespace Thoth::Http {
     //! (@ref AnyBody), so the you can use any body type you want (and even mix them!).
     template<class R, class Socket>
     concept RouterForConcept = requires(R router, Exchange<Socket>& exchange) {
-            { router.Resolve(exchange) } -> std::same_as<exec::task<std::pair<ResponseHead, AnyBodyOut>>>;
+            { router.Resolve(exchange) } -> std::same_as<stdexec::task<std::pair<ResponseHead, AnyBodyOut>>>;
         };
 }

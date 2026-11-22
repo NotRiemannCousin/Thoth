@@ -9,6 +9,8 @@ namespace Thoth::Http {
         VersionEnum    version{ VersionEnum::Http1_1 };
         RequestHeaders headers{ Headers::DefaultHeaders() };
     };
+
+    using RequestPair = std::pair<std::string, RequestHead>;
 }
 
 #include <Thoth/Http/Request/RequestHead.tpp>

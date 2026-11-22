@@ -1,105 +1,120 @@
 #pragma once
-// TODO: #include <Hermes/Socket/Async/AsyncClientSocket.hpp>
-#include <Hermes/Socket/Sync/ClientSocket.hpp>
-#include <Thoth/Http/Request/Request.hpp>
 #include <Thoth/Http/Response/Response.hpp>
 #include <Thoth/Http/Client/Definitions.hpp>
 #include <Thoth/ThothError.hpp>
 
-#include <future>
 #include <chrono>
-#include <optional>
 
 
 namespace Thoth::Http {
-    struct ClientConnection;
-    //! @brief Class that transforms requests with a given method AndParse their responses,
-    //! monad friendly.
-    //!
-    //! Supports sync and async operations (only sync are implemented at the given moment).
-
+    //! @brief A class that transforms requests with a given method AndParse their responses. Supports sync and async
+    //! monad operations (via `stdexec` senders and `std::expected`).
     struct Client {
         //! @brief Alias for `std::expected` containing a Response or a ThothError.
-        //!
-        //! This type is used consistently across the Client API to represent the result
-        //! of a synchronous HTTP operation. It follows the modern C++ "error handling
-        //! as value" pattern.
-        //!
+        //! @details This type is used consistently across the sync Client API to represent the result of a synchronous
+        //! HTTP operation.
         //! @tparam Method The HTTP method used for the request and present in the response.
         //! @tparam Body The body type of the response (e.g., String, Json, etc.).
         template<class Method,  IncomingBodyConcept Body>
         using ExpResponse = std::expected<Response<Method, Body>, ThothError>;
 
-        using SocketPtr = std::shared_ptr<ClientConnection>;
 
-        //! @brief Sends a synchronous HTTP request and receives a response of the same body type.
-        //! @details
-        //! This is the primary entry point for simple request-response cycles where the
-        //! structure of the data sent (RequestBody) is expected to be identical to the
-        //! structure of the data received (ResponseBody).
-        //!
-        //! **Type Relationship:**
-        //! - The Request uses `Body` as its payload.
-        //! - The Response uses `Body` as its payload.
-        //!
-        //! **Input Requirements:**
-        //! - `Body` must satisfy be `std::default_initializable`. The library must be able
-        //!   to construct the response body (`Body{}`) before reading the network stream.
-        //!   If your body type requires context from the HTTP headers to be constructed
-        //!   (e.g., a parser that needs to know the `Content-Length` or `Content-Type`
-        //!   upfront), use `SendAndParse` or `SendAsAndParse` instead.
-        //!
-        //! @tparam Method The HTTP method type (e.g., `Methods::Get`).
-        //! @tparam Body The body type for both request and response. Must be default-initializable.
-        //! @param request The fully configured HTTP request to send.
-        //! @param opts Connection options.
-        //! @return `ExpResponse<Method, Body>` containing the populated response or an error.
-        template<MethodConcept Method, BodyConcept Body>
+
+#pragma region Async
+
+        //! @name Asynchronous Requests
+        //! Methods for sending non-blocking HTTP requests using senders.
+        //! @{
+
+        //! @brief Sends an asynchronous HTTP request and returns a sender with the request or ThothError.
+        template<MethodConcept Method, SymmetricBodyConcept Body>
+            requires std::default_initializable<Body>
+        static auto AsyncSend(Request<Method, Body> request, ClientOptions opts = {});
+
+        //! @brief Sends an asynchronous HTTP request and returns a sender with the request or ThothError.
+        //! @note Before receiving the body data, it will use the head info in the `bodyFactory` to initialize the body.
+        template<MethodConcept Method, SymmetricBodyConcept Body, class F>
+            requires ResponseBodyFactoryConcept<F, Body>
+        static auto AsyncSendAndParse(Request<Method, Body> request, F&& bodyFactory, ClientOptions opts = {});
+
+        //! @brief Sends an asynchronous HTTP request and returns a sender with the request or ThothError.
+        //! @note Uses different body types in the request and response.
+        template<MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody>
+            requires std::default_initializable<ResponseBody>
+        static auto AsyncSendAs(Request<Method, RequestBody> request, ClientOptions opts = {});
+
+        //! @brief Sends an asynchronous HTTP request and returns a sender with the request or ThothError.
+        //! @note Uses different body types in the request and response.
+        //! @note Before receiving the body data, it will use the head info in the `bodyFactory` to initialize the body.
+        template<MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody, class F>
+            requires ResponseBodyFactoryConcept<F, ResponseBody>
+        static auto AsyncSendAsAndParse(Request<Method, RequestBody> request, F&& bodyFactory, ClientOptions opts = {});
+
+        //! @}
+
+#pragma endregion
+
+
+#pragma region Sync
+
+        //! @name Synchronous Requests
+        //! Methods for sending blocking HTTP requests returning `std::expected`.
+        //! @{
+
+        //! @brief Sends a synchronous HTTP request and returns a `std::expected` with the response or ThothError.
+        template<MethodConcept Method, SymmetricBodyConcept Body>
             requires std::default_initializable<Body>
         static auto Send(Request<Method, Body> request, ClientOptions opts = {}) -> ExpResponse<Method, Body>;
 
-        //! @brief Sends synced (thread blocking) requests.
-        template<MethodConcept Method, BodyConcept Body, class F>
+        //! @brief Sends a synchronous HTTP request and returns a `std::expected` with the response or ThothError.
+        //! @note Before receiving the body data, it will use the head info in the `bodyFactory` to initialize the body.
+        template<MethodConcept Method, SymmetricBodyConcept Body, class F>
             requires ResponseBodyFactoryConcept<F, Body>
         static auto SendAndParse(Request<Method, Body> request, F&& bodyFactory, ClientOptions opts = {}) -> ExpResponse<Method, Body>;
 
-        //! @brief Sends synced (thread blocking) requests.
+        //! @brief Sends a synchronous HTTP request and returns a `std::expected` with the response or ThothError.
+        //! @note Uses different body types in the request and response.
         template<MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody>
             requires std::default_initializable<ResponseBody>
         static auto SendAs(Request<Method, RequestBody> request, ClientOptions opts = {}) -> ExpResponse<Method, ResponseBody>;
 
-        //! @brief Sends a request with one body type and receives a response of another, constructed via factory.
-        //! @details
-        //! The most flexible synchronous send method. It combines the type decoupling of
-        //! `SendAs` with the factory-based initialization of `SendAndParse`.
-        //!
-        //! **Factory Contract:**
-        //! - Similar to `SendAndParse`, the `bodyFactory` is called with `ResponseHead`.
-        //! - It must return `std::expected<ResponseBody, ThothError>`.
-        //!
-        //! **Use Cases:**
-        //! - Uploading a file (`RequestBody` = `File`) and downloading a processing report (`ResponseBody` = `Json`),
-        //!   where the JSON parser needs configuration based on headers.
-        //!
-        //! **Input Requirements:**
-        //! - `ResponseBody`: Must satisfy `IncomingBodyConcept`.
-        //! - `F`: Must satisfy `ResponseBodyFactoryConcept<F, ResponseBody>`.
-        //!
-        //! @tparam Method The HTTP method type.
-        //! @tparam RequestBody The type of the body being sent.
-        //! @tparam ResponseBody The type of the body expected in the response.
-        //! @tparam F The factory type (callable).
-        //! @param request The HTTP request to send.
-        //! @param bodyFactory A callable `F(const ResponseHead&)` returning `std::expected<ResponseBody, ThothError>`.
-        //! @param opts Connection Options.
-        //! @return `ExpResponse<Method, ResponseBody>` containing the response.
+        //! @brief Sends a synchronous HTTP request and returns a `std::expected` with the response or ThothError.
+        //! @note Uses different body types in the request and response.
+        //! @note Before receiving the body data, it will use the head info in the `bodyFactory` to initialize the body.
         template<MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody, class F>
             requires ResponseBodyFactoryConcept<F, ResponseBody>
         static auto SendAsAndParse(Request<Method, RequestBody> request, F&& bodyFactory, ClientOptions opts = {}) -> ExpResponse<Method, ResponseBody>;
 
+#pragma endregion
+
+
+#pragma region HOF
+        //! @name HOF methods
+        //! @{
+
+        //! @hof{AsyncSend}
+        static constexpr auto H_AsyncSend(ClientOptions opts = {});
+
+        //! @hof{AsyncSendAndParse}
+        template<class F>
+        static auto H_AsyncSendAndParse(F&& bodyFactory, ClientOptions opts = {});
+
+        //! @hof{AsyncSendAs}
+        template<IncomingBodyConcept ResponseBody>
+        static constexpr auto H_AsyncSendAs(ClientOptions opts = {});
+
+        //! @hof{AsyncSendAsAndParse}
+        template<IncomingBodyConcept ResponseBody, class F>
+            requires ResponseBodyFactoryConcept<F, ResponseBody>
+        static auto H_AsyncSendAsAndParse(F&& bodyFactory, ClientOptions opts = {});
+
+
+
+
         //! @hof{Send}
         static constexpr auto H_Send(ClientOptions opts = {});
 
+        //! @hof{SendAndParse}
         template<class F>
         static auto H_SendAndParse(F&& bodyFactory, ClientOptions opts = {});
 
@@ -112,23 +127,10 @@ namespace Thoth::Http {
             requires ResponseBodyFactoryConcept<F, ResponseBody>
         static auto H_SendAsAndParse(F&& bodyFactory, ClientOptions opts = {});
 
-    private:
-        // I will do it when... Idk
-        // template<MethodConcept Method, IncomingBodyConcept ResponseBody>
-        // static std::expected<std::pair<SocketPtr, Response<Method, ResponseBody>>, ThothError> 1RawSend_(Request<Method> request);
+        //! @}
 
-        template<MethodConcept Method, IncomingBodyConcept ResponseBody, class F>
-            requires ResponseBodyFactoryConcept<F, ResponseBody>
-        static std::expected<std::pair<SocketPtr, Response<Method, ResponseBody>>, ThothError> ParseHttp1_(
-            SocketPtr infoPtr, F&& bodyFactory, std::optional<ClientConnection::Deadline> deadline,
-            std::size_t maxBodyLength);
+#pragma endregion
 
-        // template<MethodConcept Method, IncomingBodyConcept ResponseBody>
-        // static std::expected<std::pair<SocketPtr, Response<Method, ResponseBody>>, ThothError> request();
-        //
-        // template<MethodConcept Method>
-        // static std::expected<Response<Method>, ThothError> 3DlsSend_(Request<Method> request);
-        // friend ClientJanitor;
     };
 }
 

@@ -9,8 +9,8 @@ namespace Thoth::Utils {
         else if constexpr (requires { value.value(); value.error(); }) {
             if (!value) throw std::forward<T>(value).error();
             if constexpr (std::is_void_v<decltype(value.value())>)
-                return stdexec::just();
-            else return stdexec::just(std::forward<T>(value).value());
-        } else return stdexec::just(std::forward<T>(value));
+                return ReadyAwaiter<void>{};
+            else return ReadyAwaiter<std::remove_cvref_t<decltype(value.value())>>{ std::forward<T>(value).value() };
+        } else return ReadyAwaiter<std::remove_cvref_t<T>>{ std::forward<T>(value) };
     }
 }

@@ -92,7 +92,7 @@ namespace Thoth::Http {
 
 #include <Thoth/Http/_base/BodyIo/_base/Bytes.tpp>
 
-static_assert(Thoth::Http::SymetricBodyConcept<std::vector<std::byte>>);
+static_assert(Thoth::Http::SymmetricBodyConcept<std::vector<std::byte>>);
 static_assert(Thoth::Http::OutgoingBodyConcept<std::vector<std::vector<std::byte>>>);
 static_assert(!Thoth::Http::IncomingBodyConcept<std::vector<std::vector<std::byte>>>);
 static_assert(!Thoth::Http::IncomingBodyConcept<std::span<const std::byte>>);

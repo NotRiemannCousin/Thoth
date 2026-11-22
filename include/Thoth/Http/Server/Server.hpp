@@ -5,7 +5,6 @@
 #include <stop_token>
 
 #include <exec/async_scope.hpp>
-#include <exec/task.hpp>
 
 #include <Hermes/Socket/Async/AsyncListenerSocket.hpp>
 
@@ -91,7 +90,7 @@ namespace Thoth::Http {
         //! One request on a live connection, head to drain. False = the connection is over, for any reason: a
         //! failed head, a failed answer, or a verdict against keep-alive.
         auto HandleOne(ReadContext<ServerSocket>& context, ServerSocket& conn, std::size_t requestCount) const
-            -> exec::task<bool>;
+            -> stdexec::task<bool>;
 
 
         auto WriteResponse(const Exchange<ServerSocket>& request, std::pair<ResponseHead, AnyBodyOut> response,

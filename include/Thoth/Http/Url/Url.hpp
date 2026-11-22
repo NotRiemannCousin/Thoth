@@ -8,24 +8,35 @@
 
 
 namespace Thoth::Http {
-    using Host     = std::variant<std::string, Hermes::IpAddress>;
-    using HostView = std::variant<std::string_view, Hermes::IpAddress>;
+    template<class Str>
+    struct BasicHost : std::variant<Str, Hermes::IpAddress> {
+        using Base = std::variant<Str, Hermes::IpAddress>;
+        using Base::Base;
+        using Base::operator=;
+
+        [[nodiscard]] bool IsIp()      const noexcept;
+        [[nodiscard]] bool IsRegName() const noexcept;
+
+        template<class OtherT>
+        [[nodiscard]] bool operator==(const BasicHost<OtherT>& other) const noexcept;
+
+        bool operator==(std::string_view str) const;
+    };
+
+    using Host     = BasicHost<std::string>;
+    using HostView = BasicHost<std::string_view>;
 
 
     struct Authority {
         std::string userinfo{};
         Host host;
         std::optional<std::uint16_t> port{};
-
-        [[nodiscard]] std::string GetHostString() const;
     };
 
     struct AuthorityView {
         std::string_view userinfo{};
         HostView host;
         std::optional<std::uint16_t> port{};
-
-        [[nodiscard]] std::string GetHostString() const;
     };
 
     std::optional<std::uint16_t> GetDefaultPort(std::string_view scheme) noexcept;

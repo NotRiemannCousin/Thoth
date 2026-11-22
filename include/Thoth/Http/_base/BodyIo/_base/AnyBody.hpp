@@ -7,7 +7,7 @@
 #include <type_traits>
 #include <utility>
 
-#include <exec/task.hpp>
+#include <stdexec/execution.hpp>
 
 #include <Thoth/Http/_base/BodyIo/_base.hpp>
 
@@ -42,9 +42,9 @@ namespace Thoth::Http {
         //! @brief The shape of the erased I/O surface, one static entry per @ref BodyIo member.
         struct AnyBodyVTable {
             using SizeFunc   = std::optional<std::uint64_t>(void*);
-            using ReadFunc   = exec::task<std::optional<ByteView>>(void*);
-            using WriteFunc  = exec::task<WriteResult>(void*, std::span<std::byte>);
-            using FinishFunc = exec::task<void>(void*);
+            using ReadFunc   = stdexec::task<std::optional<ByteView>>(void*);
+            using WriteFunc  = stdexec::task<WriteResult>(void*, std::span<std::byte>);
+            using FinishFunc = stdexec::task<void>(void*);
 
             FunctionRef<SizeFunc>   size{};
             FunctionRef<ReadFunc>   read{};
@@ -65,10 +65,10 @@ namespace Thoth::Http {
     template<BodyDirection Dir>
     struct BodyIo<AnyBody<Dir>> {
         [[nodiscard]] std::optional<std::uint64_t> Size(const AnyBody<Dir>& body) const requires (Dir != BodyDirection::In);
-        exec::task<std::optional<ByteView>>        Read(const AnyBody<Dir>& body) requires (Dir != BodyDirection::In);
+        stdexec::task<std::optional<ByteView>>        Read(const AnyBody<Dir>& body) requires (Dir != BodyDirection::In);
 
-        exec::task<WriteResult> Write(AnyBody<Dir>& body, std::span<std::byte> window) requires (Dir != BodyDirection::Out);
-        exec::task<void>        FinishWrite(AnyBody<Dir>& body)                        requires (Dir != BodyDirection::Out);
+        stdexec::task<WriteResult> Write(AnyBody<Dir>& body, std::span<std::byte> window) requires (Dir != BodyDirection::Out);
+        stdexec::task<void>        FinishWrite(AnyBody<Dir>& body)                        requires (Dir != BodyDirection::Out);
     };
 
     //! @brief A type-erased body (still fixed with its @ref BodyDirection, @ref BodyDirection::Both can convert to any
@@ -85,7 +85,7 @@ namespace Thoth::Http {
         template<BodyConcept BodyT>
             requires (Dir == BodyDirection::Out  && OutgoingBodyConcept<BodyT>)
                   || (Dir == BodyDirection::In   && IncomingBodyConcept<BodyT>)
-                  || (Dir == BodyDirection::Both && SymetricBodyConcept<BodyT>)
+                  || (Dir == BodyDirection::Both && SymmetricBodyConcept<BodyT>)
         AnyBody(BodyT&& body)
             requires (!std::same_as<std::remove_cvref_t<BodyT>, AnyBody>);
 
@@ -99,10 +99,10 @@ namespace Thoth::Http {
         AnyBody& operator=(const AnyBody&) = delete;
 
         [[nodiscard]] std::optional<std::uint64_t> Size() const requires (Dir != BodyDirection::In);
-        exec::task<std::optional<ByteView>>        Read() const requires (Dir != BodyDirection::In);
+        stdexec::task<std::optional<ByteView>>        Read() const requires (Dir != BodyDirection::In);
 
-        exec::task<WriteResult> Write(std::span<std::byte> window) requires (Dir != BodyDirection::Out);
-        exec::task<void>        FinishWrite()                      requires (Dir != BodyDirection::Out);
+        stdexec::task<WriteResult> Write(std::span<std::byte> window) requires (Dir != BodyDirection::Out);
+        stdexec::task<void>        FinishWrite()                      requires (Dir != BodyDirection::Out);
 
         [[nodiscard]] BodyIoFor<AnyBody>&       Io()       noexcept;
         [[nodiscard]] const BodyIoFor<AnyBody>& Io() const noexcept;
@@ -127,5 +127,5 @@ namespace Thoth::Http {
 namespace Thoth::Http {
     static_assert(Thoth::Http::OutgoingBodyConcept<AnyBodyOut>);
     static_assert(Thoth::Http::IncomingBodyConcept<AnyBodyIn>);
-    static_assert(Thoth::Http::SymetricBodyConcept<AnyBodyBoth>);
+    static_assert(Thoth::Http::SymmetricBodyConcept<AnyBodyBoth>);
 }

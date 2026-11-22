@@ -28,4 +28,4 @@ namespace Thoth::Http {
 
 #include <Thoth/Http/_base/BodyIo/_base/String.tpp>
 
-static_assert(Thoth::Http::SymetricBodyConcept<std::string>);
+static_assert(Thoth::Http::SymmetricBodyConcept<std::string>);

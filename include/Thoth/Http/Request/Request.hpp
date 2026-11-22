@@ -1,6 +1,4 @@
 #pragma once
-#include <Hermes/Socket/Sync/ClientSocket.hpp>
-
 #include <Thoth/Http/_base/BodyIo/_base/_pch.hpp>
 #include <Thoth/Http/_base/Payload/_base.hpp>
 #include <Thoth/Http/Request/RequestHead.hpp>

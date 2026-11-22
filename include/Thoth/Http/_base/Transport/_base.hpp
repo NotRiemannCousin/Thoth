@@ -1,8 +1,10 @@
 #pragma once
 #include <chrono>
 #include <array>
+#include <cstdint>
 #include <optional>
 #include <span>
+#include <type_traits>
 
 #include <Hermes/Socket/Sync/ClientSocket.hpp>
 #include <Hermes/Socket/Sync/ServerSocket.hpp>
@@ -13,6 +15,8 @@
 #include <Thoth/Http/_base/BodyIo/_base/_pch.hpp>
 #include <Thoth/Http/Methods/_base/MethodConcept.hpp>
 #include <exec/timed_scheduler.hpp>
+
+#include <Thoth/Utils/SyncTask.hpp>
 
 namespace Thoth::Http {
 
@@ -118,16 +122,35 @@ namespace Thoth::Http {
 
     template<class T>
     concept AsyncSocketConcept = (Hermes::AsyncClientSocketConcept<T> || Hermes::AsyncServerSocketConcept<T>)
-        && requires(T& sock, std::span<std::byte> rx, std::span<const std::byte> tx) {
+        && requires(T& sock, std::span<std::byte> rx, std::span<const std::byte> tx, const ExchangeDeadline& at) {
             { sock.Send(tx) } -> details_::StoppableSender;
             { sock.Recv(rx) } -> details_::StoppableSender;
 
             { stdexec::get_completion_scheduler<stdexec::set_value_t>(stdexec::get_env(sock.Send(tx))) } -> exec::timed_scheduler;
             { stdexec::get_completion_scheduler<stdexec::set_value_t>(stdexec::get_env(sock.Recv(rx))) } -> exec::timed_scheduler;
+
+            { exec::schedule_at(stdexec::get_completion_scheduler<stdexec::set_value_t>(stdexec::get_env(sock.Send(tx))), at) } -> stdexec::sender;
+            { exec::schedule_at(stdexec::get_completion_scheduler<stdexec::set_value_t>(stdexec::get_env(sock.Recv(rx))), at) } -> stdexec::sender;
         };
 
     template<class T>
     concept CommonSocketConcept = SyncSocketConcept<T> || AsyncSocketConcept<T>;
+
+    //! @brief Which kind of socket a connection (and every coroutine that drives it) uses.
+    enum class ExecutionModel : std::uint8_t { Sync, Async };
+
+    template<class T>
+    inline constexpr ExecutionModel executionModelFor{
+        AsyncSocketConcept<T> ? ExecutionModel::Async : ExecutionModel::Sync
+    };
+
+    //! @brief The coroutine type of each execution model: `Utils::SyncTask` (eager, no stdexec) or `stdexec::task`.
+    template<ExecutionModel E, class T>
+    using TaskFor = std::conditional_t<E == ExecutionModel::Sync, Utils::SyncTask<T>, stdexec::task<T>>;
+
+    //! @brief The coroutine type that drives a socket of type `S`.
+    template<class S, class T>
+    using SocketTask = TaskFor<executionModelFor<S>, T>;
 
     //! @brief Everything the Http1 read coroutines need besides the message itself,
     //! the transfer source, the intermediate-recv window, the ceilings and the exchange deadline.

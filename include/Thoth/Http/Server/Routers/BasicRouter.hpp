@@ -6,8 +6,6 @@
 #include <string>
 #include <utility>
 
-#include <exec/task.hpp>
-
 #include <Thoth/Dsa/LinearMap.hpp>
 #include <Thoth/Http/Server/Definitions.hpp>
 #include <Thoth/Http/Server/Router.hpp>
@@ -56,7 +54,7 @@ namespace Thoth::Http {
     //! @brief A simple router.
     template<CommonSocketConcept Socket>
     struct BasicRouter {
-        using ResolvedPair = exec::task<std::pair<ResponseHead, AnyBodyOut>>;
+        using ResolvedPair = stdexec::task<std::pair<ResponseHead, AnyBodyOut>>;
 
 
         template<class F>

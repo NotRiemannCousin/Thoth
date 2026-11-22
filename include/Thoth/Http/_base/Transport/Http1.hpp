@@ -9,15 +9,11 @@
 #include <optional>
 #include <utility>
 
-#include <exec/task.hpp>
-
 namespace Thoth::Http::Transport {
     //! @brief The head's own opinion about the connection, the response and the house rules are decided elsewhere.
     //! HTTP/1.1 lives unless it says `close`, HTTP/1.0 dies unless it says `keep-alive`.
     template<class HeadT>
     bool HeadWantsKeepAlive(const HeadT& head);
-
-    using RequestPair = std::pair<std::string, RequestHead>;
 
     //! @brief Class that makes the HTTP/1.X communication. It transforms "bytes on the wire" into request/response
     //! pieces and back. It's just the act of send/receive data, no connection pooling, method resolution, routing, etc.
@@ -73,7 +69,7 @@ namespace Thoth::Http::Transport {
     //! ## Error model
     //!
     //! Becuase of how senders/async C++ works, errors are thrown, not returned. A single try/catch at the Client/Server
-    //! boundary will convert them back into the `expected<>` world in sync sockets and given that `exec::task` maps the
+    //! boundary will convert them back into the `expected<>` world in sync sockets and given that `stdexec::task` maps the
     //! error channel to `std::exception_ptr`, you can remap it back to `ThothError` using `let_error`. (it's sad but is
     //! the price to pay for a single simple implementation):
     //!
@@ -121,33 +117,33 @@ namespace Thoth::Http::Transport {
 
         //! @brief Request line + headers. See @ref http1_read_tree.
         template<CommonSocketConcept S>
-        static exec::task<RequestPair> ReadRequestHead(ReadContext<S>& context);
+        static SocketTask<S, RequestPair> ReadRequestHead(ReadContext<S>& context);
 
         //! @brief Status line + headers. See @ref http1_read_tree.
         template<CommonSocketConcept S>
-        static exec::task<ResponseHead> ReadResponseHead(ReadContext<S>& context);
+        static SocketTask<S, ResponseHead> ReadResponseHead(ReadContext<S>& context);
 
 
 
         //! @brief Head + body of a request. Method text comes back as a raw string (see class doc).
         template<CommonSocketConcept S, IncomingBodyConcept Body, class F>
             requires BodyFactoryConcept<F, Body, RequestHead>
-        static exec::task<std::pair<RequestPair, Body>> ReadRequest(ReadContext<S>& context, F&& bodyFactory);
+        static SocketTask<S, std::pair<RequestPair, Body>> ReadRequest(ReadContext<S>& context, F&& bodyFactory);
 
         //! @copydoc ReadRequest
         template<CommonSocketConcept S, IncomingBodyConcept Body>
             requires std::default_initializable<Body>
-        static exec::task<std::pair<RequestPair, Body>> ReadRequest(ReadContext<S>& context);
+        static SocketTask<S, std::pair<RequestPair, Body>> ReadRequest(ReadContext<S>& context);
 
         //! @brief Head + body of a response. The client assemblies `Response<Method, Body>` from the
         //! `pair<ResponseHead, Body>` returned.
         template<CommonSocketConcept S, IncomingBodyConcept Body, class F>
             requires BodyFactoryConcept<F, Body, ResponseHead>
-        static exec::task<std::pair<ResponseHead, Body>> ReadResponse(ReadContext<S>& context, F&& bodyFactory);
+        static SocketTask<S, std::pair<ResponseHead, Body>> ReadResponse(ReadContext<S>& context, F&& bodyFactory);
 
         template<CommonSocketConcept S, IncomingBodyConcept Body>
             requires std::default_initializable<Body>
-        static exec::task<std::pair<ResponseHead, Body>> ReadResponse(ReadContext<S>& context);
+        static SocketTask<S, std::pair<ResponseHead, Body>> ReadResponse(ReadContext<S>& context);
 
 
 
@@ -157,12 +153,12 @@ namespace Thoth::Http::Transport {
         //! windows pushed through `BodyIo::Write` and one `BodyIo::FinishWrite` at the end (only on success).
         template<CommonSocketConcept S, IncomingBodyConcept Body, class HeadT, class F>
             requires BodyFactoryConcept<F, Body, HeadT>
-        static exec::task<Body> ReadBody(ReadContext<S>& context, const HeadT& head, F&& bodyFactory);
+        static SocketTask<S, Body> ReadBody(ReadContext<S>& context, const HeadT& head, F&& bodyFactory);
 
         //! @copydoc ReadBody
         template<CommonSocketConcept S, IncomingBodyConcept Body, class HeadT>
             requires std::default_initializable<Body>
-        static exec::task<Body> ReadBody(ReadContext<S>& context, const HeadT& head);
+        static SocketTask<S, Body> ReadBody(ReadContext<S>& context, const HeadT& head);
 
 #pragma endregion
 
@@ -171,13 +167,13 @@ namespace Thoth::Http::Transport {
         //! @brief Formats request line + headers (via `std::formatter<RequestHead>`) and sends everything in a single
         //! send call.
         template<CommonSocketConcept S, MethodConcept Method>
-        static exec::task<void> WriteRequestHead(S& socket, const RequestHead& head,
+        static SocketTask<S, void> WriteRequestHead(S& socket, const RequestHead& head,
             std::optional<ExchangeDeadline> deadline = std::nullopt);
 
         //! @brief Formats status line + headers (via `std::formatter<ResponseHead>`) and sends everything in a single
         //! send call.
         template<CommonSocketConcept S>
-        static exec::task<void> WriteResponseHead(S& socket, const ResponseHead& head,
+        static SocketTask<S, void> WriteResponseHead(S& socket, const ResponseHead& head,
             std::optional<ExchangeDeadline> deadline = std::nullopt);
 
 
@@ -187,7 +183,7 @@ namespace Thoth::Http::Transport {
         //! original must stay untouched.
         //! If the Server needs custom framing control, call the three pieces directly instead.
         template<CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body>
-        static exec::task<void> WriteRequest(S& socket, Request<Method, Body>& request,
+        static SocketTask<S, void> WriteRequest(S& socket, Request<Method, Body>& request,
             std::optional<ExchangeDeadline> deadline = std::nullopt);
 
         //! @brief `PrepareBodyHeaders` + head + body, in order. Takes the message by non-const reference because the
@@ -195,7 +191,7 @@ namespace Thoth::Http::Transport {
         //! original must stay untouched.
         //! If the Server needs custom framing control, call the three pieces directly instead.
         template<CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body>
-        static exec::task<void> WriteResponse(S& socket, Response<Method, Body>& response,
+        static SocketTask<S, void> WriteResponse(S& socket, Response<Method, Body>& response,
             std::optional<ExchangeDeadline> deadline = std::nullopt);
 
 
@@ -205,7 +201,7 @@ namespace Thoth::Http::Transport {
         //! defensively (a zero sized chunk on the wire is the last-chunk marker).
         //! @return Total body bytes written (framing bytes excluded).
         template<CommonSocketConcept S, OutgoingBodyConcept Body>
-        static exec::task<std::size_t> WriteBody(S& socket, Body& body,
+        static SocketTask<S, std::size_t> WriteBody(S& socket, Body& body,
             std::optional<ExchangeDeadline> deadline = std::nullopt);
 
 #pragma endregion

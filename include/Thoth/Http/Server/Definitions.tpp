@@ -4,14 +4,14 @@ namespace Thoth::Http {
     template<CommonSocketConcept Socket>
     template<IncomingBodyConcept Body, class F>
         requires RequestBodyFactoryConcept<F, Body>
-    exec::task<Body> Exchange<Socket>::ReadAs(F&& factory) {
+    stdexec::task<Body> Exchange<Socket>::ReadAs(F&& factory) {
         bodyRead = true;
         co_return co_await Transport::Http1::ReadBody<Socket, Body>(context, head, std::forward<F>(factory));
     }
 
     template<CommonSocketConcept Socket>
     template<MethodConcept Method, IncomingBodyConcept Body>
-    exec::task<Request<Method, Body>> Exchange<Socket>::ReadRequest() {
+    stdexec::task<Request<Method, Body>> Exchange<Socket>::ReadRequest() {
         auto body{ co_await ReadAs<Body>([](const RequestHead&) -> std::expected<Body, ThothError> {
             return Body{};
         }) };
@@ -33,7 +33,7 @@ namespace Thoth::Http {
     }
 
     template<CommonSocketConcept Socket>
-    exec::task<Exchange<Socket>> ReceiveHead(ReadContext<Socket>& context, const HostPolicy& hosts) {
+    stdexec::task<Exchange<Socket>> ReceiveHead(ReadContext<Socket>& context, const HostPolicy& hosts) {
         auto headRes{ co_await Transport::Http1::ReadRequestHead(context) };
         RequestHead& head{ headRes.second };
 

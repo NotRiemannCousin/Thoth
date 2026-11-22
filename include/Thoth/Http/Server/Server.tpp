@@ -1,13 +1,15 @@
 #pragma once
 
+#include <algorithm>
 #include <exception>
 #include <utility>
 #include <variant>
 
 #include <exec/repeat_until.hpp>
 #include <exec/finally.hpp>
-#include <exec/task.hpp>
 #include <stdexec/execution.hpp>
+
+#include <Thoth/Utils/Time.hpp>
 
 namespace Thoth::Http {
 
@@ -31,20 +33,22 @@ namespace Thoth::Http {
 
         // "At least I tried to reply...".
         template<CommonSocketConcept SocketT>
-        auto SendBestEffort(SocketT& conn, const StatusCodeEnum status) {
+        auto SendBestEffort(SocketT& conn, const StatusCodeEnum status,
+                            const std::optional<ExchangeDeadline>& deadline = {}) {
             ResponseHeaders headers;
             headers.ContentLength().Set(0);
             headers.Connection().Add("close");
 
             return stdexec::just(ResponseHead{ VersionEnum::Http1_1, status, std::move(headers) })
-                    | stdexec::let_value([&conn](const ResponseHead& head) noexcept {
-                        return Transport::Http1::WriteResponseHead(conn, head);
+                    | stdexec::let_value([&conn, &deadline](const ResponseHead& head) noexcept {
+                        return Transport::Http1::WriteResponseHead(conn, head, deadline);
                     })
                     | stdexec::upon_error([](auto&&) noexcept {});
         }
 
         template<CommonSocketConcept SocketT>
-        exec::task<void> ReplyAndClose(SocketT& conn, const ThothError& failure) {
+        stdexec::task<void> ReplyAndClose(SocketT& conn, const ThothError failure,
+                                       const std::optional<ExchangeDeadline> deadline = {}) {
             const StatusCodeEnum status{ std::visit(Hermes::Utils::Overloaded{
                    [](const StatusCodeEnum& s   ) { return s; },
                    [](const ConnectionErrorEnum&) { return StatusCodeEnum::InternalServerError; },
@@ -53,7 +57,7 @@ namespace Thoth::Http {
                }, failure) };
 
             if (!failure.Is<Hermes::ConnectionErrorEnum>())
-                co_await SendBestEffort(conn, status);
+                co_await SendBestEffort(conn, status, deadline);
 
             co_return;
         }
@@ -203,6 +207,12 @@ namespace Thoth::Http {
         std::shared_ptr info{ std::make_shared<ConnectionInfo>(std::move(conn), limits) };
 
         auto handle{ [this, info] {
+            // Every lap is bounded by the configured limits, so an idle keep-alive peer, a slowloris
+            // head or a dead connection releases its task instead of pinning the async scope forever
+            // (which would make Server::Stop() wait on m_scope.on_empty() indefinitely).
+            info->context.deadline = Utils::SatAddFromNow(std::max({
+                limits.headerTimeout, limits.bodyTimeout, limits.keepAliveIdle }));
+
             return stdexec::just()
                     | stdexec::let_value([this, info]{ return HandleOne(info->context, info->socket, info->reqCount); })
                     | stdexec::then([=](bool keepAlive){ ++info->reqCount; return !keepAlive; });
@@ -212,13 +222,14 @@ namespace Thoth::Http {
                 | stdexec::let_value(std::move(handle))
                 | exec::repeat_until()
                 | stdexec::let_error([info](std::exception_ptr failure) noexcept {
-                    return details_::ReplyAndClose(info->socket, details_::ExceptionToExpected(std::move(failure)))
+                    return details_::ReplyAndClose(info->socket, details_::ExceptionToExpected(std::move(failure)),
+                                                   info->context.deadline)
                             | stdexec::upon_error([](auto...){});
                 });
     }
 
     template<class Router, Hermes::AsyncListenerSocketConcept Socket>
-    exec::task<bool> Server<Router, Socket>::HandleOne(
+    stdexec::task<bool> Server<Router, Socket>::HandleOne(
         ReadContext<ServerSocket>& context, ServerSocket& conn, const std::size_t requestCount) const {
         Exchange<ServerSocket> exchange{ co_await ReceiveHead(context, hosts) };
 
@@ -259,9 +270,13 @@ namespace Thoth::Http {
         } };
 
         return stdexec::just(prepareSend())
-                | stdexec::let_value([&conn](ResponseReply& reply) {
-                    return Http1::WriteResponseHead(conn, reply.response.first)
-                            | stdexec::let_value([&conn, &reply] { return Http1::WriteBody(conn, reply.response.second); })
+                | stdexec::let_value([&conn, &request](ResponseReply& reply) {
+                    const auto& deadline{ request.context.deadline };
+
+                    return Http1::WriteResponseHead(conn, reply.response.first, deadline)
+                            | stdexec::let_value([&conn, &reply, &deadline] {
+                                return Http1::WriteBody(conn, reply.response.second, deadline);
+                            })
                             | stdexec::then([close = reply.close](std::size_t) { return !close; });
                 });
     }

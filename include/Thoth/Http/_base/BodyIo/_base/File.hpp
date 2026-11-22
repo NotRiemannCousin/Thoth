@@ -79,4 +79,4 @@ namespace Thoth::Http {
 #include <Thoth/Http/_base/BodyIo/_base/File.tpp>
 
 
-static_assert(Thoth::Http::SymetricBodyConcept<Thoth::Http::FileBody>);
+static_assert(Thoth::Http::SymmetricBodyConcept<Thoth::Http::FileBody>);

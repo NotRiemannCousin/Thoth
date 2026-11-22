@@ -57,7 +57,7 @@ namespace Thoth::Http {
     concept IntoPayloadConcept = IntoRequestPayloadConcept<TargetBody, Source> || IntoResponsePayloadConcept<TargetBody, Source>;
 
     template<class TargetBody, class Source>
-    concept SymetricPayloadConcept = IntoRequestPayloadConcept<TargetBody, Source> && IntoResponsePayloadConcept<TargetBody, Source>;
+    concept SymmetricPayloadConcept = IntoRequestPayloadConcept<TargetBody, Source> && IntoResponsePayloadConcept<TargetBody, Source>;
 
 #pragma endregion
 

@@ -18,44 +18,75 @@ namespace Thoth::Http::Transport {
         static constexpr std::string_view k_crlfCrlf { "\r\n\r\n" };
         static constexpr std::string_view k_lastChunk{ "0\r\n\r\n" };
 
-        //! @brief Send honoring the exchange deadline when the transport supports it.
-        template<CommonSocketConcept S, class T>
-        auto Send(S& socket, T&& data, const std::optional<ExchangeDeadline>& deadline) {
+        template<class Data>
+        auto ContextScheduler(const Data& data) {
+            if (!data.executionContext)
+                throw ThothError{ ConnectionErrorEnum::NoScheduler };
+
+            return data.executionContext->GetScheduler();
+        }
+
+        template<class Sender, class Scheduler>
+            requires stdexec::sender<Sender>
+        auto RaceDeadline(Sender&& sender, const Scheduler& sched, const ExchangeDeadline& deadline,
+                          ConnectionErrorEnum timeoutError) {
+            return exec::when_any(
+                std::forward<Sender>(sender),
+                exec::schedule_at(sched, deadline)
+                        | stdexec::let_value([timeoutError]() noexcept {
+                            return stdexec::just_error(timeoutError);
+                        })
+            );
+        }
+
+        template<CommonSocketConcept S>
+        auto Conn(typename S::DataType data, typename S::ConnOptions options, std::optional<ExchangeDeadline> deadline) {
             if constexpr (SyncSocketConcept<S>) {
-                typename S::SendOptions options{ .deadline = deadline };
-                return socket.Send(std::forward<T>(data), std::move(options));
+
+                if constexpr (requires { options.deadline; }) // TODO: Ok this is dumb, I need to make this better later
+                    if (deadline) options.deadline           = *deadline;
+                if constexpr (requires { options.connectionDeadline; })
+                    if (deadline) options.connectionDeadline = *deadline;
+                if constexpr (requires { options.handshakeTimeout; })
+                    if (deadline) options.handshakeTimeout = std::chrono::duration_cast<std::chrono::milliseconds>(
+                        *deadline - ExchangeDeadline::clock::now()
+                    );
+
+                return S::Connect(std::move(data), std::move(options));
             } else {
-                auto sendSender{ socket.Send(std::forward<T>(data)) };
-                auto sched{ stdexec::get_completion_scheduler<stdexec::set_value_t>(
-                            stdexec::get_env(sendSender)) };
-                return exec::when_any(
-                    std::move(sendSender),
-                    exec::schedule_at(sched, deadline.value_or(ExchangeDeadline::max()))
-                            | stdexec::let_value([] {
-                                return stdexec::just_error(ConnectionErrorEnum::SendTimeout);
-                            })
-                );
+                auto sched{ ContextScheduler(data) };
+                return RaceDeadline(S::Connect(std::move(data), std::move(options)), sched,
+                                    deadline.value_or(ExchangeDeadline::max()),
+                                    ConnectionErrorEnum::ConnectionTimeout);
             }
         }
 
-        //! @brief Recv honoring the exchange deadline when the transport supports it.
+        template<CommonSocketConcept S, class T>
+        auto Send(S& socket, T&& data, const std::optional<ExchangeDeadline>& deadline) {
+            if constexpr (SyncSocketConcept<S>) {
+                typename S::SendOptions options{};
+                options.deadline = deadline;
+                return socket.Send(std::forward<T>(data), std::move(options));
+            } else {
+                auto sched{ ContextScheduler(socket.GetSocketData()) };
+                return RaceDeadline(socket.Send(std::forward<T>(data)), sched,
+                                    deadline.value_or(ExchangeDeadline::max()),
+                                    ConnectionErrorEnum::SendTimeout);
+            }
+        }
+
         template<CommonSocketConcept S>
         auto Recv(S& socket, std::span<char> buffer, const Hermes::RecvModeEnum mode,
                           const std::optional<ExchangeDeadline>& deadline) {
             if constexpr (SyncSocketConcept<S>) {
-                typename S::RecvOptions options{ .deadline = deadline };
+                typename S::RecvOptions options{};
+                options.deadline = deadline;
                 return socket.Recv(std::move(buffer), mode, std::move(options));
             } else {
-                auto recvSender{ socket.Recv(buffer, mode) };
-                auto sched{ stdexec::get_completion_scheduler<stdexec::set_value_t>(
-                            stdexec::get_env(recvSender)) };
-                return exec::when_any(
-                    std::move(recvSender),
-                    exec::schedule_at(sched, deadline.value_or(ExchangeDeadline::max()))
-                            | stdexec::let_value([] {
-                                return stdexec::just_error(ConnectionErrorEnum::ReceiveTimeout);
-                            })
-                );
+                auto sched{ ContextScheduler(socket.GetSocketData()) };
+                return RaceDeadline(socket.Recv(buffer, mode), sched,
+                                    deadline.value_or(ExchangeDeadline::max()),
+                                    ConnectionErrorEnum::ReceiveTimeout);
             }
         }
     }
@@ -88,7 +119,7 @@ namespace Thoth::Http::Transport {
     //! @brief Brings one batch of bytes from the source into the ExchangeBuffer (the only place on the read side that
     //! co_awaits the source).
     template<CommonSocketConcept S>
-    exec::task<std::size_t> Fill(ReadContext<S>& context) {
+    SocketTask<S, std::size_t> Fill(ReadContext<S>& context) {
         const auto freeSpace{ context.buffer.Free() };
         if (freeSpace.empty())
             co_return std::size_t{ 0 };
@@ -108,7 +139,7 @@ namespace Thoth::Http::Transport {
     //! @brief Reads one CRLF-terminated line (CRLF consumed, not returned). A trailing CR is left in the window, as
     //! it may be the first half of a CRLF split by a Recv boundary and the next scan pairs it with the incoming LF.
     template<CommonSocketConcept S>
-    exec::task<std::string> ReadLine(ReadContext<S>& context, const std::size_t maxBytes) {
+    SocketTask<S, std::string> ReadLine(ReadContext<S>& context, const std::size_t maxBytes) {
         std::string line{};
 
         for (;;) {
@@ -149,7 +180,7 @@ namespace Thoth::Http::Transport {
 
     //! @brief Reads the header block (or the chunked-trailer block) line by line, accumulating it as "name: value\r\n...".
     template<CommonSocketConcept S>
-    exec::task<std::string> ReadHeaderBlock(ReadContext<S>& context) {
+    SocketTask<S, std::string> ReadHeaderBlock(ReadContext<S>& context) {
         std::string block{};
 
         for (;;) {
@@ -167,7 +198,7 @@ namespace Thoth::Http::Transport {
 
     //! @brief Consumes exactly one CRLF (the frame separator after each chunk's data).
     template<CommonSocketConcept S>
-    exec::task<void> ExpectCrlf(ReadContext<S>& context) {
+    SocketTask<S, void> ExpectCrlf(ReadContext<S>& context) {
         std::array<char, 2> acc{};
         std::size_t got{};
 
@@ -193,8 +224,8 @@ namespace Thoth::Http::Transport {
     //! @brief Pushes one window worth of bytes into the body through @ref BodyIo::Write, honoring the partial-write
     //! contract (every call consumes at least one byte or fails, ok with zero consumed kills the exchange instead of
     //! spinning on it). The bytes are already in the window, no Recv happens inside the loop.
-    template<IncomingBodyConcept Body>
-    exec::task<void> PushWindow(BodyIoFor<Body>& io, Body& body, std::span<std::byte> window) {
+    template<ExecutionModel E, IncomingBodyConcept Body>
+    TaskFor<E, void> PushWindow(BodyIoFor<Body>& io, Body& body, std::span<std::byte> window) {
         std::size_t taken{};
 
         while (taken < window.size()) {
@@ -211,7 +242,7 @@ namespace Thoth::Http::Transport {
     //! @brief Appends @p remaining bytes to the body, refilling through @ref Fill. The body is blind to the wire
     //! framing, it only sees a stream of windows pushed through @ref BodyIo::Write.
     template<CommonSocketConcept S, IncomingBodyConcept Body>
-    exec::task<void> ReadInto(ReadContext<S>& context, BodyIoFor<Body>& io, Body& body, std::uint64_t remaining) {
+    SocketTask<S, void> ReadInto(ReadContext<S>& context, BodyIoFor<Body>& io, Body& body, std::uint64_t remaining) {
         while (remaining > 0) {
             const auto window{ context.buffer.Available() };
 
@@ -222,7 +253,7 @@ namespace Thoth::Http::Transport {
             }
 
             const auto take{ std::min<std::uint64_t>(window.size(), remaining) };
-            co_await PushWindow(io, body, window.first(static_cast<std::size_t>(take)));
+            co_await PushWindow<executionModelFor<S>>(io, body, window.first(static_cast<std::size_t>(take)));
             context.buffer.Consume(static_cast<std::size_t>(take));
             remaining -= take;
         }
@@ -244,7 +275,7 @@ namespace Thoth::Http::Transport {
     //! @brief Parses the block into the head's typed headers and validates the
     //! framing declarations (CL and TE are mutually exclusive; TE must be chunked).
     template<CommonSocketConcept S, class HeadersT>
-    exec::task<HeadersT> ReadHeaders(ReadContext<S>& context) {
+    SocketTask<S, HeadersT> ReadHeaders(ReadContext<S>& context) {
         const auto block{ co_await ReadHeaderBlock(context) };
 
         auto headersRes{ HeadersT::Parse(block, context.limits.maxHeadBytes) };
@@ -260,7 +291,7 @@ namespace Thoth::Http::Transport {
     //! @brief Chunked body pump the chunk state (running total, current size, trailer phase) lives in these coroutine
     //! locals between suspensions. The body only sees windows, the chunk boundaries die here.
     template<CommonSocketConcept S, IncomingBodyConcept Body>
-    exec::task<void> ReadChunkedBody(ReadContext<S>& context, BodyIoFor<Body>& io, Body& body) {
+    SocketTask<S, void> ReadChunkedBody(ReadContext<S>& context, BodyIoFor<Body>& io, Body& body) {
         std::uint64_t totalBodySize{};
 
         for (;;) {
@@ -290,7 +321,7 @@ namespace Thoth::Http::Transport {
 #pragma region Http1::Read*
 
     template<CommonSocketConcept S>
-    exec::task<RequestPair> Http1::ReadRequestHead(ReadContext<S>& context) {
+    SocketTask<S, RequestPair> Http1::ReadRequestHead(ReadContext<S>& context) {
         constexpr std::string_view k_placeholderAuthority{ "thoth.invalid" };
 
         const auto line{ co_await ReadLine(context, context.limits.maxRequestLineBytes) };
@@ -325,7 +356,7 @@ namespace Thoth::Http::Transport {
     }
 
     template<CommonSocketConcept S>
-    exec::task<ResponseHead> Http1::ReadResponseHead(ReadContext<S>& context) {
+    SocketTask<S, ResponseHead> Http1::ReadResponseHead(ReadContext<S>& context) {
         const auto line{ co_await ReadLine(context, context.limits.maxRequestLineBytes) };
 
         // "HTTP/1.x SP ddd SP reason" - the space after the status is mandatory
@@ -358,7 +389,7 @@ namespace Thoth::Http::Transport {
 
     template<CommonSocketConcept S, IncomingBodyConcept Body, class F>
         requires BodyFactoryConcept<F, Body, RequestHead>
-    exec::task<std::pair<RequestPair, Body>> Http1::ReadRequest(ReadContext<S>& context, F&& bodyFactory) {
+    SocketTask<S, std::pair<RequestPair, Body>> Http1::ReadRequest(ReadContext<S>& context, F&& bodyFactory) {
         auto headRes{ co_await ReadRequestHead(context) };
         auto body{ co_await ReadBody<S, Body>(context, headRes.second, std::forward<F>(bodyFactory)) };
         co_return { std::move(headRes), std::move(body) };
@@ -366,14 +397,14 @@ namespace Thoth::Http::Transport {
 
     template<CommonSocketConcept S, IncomingBodyConcept Body>
         requires std::default_initializable<Body>
-    exec::task<std::pair<RequestPair, Body>> Http1::ReadRequest(ReadContext<S>& context) {
+    SocketTask<S, std::pair<RequestPair, Body>> Http1::ReadRequest(ReadContext<S>& context) {
         return ReadRequest<S, Body>(context, [](const RequestHead&) { return std::expected<Body, ThothError>{}; });
     }
 
 
     template<CommonSocketConcept S, IncomingBodyConcept Body, class F>
         requires BodyFactoryConcept<F, Body, ResponseHead>
-    exec::task<std::pair<ResponseHead, Body>> Http1::ReadResponse(ReadContext<S>& context, F&& bodyFactory) {
+    SocketTask<S, std::pair<ResponseHead, Body>> Http1::ReadResponse(ReadContext<S>& context, F&& bodyFactory) {
         auto head{ co_await ReadResponseHead(context) };
         auto body{ co_await ReadBody<S, Body>(context, head, std::forward<F>(bodyFactory)) };
         co_return { std::move(head), std::move(body) };
@@ -381,14 +412,14 @@ namespace Thoth::Http::Transport {
 
     template<CommonSocketConcept S, IncomingBodyConcept Body>
         requires std::default_initializable<Body>
-    exec::task<std::pair<ResponseHead, Body>> Http1::ReadResponse(ReadContext<S>& context) {
+    SocketTask<S, std::pair<ResponseHead, Body>> Http1::ReadResponse(ReadContext<S>& context) {
         return ReadResponse<S, Body>(context, [](const ResponseHead&) { return std::expected<Body, ThothError>{}; });
     }
 
 
     template<CommonSocketConcept S, IncomingBodyConcept Body, class HeadT, class F>
         requires BodyFactoryConcept<F, Body, HeadT>
-    exec::task<Body> Http1::ReadBody(ReadContext<S>& context, const HeadT& head, F&& bodyFactory) {
+    SocketTask<S, Body> Http1::ReadBody(ReadContext<S>& context, const HeadT& head, F&& bodyFactory) {
         auto bodyExp{ std::invoke(bodyFactory, head) }; // before any body byte (doc)
         if (!bodyExp)
             throw ThothError{ bodyExp.error() };
@@ -428,7 +459,7 @@ namespace Thoth::Http::Transport {
 
     template<CommonSocketConcept S, IncomingBodyConcept Body, class HeadT>
         requires std::default_initializable<Body>
-    exec::task<Body> Http1::ReadBody(ReadContext<S>& context, const HeadT& head) {
+    SocketTask<S, Body> Http1::ReadBody(ReadContext<S>& context, const HeadT& head) {
         return ReadBody<S, Body, HeadT>(context, head, [](const HeadT&) { return std::expected<Body, ThothError>{}; });
     }
 
@@ -437,18 +468,18 @@ namespace Thoth::Http::Transport {
 #pragma region Http1::Write*
 
     template<CommonSocketConcept S, MethodConcept Method>
-    exec::task<void>
+    SocketTask<S, void>
     Http1::WriteRequestHead(S& socket, const RequestHead& head, std::optional<ExchangeDeadline> deadline) {
         co_await Utils::Await(details_::Send(socket, std::format("{} {}", Method::MethodName(), head), deadline));
     }
 
     template<CommonSocketConcept S>
-    exec::task<void> Http1::WriteResponseHead(S& socket, const ResponseHead& head, std::optional<ExchangeDeadline> deadline) {
+    SocketTask<S, void> Http1::WriteResponseHead(S& socket, const ResponseHead& head, std::optional<ExchangeDeadline> deadline) {
         co_await Utils::Await(details_::Send(socket, std::format("{}", head), deadline));
     }
 
     template<CommonSocketConcept S, OutgoingBodyConcept Body>
-    exec::task<std::size_t> Http1::WriteBody(S& socket, Body& body, std::optional<ExchangeDeadline> deadline) {
+    SocketTask<S, std::size_t> Http1::WriteBody(S& socket, Body& body, std::optional<ExchangeDeadline> deadline) {
         BodyIoFor<Body> io{};
         const auto   size{ io.Size(body) };
         std::size_t  totalBytes{};
@@ -481,7 +512,7 @@ namespace Thoth::Http::Transport {
     }
 
     template<CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body>
-    exec::task<void>
+    SocketTask<S, void>
     Http1::WriteRequest(S& socket, Request<Method, Body>& request, std::optional<ExchangeDeadline> deadline) {
         PrepareBodyHeaders(request.headers, request.body);
         co_await WriteRequestHead<S, Method>(socket, request, deadline);
@@ -489,7 +520,7 @@ namespace Thoth::Http::Transport {
     }
 
     template<CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body>
-    exec::task<void>
+    SocketTask<S, void>
     Http1::WriteResponse(S& socket, Response<Method, Body>& response, std::optional<ExchangeDeadline> deadline) {
         PrepareBodyHeaders(response.headers, response.body);
         co_await WriteResponseHead(socket, response, deadline);

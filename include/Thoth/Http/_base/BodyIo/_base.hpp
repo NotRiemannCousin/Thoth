@@ -83,7 +83,7 @@ namespace Thoth::Http {
     concept BodyConcept = OutgoingBodyConcept<Body> || IncomingBodyConcept<Body>;
 
     template<class Body>
-    concept SymetricBodyConcept = OutgoingBodyConcept<Body> && IncomingBodyConcept<Body>;
+    concept SymmetricBodyConcept = OutgoingBodyConcept<Body> && IncomingBodyConcept<Body>;
 
 
 
@@ -97,7 +97,7 @@ namespace Thoth::Http {
     concept DefaultBodyConcept         = std::default_initializable<Body> && BodyConcept<Body>;
 
     template<class Body>
-    concept DefaultSymetricBodyConcept = std::default_initializable<Body> && SymetricBodyConcept<Body>;
+    concept DefaultSymmetricBodyConcept = std::default_initializable<Body> && SymmetricBodyConcept<Body>;
 
 
     //! @brief A factory producing an incoming body before the first body byte is consumed, so the Server can refuse a

@@ -47,15 +47,15 @@ namespace Thoth::Http {
                 const auto& body{ *static_cast<const AnyBodySlot<BodyT>*>(slot) };
                 return body.io.Size(body.body);
             }
-            static exec::task<std::optional<ByteView>> Read(void* slot) {
+            static stdexec::task<std::optional<ByteView>> Read(void* slot) {
                 auto& body{ *static_cast<AnyBodySlot<BodyT>*>(slot) };
                 co_return co_await Utils::Await(body.io.Read(body.body));
             }
-            static exec::task<WriteResult> Write(void* slot, std::span<std::byte> window) {
+            static stdexec::task<WriteResult> Write(void* slot, std::span<std::byte> window) {
                 auto& body{ *static_cast<AnyBodySlot<BodyT>*>(slot) };
                 co_return co_await Utils::Await(body.io.Write(body.body, window));
             }
-            static exec::task<void> FinishWrite(void* slot) {
+            static stdexec::task<void> FinishWrite(void* slot) {
                 auto& body{ *static_cast<AnyBodySlot<BodyT>*>(slot) };
                 co_await Utils::Await(body.io.FinishWrite(body.body));
             }
@@ -86,17 +86,17 @@ namespace Thoth::Http {
     }
 
     template<BodyDirection Dir>
-    exec::task<std::optional<ByteView>> BodyIo<AnyBody<Dir>>::Read(const AnyBody<Dir>& body) requires (Dir != BodyDirection::In) {
+    stdexec::task<std::optional<ByteView>> BodyIo<AnyBody<Dir>>::Read(const AnyBody<Dir>& body) requires (Dir != BodyDirection::In) {
         co_return co_await body.Read();
     }
 
     template<BodyDirection Dir>
-    exec::task<WriteResult> BodyIo<AnyBody<Dir>>::Write(AnyBody<Dir>& body, std::span<std::byte> window) requires (Dir != BodyDirection::Out) {
+    stdexec::task<WriteResult> BodyIo<AnyBody<Dir>>::Write(AnyBody<Dir>& body, std::span<std::byte> window) requires (Dir != BodyDirection::Out) {
         co_return co_await body.Write(window);
     }
 
     template<BodyDirection Dir>
-    exec::task<void> BodyIo<AnyBody<Dir>>::FinishWrite(AnyBody<Dir>& body)
+    stdexec::task<void> BodyIo<AnyBody<Dir>>::FinishWrite(AnyBody<Dir>& body)
         requires (Dir != BodyDirection::Out) {
         co_await body.FinishWrite();
     }
@@ -105,7 +105,7 @@ namespace Thoth::Http {
     template<BodyConcept BodyT>
         requires (Dir == BodyDirection::Out  && OutgoingBodyConcept<BodyT>)
               || (Dir == BodyDirection::In   && IncomingBodyConcept<BodyT>)
-              || (Dir == BodyDirection::Both && SymetricBodyConcept<BodyT>)
+              || (Dir == BodyDirection::Both && SymmetricBodyConcept<BodyT>)
     AnyBody<Dir>::AnyBody(BodyT&& body)
         requires (!std::same_as<std::remove_cvref_t<BodyT>, AnyBody>)
             : m_data{ new details_::AnyBodySlotFor<BodyT>{ std::forward<BodyT>(body) },
@@ -123,20 +123,20 @@ namespace Thoth::Http {
     }
 
     template<BodyDirection Dir>
-    exec::task<std::optional<ByteView>> AnyBody<Dir>::Read() const requires (Dir != BodyDirection::In) {
-        return m_vtable.read(m_data.get(), []() -> exec::task<std::optional<ByteView>> { co_return std::nullopt; });
+    stdexec::task<std::optional<ByteView>> AnyBody<Dir>::Read() const requires (Dir != BodyDirection::In) {
+        return m_vtable.read(m_data.get(), []() -> stdexec::task<std::optional<ByteView>> { co_return std::nullopt; });
     }
 
     template<BodyDirection Dir>
-    exec::task<WriteResult> AnyBody<Dir>::Write(std::span<std::byte> window) requires (Dir != BodyDirection::Out) {
-        return m_vtable.write(m_data.get(), [s = window.size()]() -> exec::task<WriteResult> {
+    stdexec::task<WriteResult> AnyBody<Dir>::Write(std::span<std::byte> window) requires (Dir != BodyDirection::Out) {
+        return m_vtable.write(m_data.get(), [s = window.size()]() -> stdexec::task<WriteResult> {
             co_return WriteResult{ s, {} };
         }, window);
     }
 
     template<BodyDirection Dir>
-    exec::task<void> AnyBody<Dir>::FinishWrite() requires (Dir != BodyDirection::Out) {
-        return m_vtable.finishWrite(m_data.get(), []() -> exec::task<void> { co_return; });
+    stdexec::task<void> AnyBody<Dir>::FinishWrite() requires (Dir != BodyDirection::Out) {
+        return m_vtable.finishWrite(m_data.get(), []() -> stdexec::task<void> { co_return; });
     }
 
     template<BodyDirection Dir>

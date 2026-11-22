@@ -33,9 +33,12 @@ add_library(ThothCompilerFlags INTERFACE)
 if(PROJECT_IS_TOP_LEVEL)
     if(MSVC)
         target_compile_options(ThothCompilerFlags INTERFACE
-                $<IF:$<CONFIG:Release>,/permissive- /O2 /GL /Oi /Ot /GT /Gw /Gy /Zc:inline /openmp:llvm,>
+                /permissive-
+                $<IF:$<CONFIG:Release>, /O2 /GL /Oi /Ot /GT /Gw /Gy /Zc:inline /openmp:llvm,>
         )
         target_link_options(ThothCompilerFlags INTERFACE $<IF:$<CONFIG:Release>,/LTCG,>)
+
+        target_link_options(ThothCompilerFlags INTERFACE $<$<CONFIG:Debug>:/INCREMENTAL:NO>)
     endif()
 endif()
 #endregion
@@ -78,9 +81,12 @@ target_sources(Thoth PRIVATE
         src/Thoth/Http/NHeaders/Request/RequestHeaders.cpp
         src/Thoth/Http/NHeaders/Response/ResponseHeaders.cpp
 
-        src/Thoth/Http/Client.cpp
         src/Thoth/Http/Request/Request.cpp
         src/Thoth/String/Utils.cpp
+        src/Thoth/Http/Client/Client.cpp
+        src/Thoth/Http/Client/ConnectionPool.cpp
+        src/Thoth/Http/Client/Http1Session.cpp
+        src/Thoth/Http/Client/Connection/ConnectSession.cpp
 
         src/Thoth/Http/Middleware/Decompress.cpp
         src/Thoth/Http/Middleware/Retry.cpp

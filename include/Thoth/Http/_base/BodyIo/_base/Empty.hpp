@@ -26,4 +26,4 @@ namespace Thoth::Http {
 
 #include <Thoth/Http/_base/BodyIo/_base/Empty.tpp>
 
-static_assert(Thoth::Http::SymetricBodyConcept<Thoth::Http::EmptyBody>);
+static_assert(Thoth::Http::SymmetricBodyConcept<Thoth::Http::EmptyBody>);

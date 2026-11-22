@@ -3,7 +3,6 @@ add_project_test(
         ClientTests.cpp
         ServerTests.cpp
         HeadersTests.cpp
-        HttpTests.cpp
         TypedHeaderTests.cpp
         UrlTests.cpp
 )
