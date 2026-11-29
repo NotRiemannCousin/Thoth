@@ -1,18 +1,29 @@
 <map id="include/Thoth/Http/Client" name="include/Thoth/Http/Client">
-<area shape="rect" id="node1" href="dir_2b930848939edf81047ea3b73a2c6d36.html" title="Response" alt="" coords="27,141,112,168"/>
-<area shape="rect" id="node2" href="dir_2e6b931faf85af8d43b2b55a026921d7.html" title="Request" alt="" coords="136,141,210,168"/>
-<area shape="rect" id="node3" href="dir_09d6a22b96cbdd451a8a41c9804b07f2.html" title="Methods" alt="" coords="235,141,312,168"/>
-<area shape="poly" id="edge1" href="dir_000007_000027.html" alt="" coords="72,90,72,126,67,124,69,94"/>
-<area shape="rect" id="edge1-headlabel" href="dir_000007_000027.html" title="3" alt="" coords="74,114,82,131"/>
-<area shape="poly" id="edge2" href="dir_000007_000025.html" alt="" coords="89,90,145,131,141,133,87,95"/>
-<area shape="rect" id="edge2-headlabel" href="dir_000007_000025.html" title="3" alt="" coords="141,114,149,131"/>
-<area shape="rect" id="node5" href="dir_f880e22beb3a295c632f44a8baa4cbe3.html" title="Middleware" alt="" coords="125,65,222,93"/>
-<area shape="poly" id="edge4" href="dir_000018_000027.html" alt="" coords="157,92,101,134,98,130,152,95"/>
-<area shape="rect" id="edge4-headlabel" href="dir_000018_000027.html" title="1" alt="" coords="103,128,111,145"/>
-<area shape="poly" id="edge5" href="dir_000018_000025.html" alt="" coords="175,91,176,126,171,124,172,95"/>
-<area shape="rect" id="edge5-headlabel" href="dir_000018_000025.html" title="1" alt="" coords="178,114,186,131"/>
-<area shape="poly" id="edge3" href="dir_000018_000017.html" alt="" coords="192,91,246,131,241,132,190,96"/>
-<area shape="rect" id="edge3-headlabel" href="dir_000018_000017.html" title="2" alt="" coords="242,114,250,131"/>
-<area shape="rect" id="clust2" href="dir_34181a9d08d1fd632c23cab62e0cd30c.html" alt="" coords="31,54,233,103"/>
-<area shape="rect" id="clust1" href="dir_41cc9e0bb4f1115e1fe2e2758d2bc168.html" title="Http" alt="" coords="16,16,323,179"/>
+<area shape="rect" id="node1" href="dir_2b930848939edf81047ea3b73a2c6d36.html" title="Response" alt="" coords="128,141,213,168"/>
+<area shape="rect" id="node2" href="dir_2e6b931faf85af8d43b2b55a026921d7.html" title="Request" alt="" coords="238,141,312,168"/>
+<area shape="rect" id="node3" href="dir_09d6a22b96cbdd451a8a41c9804b07f2.html" title="Methods" alt="" coords="27,141,104,168"/>
+<area shape="rect" id="node4" href="dir_6d460459f27754ca35b4b479a204ef1f.html" title="_base" alt="" coords="336,141,395,168"/>
+<area shape="poly" id="edge1" href="dir_000008_000029.html" alt="" coords="228,91,194,131,191,127,223,93"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000008_000029.html" title="3" alt="" coords="197,124,205,141"/>
+<area shape="poly" id="edge2" href="dir_000008_000027.html" alt="" coords="244,90,263,128,258,126,241,95"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000008_000027.html" title="3" alt="" coords="263,112,271,129"/>
+<area shape="rect" id="node6" href="dir_ba128d832b40a04f7dd5ccedf44ac877.html" title="Connection" alt="" coords="290,65,384,93"/>
+<area shape="poly" id="edge6" href="dir_000009_000029.html" alt="" coords="310,93,215,137,213,132,305,94"/>
+<area shape="rect" id="edge6-headlabel" href="dir_000009_000029.html" title="1" alt="" coords="216,132,224,149"/>
+<area shape="poly" id="edge5" href="dir_000009_000027.html" alt="" coords="328,92,297,131,294,127,324,94"/>
+<area shape="rect" id="edge5-headlabel" href="dir_000009_000027.html" title="1" alt="" coords="300,123,308,140"/>
+<area shape="poly" id="edge4" href="dir_000009_000000.html" alt="" coords="344,91,357,127,353,125,341,95"/>
+<area shape="rect" id="edge4-headlabel" href="dir_000009_000000.html" title="4" alt="" coords="358,112,366,129"/>
+<area shape="rect" id="node8" href="dir_2d830115d85308f46eeefe3ce749e641.html" title="Utils" alt="" coords="420,141,471,168"/>
+<area shape="poly" id="edge3" href="dir_000009_000037.html" alt="" coords="357,91,416,132,411,132,356,96"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000009_000037.html" title="2" alt="" coords="412,115,420,132"/>
+<area shape="rect" id="node7" href="dir_f880e22beb3a295c632f44a8baa4cbe3.html" title="Middleware" alt="" coords="85,65,182,93"/>
+<area shape="poly" id="edge8" href="dir_000020_000029.html" alt="" coords="141,91,160,127,155,127,139,96"/>
+<area shape="rect" id="edge8-headlabel" href="dir_000020_000029.html" title="1" alt="" coords="159,112,167,129"/>
+<area shape="poly" id="edge9" href="dir_000020_000027.html" alt="" coords="159,91,239,132,233,134,158,96"/>
+<area shape="rect" id="edge9-headlabel" href="dir_000020_000027.html" title="1" alt="" coords="233,116,241,133"/>
+<area shape="poly" id="edge7" href="dir_000020_000019.html" alt="" coords="123,92,90,131,86,127,119,95"/>
+<area shape="rect" id="edge7-headlabel" href="dir_000020_000019.html" title="2" alt="" coords="92,124,100,141"/>
+<area shape="rect" id="clust2" href="dir_34181a9d08d1fd632c23cab62e0cd30c.html" alt="" coords="73,54,395,103"/>
+<area shape="rect" id="clust1" href="dir_41cc9e0bb4f1115e1fe2e2758d2bc168.html" title="Http" alt="" coords="16,16,405,179"/>
 </map>

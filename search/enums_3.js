@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['headererrorenum_0',['HeaderErrorEnum',['../namespace_thoth_1_1_http_1_1_n_headers.html#abfba8c695632baa83d33e0f1f597e9dd',1,'Thoth::Http::NHeaders']]]
+  ['executionmodel_0',['ExecutionModel',['../namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01',1,'Thoth::Http']]]
 ];

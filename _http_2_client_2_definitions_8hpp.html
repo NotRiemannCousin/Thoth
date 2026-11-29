@@ -155,19 +155,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_http_2_client
   <div class="headertitle"><div class="title">Definitions.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;Hermes/Endpoint/IpEndpoint/IpAddress.hpp&gt;</code><br />
+<div class="textblock"><code>#include &lt;ratio&gt;</code><br />
 <code>#include &lt;<a class="el" href="_request_8hpp_source.html">Thoth/Http/Request/Request.hpp</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="_response_8hpp_source.html">Thoth/Http/Response/Response.hpp</a>&gt;</code><br />
-<code>#include &lt;Thoth/Http/Client/Definitions.tpp&gt;</code><br />
+<code>#include &lt;Hermes/Socket/Async/_base/ExecutionContext/FastIoExecutionContext.hpp&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for Definitions.hpp:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2_client_2_definitions_8hpp__incl.svg" width="3947" height="687"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2_client_2_definitions_8hpp__incl.svg" width="3666" height="519"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2_client_2_definitions_8hpp__dep__incl.svg" width="1039" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2_client_2_definitions_8hpp__dep__incl.svg" width="1127" height="384"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="_http_2_client_2_definitions_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -176,10 +175,6 @@ This graph shows which files directly or indirectly include this file:</div>
 Classes</h2></td></tr>
 <tr class="memitem:Thoth_3A_3AHttp_3A_3AClientOptions" id="r_Thoth_3A_3AHttp_3A_3AClientOptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">Thoth::Http::ClientOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration options for HTTP exchanges performed by <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Client">Client</a>.  <a href="struct_thoth_1_1_http_1_1_client_options.html#details">More...</a><br /></td></tr>
-<tr class="memitem:Thoth_3A_3AHttp_3A_3AClientConnection" id="r_Thoth_3A_3AHttp_3A_3AClientConnection"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_connection.html">Thoth::Http::ClientConnection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores per-connection information for an open socket managed by a <a class="el" href="namespace_thoth.html">Thoth</a> HTTP client.  <a href="struct_thoth_1_1_http_1_1_client_connection.html#details">More...</a><br /></td></tr>
-<tr class="memitem:Thoth_3A_3AHttp_3A_3AClientConnection_3A_3ASendOptions" id="r_Thoth_3A_3AHttp_3A_3AClientConnection_3A_3ASendOptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_connection_1_1_send_options.html">Thoth::Http::ClientConnection::SendOptions</a></td></tr>
-<tr class="memitem:Thoth_3A_3AHttp_3A_3AClientConnectionKey" id="r_Thoth_3A_3AHttp_3A_3AClientConnectionKey"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_connection_key.html">Thoth::Http::ClientConnectionKey</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -189,6 +184,12 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
 <tr class="memitem:Thoth_3A_3AHttp_3A_3AResponseBodyFactoryConcept" id="r_Thoth_3A_3AHttp_3A_3AResponseBodyFactoryConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_response_body_factory_concept.html">Thoth::Http::ResponseBodyFactoryConcept</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a761de87434f1480930f39f6cb9d900cb" id="r_a761de87434f1480930f39f6cb9d900cb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespace_thoth_1_1_http.html#a761de87434f1480930f39f6cb9d900cb">Thoth::Http::VersionPolicyEnum</a> { <a class="el" href="namespace_thoth_1_1_http.html#a761de87434f1480930f39f6cb9d900cba1649aed298f99d587e2eb30c1db5946b">Thoth::Http::Exact</a>
+, <a class="el" href="namespace_thoth_1_1_http.html#a761de87434f1480930f39f6cb9d900cba8174b398bee4fe8d1f8f4bb128b259da">Thoth::Http::UpTo</a>
+ }</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

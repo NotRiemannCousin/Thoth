@@ -9,5 +9,7 @@ var dir_2d830115d85308f46eeefe3ce749e641 =
     [ "Monostate.hpp", "_utils_2_monostate_8hpp.html", "_utils_2_monostate_8hpp" ],
     [ "Optional.hpp", "_utils_2_optional_8hpp.html", "_utils_2_optional_8hpp" ],
     [ "Scanner.hpp", "_scanner_8hpp.html", "_scanner_8hpp" ],
+    [ "SyncTask.hpp", "_sync_task_8hpp.html", "_sync_task_8hpp" ],
+    [ "Time.hpp", "_time_8hpp.html", "_time_8hpp" ],
     [ "Traits.hpp", "_traits_8hpp.html", "_traits_8hpp" ]
 ];

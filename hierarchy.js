@@ -10,6 +10,7 @@ var hierarchy =
     [ "Thoth::Http::BodyIo&lt; EmptyBody &gt;", "struct_thoth_1_1_http_1_1_body_io_3_01_empty_body_01_4.html", null ],
     [ "Thoth::Http::BodyIo&lt; FileBody &gt;", "struct_thoth_1_1_http_1_1_body_io_3_01_file_body_01_4.html", null ],
     [ "Thoth::Http::BodyIo&lt; R &gt;", "struct_thoth_1_1_http_1_1_body_io_3_01_r_01_4.html", null ],
+    [ "Thoth::Http::BodyIo&lt; RefBody&lt; Body &gt; &gt;", "struct_thoth_1_1_http_1_1_body_io_3_01_ref_body_3_01_body_01_4_01_4.html", null ],
     [ "Thoth::Http::BodyIo&lt; std::string &gt;", "struct_thoth_1_1_http_1_1_body_io_3_01std_1_1string_01_4.html", null ],
     [ "Thoth::Http::details_::BytesIntoPayload&lt; R &gt;", null, [
       [ "Thoth::Http::IntoPayload< std::vector< std::byte >, R >", "struct_thoth_1_1_http_1_1_into_payload_3_01std_1_1vector_3_01std_1_1byte_01_4_00_01_r_01_4.html", null ]
@@ -17,10 +18,10 @@ var hierarchy =
     [ "Thoth::Http::NHeaders::Challenge", "struct_thoth_1_1_http_1_1_n_headers_1_1_challenge.html", null ],
     [ "Thoth::String::CharSequences", "struct_thoth_1_1_string_1_1_char_sequences.html", null ],
     [ "Thoth::Http::Client", "struct_thoth_1_1_http_1_1_client.html", null ],
-    [ "Thoth::Http::ClientConnection", "struct_thoth_1_1_http_1_1_client_connection.html", null ],
-    [ "Thoth::Http::ClientConnectionKey", "struct_thoth_1_1_http_1_1_client_connection_key.html", null ],
-    [ "Thoth::Http::ClientJanitor", "struct_thoth_1_1_http_1_1_client_janitor.html", null ],
     [ "Thoth::Http::ClientOptions", "struct_thoth_1_1_http_1_1_client_options.html", null ],
+    [ "Thoth::Http::ConnectionPool::Connection&lt; E &gt;", "struct_thoth_1_1_http_1_1_connection_pool_1_1_connection.html", null ],
+    [ "Thoth::Http::ConnectionKey", "struct_thoth_1_1_http_1_1_connection_key.html", null ],
+    [ "Thoth::Http::ConnectionPool", "struct_thoth_1_1_http_1_1_connection_pool.html", null ],
     [ "Thoth::Http::NHeaders::Cookie", "struct_thoth_1_1_http_1_1_n_headers_1_1_cookie.html", null ],
     [ "Thoth::Dsa::Cow&lt; RefT, OwnT &gt;", "struct_thoth_1_1_dsa_1_1_cow.html", null ],
     [ "Thoth::Http::DeleteMethod", "struct_thoth_1_1_http_1_1_delete_method.html", null ],
@@ -29,6 +30,7 @@ var hierarchy =
     [ "Thoth::Http::NHeaders::EntityTag", "struct_thoth_1_1_http_1_1_n_headers_1_1_entity_tag.html", null ],
     [ "Thoth::Http::Exchange&lt; Socket &gt;", "struct_thoth_1_1_http_1_1_exchange.html", null ],
     [ "Thoth::Http::ExchangeBuffer", "struct_thoth_1_1_http_1_1_exchange_buffer.html", null ],
+    [ "Thoth::Http::ExchangeOptions", "struct_thoth_1_1_http_1_1_exchange_options.html", null ],
     [ "std::false_type", null, [
       [ "Thoth::Http::BasicRouterMiddlewareTraits< T, Socket >", "struct_thoth_1_1_http_1_1_basic_router_middleware_traits_3_01_t_00_01_socket_01_4.html", null ],
       [ "Thoth::Http::BasicRouterMiddlewareTraits< class, class, class >", "struct_thoth_1_1_http_1_1_basic_router_middleware_traits.html", null ]
@@ -97,6 +99,9 @@ var hierarchy =
       [ "Thoth::Utils::PartitionExpectedFn", "struct_thoth_1_1_utils_1_1_partition_expected_fn.html", null ]
     ] ],
     [ "Thoth::Http::ReadContext&lt; SourceT &gt;", "struct_thoth_1_1_http_1_1_read_context.html", null ],
+    [ "Thoth::Utils::ReadyAwaiter&lt; T &gt;", "struct_thoth_1_1_utils_1_1_ready_awaiter.html", null ],
+    [ "Thoth::Utils::ReadyAwaiter&lt; void &gt;", "struct_thoth_1_1_utils_1_1_ready_awaiter_3_01void_01_4.html", null ],
+    [ "Thoth::Http::RefBody&lt; Body &gt;", "struct_thoth_1_1_http_1_1_ref_body.html", null ],
     [ "Thoth::Http::RequestEntry&lt; Method, Body &gt;", "struct_thoth_1_1_http_1_1_request_entry.html", null ],
     [ "Thoth::Http::RequestHead", "struct_thoth_1_1_http_1_1_request_head.html", [
       [ "Thoth::Http::Request< PostMethod >", "struct_thoth_1_1_http_1_1_request.html", null ],
@@ -127,12 +132,21 @@ var hierarchy =
     [ "Thoth::Utils::Scanner&lt; std::monostate &gt;", "struct_thoth_1_1_utils_1_1_scanner_3_01std_1_1monostate_01_4.html", null ],
     [ "Thoth::Utils::Scanner&lt; std::string &gt;", "struct_thoth_1_1_utils_1_1_scanner_3_01std_1_1string_01_4.html", null ],
     [ "Thoth::Utils::Scanner&lt; T &gt;", "struct_thoth_1_1_utils_1_1_scanner_3_01_t_01_4.html", null ],
-    [ "Thoth::Http::ClientConnection::SendOptions", "struct_thoth_1_1_http_1_1_client_connection_1_1_send_options.html", null ],
     [ "Thoth::Http::Server&lt; Router, Socket &gt;", "struct_thoth_1_1_http_1_1_server.html", null ],
+    [ "Thoth::Http::Session&lt; E &gt;", "struct_thoth_1_1_http_1_1_session.html", null ],
+    [ "Thoth::Http::Session&lt; executionModelFor&lt; Sock &gt; &gt;", "struct_thoth_1_1_http_1_1_session.html", [
+      [ "Thoth::Http::Http1Session< Sock >", "struct_thoth_1_1_http_1_1_http1_session.html", null ]
+    ] ],
+    [ "Thoth::Http::SessionHandle&lt; E &gt;", "class_thoth_1_1_http_1_1_session_handle.html", null ],
     [ "Thoth::Utils::SharedInputView&lt; Range &gt;", "struct_thoth_1_1_utils_1_1_shared_input_view.html", null ],
     [ "Thoth::NJson::StringOwn", "struct_thoth_1_1_n_json_1_1_string_own.html", null ],
     [ "Thoth::NJson::StringRef", "struct_thoth_1_1_n_json_1_1_string_ref.html", null ],
     [ "Thoth::Http::NHeaders::SuffixedRange", "struct_thoth_1_1_http_1_1_n_headers_1_1_suffixed_range.html", null ],
+    [ "Thoth::Utils::details_::SyncAwaitTransform", null, [
+      [ "Thoth::Utils::SyncTask< T >::promise_type", "struct_thoth_1_1_utils_1_1_sync_task_1_1promise__type.html", null ],
+      [ "Thoth::Utils::SyncTask< T >::promise_type", "struct_thoth_1_1_utils_1_1_sync_task_1_1promise__type.html", null ]
+    ] ],
+    [ "Thoth::Utils::SyncTask&lt; T &gt;", "struct_thoth_1_1_utils_1_1_sync_task.html", null ],
     [ "Thoth::Http::details_::TextIntoPayload&lt; T &gt;", null, [
       [ "Thoth::Http::IntoPayload< std::string, T >", "struct_thoth_1_1_http_1_1_into_payload_3_01std_1_1string_00_01_t_01_4.html", null ]
     ] ],
@@ -148,6 +162,9 @@ var hierarchy =
     [ "Thoth::Http::Url", "struct_thoth_1_1_http_1_1_url.html", null ],
     [ "Thoth::Http::NHeaders::ValueProxy&lt; IsConst, Ts &gt;", "struct_thoth_1_1_http_1_1_n_headers_1_1_value_proxy.html", null ],
     [ "std::variant", null, [
+      [ "Thoth::Http::BasicHost< std::string >", "struct_thoth_1_1_http_1_1_basic_host.html", null ],
+      [ "Thoth::Http::BasicHost< std::string_view >", "struct_thoth_1_1_http_1_1_basic_host.html", null ],
+      [ "Thoth::Http::BasicHost< Str >", "struct_thoth_1_1_http_1_1_basic_host.html", null ],
       [ "Thoth::NJson::Key", "struct_thoth_1_1_n_json_1_1_key.html", null ],
       [ "Thoth::NJson::KeyView", "struct_thoth_1_1_n_json_1_1_key_view.html", null ],
       [ "Thoth::NJson::Number", "struct_thoth_1_1_n_json_1_1_number.html", null ]
@@ -155,6 +172,5 @@ var hierarchy =
     [ "std::ranges::view_interface", null, [
       [ "Thoth::NJson::JsonItemsView< IsConst >", "class_thoth_1_1_n_json_1_1_json_items_view.html", null ]
     ] ],
-    [ "Thoth::Http::NHeaders::Weighted&lt; T &gt;", "struct_thoth_1_1_http_1_1_n_headers_1_1_weighted.html", null ],
-    [ "Body", "class_body.html", null ]
+    [ "Thoth::Http::NHeaders::Weighted&lt; T &gt;", "struct_thoth_1_1_http_1_1_n_headers_1_1_weighted.html", null ]
 ];

@@ -162,6 +162,9 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Range adaptor closure behind Collect.  <a href="struct_thoth_1_1_utils_1_1_collect_fn.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PartitionExpectedFn" id="r_PartitionExpectedFn"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_partition_expected_fn.html">PartitionExpectedFn</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Range adaptor closure behind PartitionExpected.  <a href="struct_thoth_1_1_utils_1_1_partition_expected_fn.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ReadyAwaiter" id="r_ReadyAwaiter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_ready_awaiter.html">ReadyAwaiter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An awaiter that is always ready (nothing to suspend on).  <a href="struct_thoth_1_1_utils_1_1_ready_awaiter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ReadyAwaiter_3C_20void_20_3E" id="r_ReadyAwaiter_3C_20void_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_ready_awaiter_3_01void_01_4.html">ReadyAwaiter&lt; void &gt;</a></td></tr>
 <tr class="memitem:Scanner" id="r_Scanner"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_scanner.html">Scanner</a></td></tr>
 <tr class="memitem:Scanner_3C_20std_3A_3Achrono_3A_3Aduration_3C_20Ped_2C_20Ratio_20_3E_20_3E" id="r_Scanner_3C_20std_3A_3Achrono_3A_3Aduration_3C_20Ped_2C_20Ratio_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_scanner_3_01std_1_1chrono_1_1duration_3_01_ped_00_01_ratio_01_4_01_4.html">Scanner&lt; std::chrono::duration&lt; Ped, Ratio &gt; &gt;</a></td></tr>
 <tr class="memitem:Scanner_3C_20std_3A_3Achrono_3A_3Autc_5Fclock_3A_3Atime_5Fpoint_20_3E" id="r_Scanner_3C_20std_3A_3Achrono_3A_3Autc_5Fclock_3A_3Atime_5Fpoint_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_scanner_3_01std_1_1chrono_1_1utc__clock_1_1time__point_01_4.html">Scanner&lt; std::chrono::utc_clock::time_point &gt;</a></td></tr>
@@ -169,6 +172,8 @@ Classes</h2></td></tr>
 <tr class="memitem:Scanner_3C_20std_3A_3Astring_20_3E" id="r_Scanner_3C_20std_3A_3Astring_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_scanner_3_01std_1_1string_01_4.html">Scanner&lt; std::string &gt;</a></td></tr>
 <tr class="memitem:Scanner_3C_20T_20_3E" id="r_Scanner_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_scanner_3_01_t_01_4.html">Scanner&lt; T &gt;</a></td></tr>
 <tr class="memitem:SharedInputView" id="r_SharedInputView"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_shared_input_view.html">SharedInputView</a></td></tr>
+<tr class="memitem:SyncTask" id="r_SyncTask"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_utils_1_1_sync_task.html">SyncTask</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A wrapper to sync code in the C++ coroutines pipeline.  <a href="struct_thoth_1_1_utils_1_1_sync_task.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
@@ -402,6 +407,9 @@ requires std::predicate&lt;Pred&amp;, Val&amp;&gt;</td></tr>
 <tr class="memitem:a499f95c46eab511ea8617dee17054e43" id="r_a499f95c46eab511ea8617dee17054e43"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a499f95c46eab511ea8617dee17054e43">FlatMap</a> (auto fn)</td></tr>
 <tr class="memitem:a57853778e79eba19dfddf02289cf852d" id="r_a57853778e79eba19dfddf02289cf852d"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
 <tr class="memitem:a57853778e79eba19dfddf02289cf852d template"><td class="memItemLeft">std::optional&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a57853778e79eba19dfddf02289cf852d">Scan</a> (std::string_view input, std::string_view args=&quot;&quot;)</td></tr>
+<tr class="memitem:a62bc6822e91da254153f6483a10d83b4" id="r_a62bc6822e91da254153f6483a10d83b4"><td class="memTemplParams" colspan="2">template&lt;class Clock = std::chrono::steady_clock, class... Ts&gt; </td></tr>
+<tr class="memitem:a62bc6822e91da254153f6483a10d83b4 template"><td class="memItemLeft">std::chrono::time_point&lt; Clock &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a62bc6822e91da254153f6483a10d83b4">SatAddFromNow</a> (Ts... ts)</td></tr>
+<tr class="memdesc:a62bc6822e91da254153f6483a10d83b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the given duration(s) to the current time. Saturated at <span class="tt">max()</span>.  <br /></td></tr>
 <tr class="memitem:ac6ee7b439240bd431638e6eee73b00d8" id="r_ac6ee7b439240bd431638e6eee73b00d8"><td class="memTemplParams" colspan="2">template&lt;class... Ts&gt; <br />
 requires (sizeof...(Ts) == 0)</td></tr>
 <tr class="memitem:ac6ee7b439240bd431638e6eee73b00d8 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ac6ee7b439240bd431638e6eee73b00d8">IsUnique</a> ()</td></tr>
@@ -2202,6 +2210,27 @@ template&lt;auto Pred, class Val&gt; </div>
 </div><div class="memdoc">
 
 <p><span class="tt">std::nullopt</span> when <span class="tt">pred(value)</span> is false, the value itself otherwise.    </p>
+
+</div>
+</div>
+<a id="a62bc6822e91da254153f6483a10d83b4" name="a62bc6822e91da254153f6483a10d83b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62bc6822e91da254153f6483a10d83b4">&#9670;&#160;</a></span>SatAddFromNow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Clock = std::chrono::steady_clock, class... Ts&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::chrono::time_point&lt; Clock &gt; Thoth::Utils::SatAddFromNow </td>
+          <td>(</td>
+          <td class="paramtype">Ts...</td>          <td class="paramname"><span class="paramname"><em>ts</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds the given duration(s) to the current time. Saturated at <span class="tt">max()</span>. </p>
 
 </div>
 </div>

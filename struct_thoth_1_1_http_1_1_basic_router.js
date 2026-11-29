@@ -1,6 +1,6 @@
 var struct_thoth_1_1_http_1_1_basic_router =
 [
-    [ "ResolvedPair", "struct_thoth_1_1_http_1_1_basic_router.html#a4ba23ea2182be5dcbcf96152b58da8d5", null ],
+    [ "ResolvedPair", "struct_thoth_1_1_http_1_1_basic_router.html#a2c2d4aba9a8d12b2577a90c0eb8136bb", null ],
     [ "Match", "struct_thoth_1_1_http_1_1_basic_router.html#afa0e68752f88a0332fd5143f92c65dc5", null ],
     [ "Match", "struct_thoth_1_1_http_1_1_basic_router.html#af0ce632890a620e4b6fdb1a996809eda", null ],
     [ "Resolve", "struct_thoth_1_1_http_1_1_basic_router.html#acbd7144b809808c1a63f82e152a28f0a", null ],

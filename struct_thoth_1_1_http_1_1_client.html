@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_thoth_1
 </div><!--header-->
 <div class="contents">
 
-<p>Class that transforms requests with a given method AndParse their responses, monad friendly.  
+<p>A class that transforms requests with a given method AndParse their responses. Supports sync and async monad operations (via <span class="tt">stdexec</span> senders and <span class="tt">std::expected</span>).  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="_client_2_client_8hpp_source.html">Client.hpp</a>&gt;</code></p>
@@ -166,30 +166,65 @@ Public Types</h2></td></tr>
 <tr class="memitem:afd72fc026222a8e18b385e799ae5dda1" id="r_afd72fc026222a8e18b385e799ae5dda1"><td class="memTemplParams" colspan="2">template&lt;class Method, IncomingBodyConcept Body&gt; </td></tr>
 <tr class="memitem:afd72fc026222a8e18b385e799ae5dda1 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#afd72fc026222a8e18b385e799ae5dda1">ExpResponse</a> = std::expected&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt;Method, Body&gt;, <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>&gt;</td></tr>
 <tr class="memdesc:afd72fc026222a8e18b385e799ae5dda1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias for <span class="tt">std::expected</span> containing a <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a> or a <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
-<tr class="memitem:af0b124137e0db97296ceb0ec2f82b208" id="r_af0b124137e0db97296ceb0ec2f82b208"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#af0b124137e0db97296ceb0ec2f82b208">SocketPtr</a> = std::shared_ptr&lt;<a class="el" href="struct_thoth_1_1_http_1_1_client_connection.html">ClientConnection</a>&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a3348867ffad1c605bc2f91c6836fbbf3" id="r_a3348867ffad1c605bc2f91c6836fbbf3"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, BodyConcept Body&gt; <br />
+<tr id="pub-static-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Asynchronous Requests</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Methods for sending non-blocking HTTP requests using senders. </p>
+</div></td></tr>
+<tr class="memitem:a82981bd1e609f8e39e3a829d25e1a927" id="r_a82981bd1e609f8e39e3a829d25e1a927"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, SymmetricBodyConcept Body&gt; <br />
+requires std::default_initializable&lt;Body&gt;</td></tr>
+<tr class="memitem:a82981bd1e609f8e39e3a829d25e1a927 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a82981bd1e609f8e39e3a829d25e1a927">AsyncSend</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; request, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:a82981bd1e609f8e39e3a829d25e1a927"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
+<tr class="memitem:a96b2f4a7027a20a4d2da2924aeef5a2a" id="r_a96b2f4a7027a20a4d2da2924aeef5a2a"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, SymmetricBodyConcept Body, class F&gt; <br />
+requires ResponseBodyFactoryConcept&lt;F, Body&gt;</td></tr>
+<tr class="memitem:a96b2f4a7027a20a4d2da2924aeef5a2a template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a96b2f4a7027a20a4d2da2924aeef5a2a">AsyncSendAndParse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; request, F &amp;&amp;bodyFactory, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:a96b2f4a7027a20a4d2da2924aeef5a2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
+<tr class="memitem:a26f1fbcc211ab9aa4c40094baa9d06ab" id="r_a26f1fbcc211ab9aa4c40094baa9d06ab"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody&gt; <br />
+requires std::default_initializable&lt;ResponseBody&gt;</td></tr>
+<tr class="memitem:a26f1fbcc211ab9aa4c40094baa9d06ab template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a26f1fbcc211ab9aa4c40094baa9d06ab">AsyncSendAs</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, RequestBody &gt; request, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:a26f1fbcc211ab9aa4c40094baa9d06ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
+<tr class="memitem:a8a560b9580847560141ca09ab4658601" id="r_a8a560b9580847560141ca09ab4658601"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody, class F&gt; <br />
+requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</td></tr>
+<tr class="memitem:a8a560b9580847560141ca09ab4658601 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a8a560b9580847560141ca09ab4658601">AsyncSendAsAndParse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, RequestBody &gt; request, F &amp;&amp;bodyFactory, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:a8a560b9580847560141ca09ab4658601"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
+<tr id="pub-static-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Synchronous Requests</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Methods for sending blocking HTTP requests returning <span class="tt">std::expected</span>. </p>
+</div></td></tr>
+<tr class="memitem:a3348867ffad1c605bc2f91c6836fbbf3" id="r_a3348867ffad1c605bc2f91c6836fbbf3"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, SymmetricBodyConcept Body&gt; <br />
 requires std::default_initializable&lt;Body&gt;</td></tr>
 <tr class="memitem:a3348867ffad1c605bc2f91c6836fbbf3 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a3348867ffad1c605bc2f91c6836fbbf3">Send</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; request, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={}) -&gt; <a class="el" href="#afd72fc026222a8e18b385e799ae5dda1">ExpResponse</a>&lt; Method, Body &gt;</td></tr>
-<tr class="memdesc:a3348867ffad1c605bc2f91c6836fbbf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a synchronous HTTP request and receives a response of the same body type.  <br /></td></tr>
-<tr class="memitem:a2820e402cbc300479f2f4256e53090d9" id="r_a2820e402cbc300479f2f4256e53090d9"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, BodyConcept Body, class F&gt; <br />
+<tr class="memdesc:a3348867ffad1c605bc2f91c6836fbbf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
+<tr class="memitem:a2820e402cbc300479f2f4256e53090d9" id="r_a2820e402cbc300479f2f4256e53090d9"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, SymmetricBodyConcept Body, class F&gt; <br />
 requires ResponseBodyFactoryConcept&lt;F, Body&gt;</td></tr>
 <tr class="memitem:a2820e402cbc300479f2f4256e53090d9 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a2820e402cbc300479f2f4256e53090d9">SendAndParse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; request, F &amp;&amp;bodyFactory, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={}) -&gt; <a class="el" href="#afd72fc026222a8e18b385e799ae5dda1">ExpResponse</a>&lt; Method, Body &gt;</td></tr>
-<tr class="memdesc:a2820e402cbc300479f2f4256e53090d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends synced (thread blocking) requests.  <br /></td></tr>
+<tr class="memdesc:a2820e402cbc300479f2f4256e53090d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
 <tr class="memitem:a03f0b162191d90a7cd852e23defe4079" id="r_a03f0b162191d90a7cd852e23defe4079"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody&gt; <br />
 requires std::default_initializable&lt;ResponseBody&gt;</td></tr>
 <tr class="memitem:a03f0b162191d90a7cd852e23defe4079 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a03f0b162191d90a7cd852e23defe4079">SendAs</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, RequestBody &gt; request, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={}) -&gt; <a class="el" href="#afd72fc026222a8e18b385e799ae5dda1">ExpResponse</a>&lt; Method, ResponseBody &gt;</td></tr>
-<tr class="memdesc:a03f0b162191d90a7cd852e23defe4079"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends synced (thread blocking) requests.  <br /></td></tr>
+<tr class="memdesc:a03f0b162191d90a7cd852e23defe4079"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
 <tr class="memitem:a38050afbe6b69945080f1efda07f48d6" id="r_a38050afbe6b69945080f1efda07f48d6"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody, class F&gt; <br />
 requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</td></tr>
 <tr class="memitem:a38050afbe6b69945080f1efda07f48d6 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a38050afbe6b69945080f1efda07f48d6">SendAsAndParse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, RequestBody &gt; request, F &amp;&amp;bodyFactory, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={}) -&gt; <a class="el" href="#afd72fc026222a8e18b385e799ae5dda1">ExpResponse</a>&lt; Method, ResponseBody &gt;</td></tr>
-<tr class="memdesc:a38050afbe6b69945080f1efda07f48d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a request with one body type and receives a response of another, constructed via factory.  <br /></td></tr>
+<tr class="memdesc:a38050afbe6b69945080f1efda07f48d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>.  <br /></td></tr>
+<tr id="pub-static-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">HOF methods</div></td></tr>
+<tr class="memitem:ad052d801b5da3bfbed96575123fc71e7" id="r_ad052d801b5da3bfbed96575123fc71e7"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ad052d801b5da3bfbed96575123fc71e7">H_AsyncSend</a> (<a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:ad052d801b5da3bfbed96575123fc71e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{AsyncSend}  <br /></td></tr>
+<tr class="memitem:a09616506ef64ddcf22ddd1d0c717491b" id="r_a09616506ef64ddcf22ddd1d0c717491b"><td class="memTemplParams" colspan="2">template&lt;class F&gt; </td></tr>
+<tr class="memitem:a09616506ef64ddcf22ddd1d0c717491b template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a09616506ef64ddcf22ddd1d0c717491b">H_AsyncSendAndParse</a> (F &amp;&amp;bodyFactory, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:a09616506ef64ddcf22ddd1d0c717491b"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{AsyncSendAndParse}  <br /></td></tr>
+<tr class="memitem:a3d32822ed39d1fc6c6f1013b051b7c4c" id="r_a3d32822ed39d1fc6c6f1013b051b7c4c"><td class="memTemplParams" colspan="2">template&lt;IncomingBodyConcept ResponseBody&gt; </td></tr>
+<tr class="memitem:a3d32822ed39d1fc6c6f1013b051b7c4c template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a3d32822ed39d1fc6c6f1013b051b7c4c">H_AsyncSendAs</a> (<a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:a3d32822ed39d1fc6c6f1013b051b7c4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{AsyncSendAs}  <br /></td></tr>
+<tr class="memitem:aacfb0bd19898ee53edf6464cb442452d" id="r_aacfb0bd19898ee53edf6464cb442452d"><td class="memTemplParams" colspan="2">template&lt;IncomingBodyConcept ResponseBody, class F&gt; <br />
+requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</td></tr>
+<tr class="memitem:aacfb0bd19898ee53edf6464cb442452d template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#aacfb0bd19898ee53edf6464cb442452d">H_AsyncSendAsAndParse</a> (F &amp;&amp;bodyFactory, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:aacfb0bd19898ee53edf6464cb442452d"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{AsyncSendAsAndParse}  <br /></td></tr>
 <tr class="memitem:a8f477ad7128301089c7f36f72c77e6c6" id="r_a8f477ad7128301089c7f36f72c77e6c6"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a8f477ad7128301089c7f36f72c77e6c6">H_Send</a> (<a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
 <tr class="memdesc:a8f477ad7128301089c7f36f72c77e6c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{Send}  <br /></td></tr>
 <tr class="memitem:ae9c6963c279177d958aec5756b39ff78" id="r_ae9c6963c279177d958aec5756b39ff78"><td class="memTemplParams" colspan="2">template&lt;class F&gt; </td></tr>
 <tr class="memitem:ae9c6963c279177d958aec5756b39ff78 template"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#ae9c6963c279177d958aec5756b39ff78">H_SendAndParse</a> (F &amp;&amp;bodyFactory, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
+<tr class="memdesc:ae9c6963c279177d958aec5756b39ff78"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{SendAndParse}  <br /></td></tr>
 <tr class="memitem:a201494b1e975b67066d498f3b30f9231" id="r_a201494b1e975b67066d498f3b30f9231"><td class="memTemplParams" colspan="2">template&lt;IncomingBodyConcept ResponseBody&gt; </td></tr>
 <tr class="memitem:a201494b1e975b67066d498f3b30f9231 template"><td class="memItemLeft">static constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a201494b1e975b67066d498f3b30f9231">H_SendAs</a> (<a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts={})</td></tr>
 <tr class="memdesc:a201494b1e975b67066d498f3b30f9231"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{SendAs}  <br /></td></tr>
@@ -199,8 +234,7 @@ requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</td></tr>
 <tr class="memdesc:a74e8e756b090ff57c7215865d2fc7794"><td class="mdescLeft">&#160;</td><td class="mdescRight">@hof{SendAsAndParse}  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Class that transforms requests with a given method AndParse their responses, monad friendly. </p>
-<p>Supports sync and async operations (only sync are implemented at the given moment). </p>
+<div class="textblock"><p>A class that transforms requests with a given method AndParse their responses. Supports sync and async monad operations (via <span class="tt">stdexec</span> senders and <span class="tt">std::expected</span>). </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="afd72fc026222a8e18b385e799ae5dda1" name="afd72fc026222a8e18b385e799ae5dda1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afd72fc026222a8e18b385e799ae5dda1">&#9670;&#160;</a></span>ExpResponse</h2>
@@ -217,9 +251,7 @@ template&lt;class Method, IncomingBodyConcept Body&gt; </div>
 </div><div class="memdoc">
 
 <p>Alias for <span class="tt">std::expected</span> containing a <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a> or a <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
-<p>This type is used consistently across the <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Class that transforms requests with a given method AndParse their responses, monad friendly.">Client</a> API to represent the result of a synchronous HTTP operation. It follows the modern C++ "error handling
-as value" pattern.</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+<p>This type is used consistently across the sync <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="A class that transforms requests with a given method AndParse their responses. Supports sync and asyn...">Client</a> API to represent the result of a synchronous HTTP operation. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Method</td><td>The HTTP method used for the request and present in the response. </td></tr>
     <tr><td class="paramname">Body</td><td>The body type of the response (e.g., <a class="el" href="namespace_thoth_1_1_string.html">String</a>, Json, etc.). </td></tr>
@@ -229,21 +261,281 @@ as value" pattern.</p>
 
 </div>
 </div>
-<a id="af0b124137e0db97296ceb0ec2f82b208" name="af0b124137e0db97296ceb0ec2f82b208"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af0b124137e0db97296ceb0ec2f82b208">&#9670;&#160;</a></span>SocketPtr</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a82981bd1e609f8e39e3a829d25e1a927" name="a82981bd1e609f8e39e3a829d25e1a927"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82981bd1e609f8e39e3a829d25e1a927">&#9670;&#160;</a></span>AsyncSend()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;MethodConcept Method, SymmetricBodyConcept Body&gt; <br />
+requires std::default_initializable&lt;Body&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#af0b124137e0db97296ceb0ec2f82b208">Thoth::Http::Client::SocketPtr</a> = std::shared_ptr&lt;<a class="el" href="struct_thoth_1_1_http_1_1_client_connection.html">ClientConnection</a>&gt;</td>
+          <td class="memname">auto Thoth::Http::Client::AsyncSend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
+
+<p>Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
 
 </div>
 </div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a96b2f4a7027a20a4d2da2924aeef5a2a" name="a96b2f4a7027a20a4d2da2924aeef5a2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96b2f4a7027a20a4d2da2924aeef5a2a">&#9670;&#160;</a></span>AsyncSendAndParse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MethodConcept Method, SymmetricBodyConcept Body, class F&gt; <br />
+requires ResponseBodyFactoryConcept&lt;F, Body&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto Thoth::Http::Client::AsyncSendAndParse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>bodyFactory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
+<dl class="section note"><dt>Note</dt><dd>Before receiving the body data, it will use the head info in the <span class="tt">bodyFactory</span> to initialize the body. </dd></dl>
+
+</div>
+</div>
+<a id="a26f1fbcc211ab9aa4c40094baa9d06ab" name="a26f1fbcc211ab9aa4c40094baa9d06ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26f1fbcc211ab9aa4c40094baa9d06ab">&#9670;&#160;</a></span>AsyncSendAs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody&gt; <br />
+requires std::default_initializable&lt;ResponseBody&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto Thoth::Http::Client::AsyncSendAs </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, RequestBody &gt;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
+<dl class="section note"><dt>Note</dt><dd>Uses different body types in the request and response. </dd></dl>
+
+</div>
+</div>
+<a id="a8a560b9580847560141ca09ab4658601" name="a8a560b9580847560141ca09ab4658601"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a560b9580847560141ca09ab4658601">&#9670;&#160;</a></span>AsyncSendAsAndParse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;MethodConcept Method, OutgoingBodyConcept RequestBody, IncomingBodyConcept ResponseBody, class F&gt; <br />
+requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto Thoth::Http::Client::AsyncSendAsAndParse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, RequestBody &gt;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>bodyFactory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sends an asynchronous HTTP request and returns a sender with the request or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
+<dl class="section note"><dt>Note</dt><dd>Uses different body types in the request and response. </dd>
+<dd>
+Before receiving the body data, it will use the head info in the <span class="tt">bodyFactory</span> to initialize the body. </dd></dl>
+
+</div>
+</div>
+<a id="ad052d801b5da3bfbed96575123fc71e7" name="ad052d801b5da3bfbed96575123fc71e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad052d801b5da3bfbed96575123fc71e7">&#9670;&#160;</a></span>H_AsyncSend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto Thoth::Http::Client::H_AsyncSend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>@hof{AsyncSend} </p>
+
+</div>
+</div>
+<a id="a09616506ef64ddcf22ddd1d0c717491b" name="a09616506ef64ddcf22ddd1d0c717491b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09616506ef64ddcf22ddd1d0c717491b">&#9670;&#160;</a></span>H_AsyncSendAndParse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class F&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto Thoth::Http::Client::H_AsyncSendAndParse </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>bodyFactory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>@hof{AsyncSendAndParse} </p>
+
+</div>
+</div>
+<a id="a3d32822ed39d1fc6c6f1013b051b7c4c" name="a3d32822ed39d1fc6c6f1013b051b7c4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d32822ed39d1fc6c6f1013b051b7c4c">&#9670;&#160;</a></span>H_AsyncSendAs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;IncomingBodyConcept ResponseBody&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto Thoth::Http::Client::H_AsyncSendAs </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>@hof{AsyncSendAs} </p>
+
+</div>
+</div>
+<a id="aacfb0bd19898ee53edf6464cb442452d" name="aacfb0bd19898ee53edf6464cb442452d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacfb0bd19898ee53edf6464cb442452d">&#9670;&#160;</a></span>H_AsyncSendAsAndParse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;IncomingBodyConcept ResponseBody, class F&gt; <br />
+requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto Thoth::Http::Client::H_AsyncSendAsAndParse </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>bodyFactory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>@hof{AsyncSendAsAndParse} </p>
+
+</div>
+</div>
 <a id="a8f477ad7128301089c7f36f72c77e6c6" name="a8f477ad7128301089c7f36f72c77e6c6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8f477ad7128301089c7f36f72c77e6c6">&#9670;&#160;</a></span>H_Send()</h2>
 
@@ -299,6 +591,8 @@ template&lt;class F&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>@hof{SendAndParse} </p>
 
 </div>
 </div>
@@ -371,7 +665,7 @@ requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;MethodConcept Method, BodyConcept Body&gt; <br />
+template&lt;MethodConcept Method, SymmetricBodyConcept Body&gt; <br />
 requires std::default_initializable&lt;Body&gt;</div>
 <table class="mlabels">
   <tr>
@@ -395,30 +689,7 @@ requires std::default_initializable&lt;Body&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Sends a synchronous HTTP request and receives a response of the same body type. </p>
-<p>This is the primary entry point for simple request-response cycles where the structure of the data sent (RequestBody) is expected to be identical to the structure of the data received (ResponseBody).</p>
-<p><b>Type Relationship:</b></p><ul>
-<li>The <a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a> uses <span class="tt">Body</span> as its payload.</li>
-<li>The <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a> uses <span class="tt">Body</span> as its payload.</li>
-</ul>
-<p><b>Input Requirements:</b></p><ul>
-<li><span class="tt">Body</span> must satisfy be <span class="tt">std::default_initializable</span>. The library must be able to construct the response body (<span class="tt">Body{}</span>) before reading the network stream. If your body type requires context from the HTTP headers to be constructed (e.g., a parser that needs to know the <span class="tt">Content-Length</span> or <span class="tt">Content-Type</span> upfront), use <span class="tt"><a class="el" href="#a2820e402cbc300479f2f4256e53090d9" title="Sends synced (thread blocking) requests.">SendAndParse</a></span> or <span class="tt"><a class="el" href="#a38050afbe6b69945080f1efda07f48d6" title="Sends a request with one body type and receives a response of another, constructed via factory.">SendAsAndParse</a></span> instead.</li>
-</ul>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Method</td><td>The HTTP method type (e.g., <span class="tt">Methods::Get</span>). </td></tr>
-    <tr><td class="paramname">Body</td><td>The body type for both request and response. Must be default-initializable. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">request</td><td>The fully configured HTTP request to send. </td></tr>
-    <tr><td class="paramname">opts</td><td>Connection options. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#afd72fc026222a8e18b385e799ae5dda1" title="Alias for std::expected containing a Response or a ThothError.">ExpResponse</a>&lt;Method, Body&gt;</span> containing the populated response or an error. </dd></dl>
+<p>Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
 
 </div>
 </div>
@@ -428,7 +699,7 @@ requires std::default_initializable&lt;Body&gt;</div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;MethodConcept Method, BodyConcept Body, class F&gt; <br />
+template&lt;MethodConcept Method, SymmetricBodyConcept Body, class F&gt; <br />
 requires ResponseBodyFactoryConcept&lt;F, Body&gt;</div>
 <table class="mlabels">
   <tr>
@@ -457,7 +728,8 @@ requires ResponseBodyFactoryConcept&lt;F, Body&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Sends synced (thread blocking) requests. </p>
+<p>Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
+<dl class="section note"><dt>Note</dt><dd>Before receiving the body data, it will use the head info in the <span class="tt">bodyFactory</span> to initialize the body. </dd></dl>
 
 </div>
 </div>
@@ -491,7 +763,8 @@ requires std::default_initializable&lt;ResponseBody&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Sends synced (thread blocking) requests. </p>
+<p>Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
+<dl class="section note"><dt>Note</dt><dd>Uses different body types in the request and response. </dd></dl>
 
 </div>
 </div>
@@ -530,37 +803,10 @@ requires ResponseBodyFactoryConcept&lt;F, ResponseBody&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Sends a request with one body type and receives a response of another, constructed via factory. </p>
-<p>The most flexible synchronous send method. It combines the type decoupling of <span class="tt"><a class="el" href="#a03f0b162191d90a7cd852e23defe4079" title="Sends synced (thread blocking) requests.">SendAs</a></span> with the factory-based initialization of <span class="tt"><a class="el" href="#a2820e402cbc300479f2f4256e53090d9" title="Sends synced (thread blocking) requests.">SendAndParse</a></span>.</p>
-<p><b>Factory Contract:</b></p><ul>
-<li>Similar to <span class="tt"><a class="el" href="#a2820e402cbc300479f2f4256e53090d9" title="Sends synced (thread blocking) requests.">SendAndParse</a></span>, the <span class="tt">bodyFactory</span> is called with <span class="tt"><a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a></span>.</li>
-<li>It must return <span class="tt">std::expected&lt;ResponseBody, <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>&gt;</span>.</li>
-</ul>
-<p><b>Use Cases:</b></p><ul>
-<li>Uploading a file (<span class="tt">RequestBody</span> = <span class="tt">File</span>) and downloading a processing report (<span class="tt">ResponseBody</span> = <span class="tt">Json</span>), where the JSON parser needs configuration based on headers.</li>
-</ul>
-<p><b>Input Requirements:</b></p><ul>
-<li><span class="tt">ResponseBody</span>: Must satisfy <span class="tt"><a class="el" href="concept_thoth_1_1_http_1_1_incoming_body_concept.html" title="A body the transport pushes wire bytes into (Server request, Client response).">IncomingBodyConcept</a></span>.</li>
-<li><span class="tt">F</span>: Must satisfy <span class="tt"><a class="el" href="concept_thoth_1_1_http_1_1_response_body_factory_concept.html">ResponseBodyFactoryConcept</a>&lt;F, ResponseBody&gt;</span>.</li>
-</ul>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Method</td><td>The HTTP method type. </td></tr>
-    <tr><td class="paramname">RequestBody</td><td>The type of the body being sent. </td></tr>
-    <tr><td class="paramname">ResponseBody</td><td>The type of the body expected in the response. </td></tr>
-    <tr><td class="paramname">F</td><td>The factory type (callable). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">request</td><td>The HTTP request to send. </td></tr>
-    <tr><td class="paramname">bodyFactory</td><td>A callable <span class="tt">F(const <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>&amp;)</span> returning <span class="tt">std::expected&lt;ResponseBody, <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>&gt;</span>. </td></tr>
-    <tr><td class="paramname">opts</td><td>Connection Options. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#afd72fc026222a8e18b385e799ae5dda1" title="Alias for std::expected containing a Response or a ThothError.">ExpResponse</a>&lt;Method, ResponseBody&gt;</span> containing the response. </dd></dl>
+<p>Sends a synchronous HTTP request and returns a <span class="tt">std::expected</span> with the response or <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>. </p>
+<dl class="section note"><dt>Note</dt><dd>Uses different body types in the request and response. </dd>
+<dd>
+Before receiving the body data, it will use the head info in the <span class="tt">bodyFactory</span> to initialize the body. </dd></dl>
 
 </div>
 </div>

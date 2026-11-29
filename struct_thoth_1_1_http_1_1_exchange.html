@@ -163,20 +163,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_thoth_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a77fefe23197694cd02d85e62db971afd" id="r_a77fefe23197694cd02d85e62db971afd"><td class="memTemplParams" colspan="2">template&lt;IncomingBodyConcept Body, class F&gt; <br />
+<tr class="memitem:a72b787eb62929a8cefdaea7782e5189e" id="r_a72b787eb62929a8cefdaea7782e5189e"><td class="memTemplParams" colspan="2">template&lt;IncomingBodyConcept Body, class F&gt; <br />
 requires RequestBodyFactoryConcept&lt;F, Body&gt;</td></tr>
-<tr class="memitem:a77fefe23197694cd02d85e62db971afd template"><td class="memItemLeft">exec::task&lt; Body &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a77fefe23197694cd02d85e62db971afd">ReadAs</a> (F &amp;&amp;factory)</td></tr>
-<tr class="memdesc:a77fefe23197694cd02d85e62db971afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the request body into a typed body. The factory runs before any body byte is consumed, so a refused body (factory error) drains nothing. On failure the stream is left mid-body, the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> answers with the mapped status and closes, the body dies with its own RAII.  <br /></td></tr>
-<tr class="memitem:a81913b8ebdbd1b03362195e27e305a48" id="r_a81913b8ebdbd1b03362195e27e305a48"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, IncomingBodyConcept Body&gt; </td></tr>
-<tr class="memitem:a81913b8ebdbd1b03362195e27e305a48 template"><td class="memItemLeft">exec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a81913b8ebdbd1b03362195e27e305a48">ReadRequest</a> ()</td></tr>
-<tr class="memdesc:a81913b8ebdbd1b03362195e27e305a48"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#a77fefe23197694cd02d85e62db971afd" title="Reads the request body into a typed body. The factory runs before any body byte is consumed,...">ReadAs</a></span> with the stock factory (a default constructed body), already assembled into the typed <a class="el" href="struct_thoth_1_1_http_1_1_request.html" title="Request">Request</a> the route callbacks take. The head is copied in, the callback owns its request.  <br /></td></tr>
+<tr class="memitem:a72b787eb62929a8cefdaea7782e5189e template"><td class="memItemLeft">stdexec::task&lt; Body &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a72b787eb62929a8cefdaea7782e5189e">ReadAs</a> (F &amp;&amp;factory)</td></tr>
+<tr class="memdesc:a72b787eb62929a8cefdaea7782e5189e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the request body into a typed body. The factory runs before any body byte is consumed, so a refused body (factory error) drains nothing. On failure the stream is left mid-body, the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> answers with the mapped status and closes, the body dies with its own RAII.  <br /></td></tr>
+<tr class="memitem:a777909498caf1400c53f25a786c83613" id="r_a777909498caf1400c53f25a786c83613"><td class="memTemplParams" colspan="2">template&lt;MethodConcept Method, IncomingBodyConcept Body&gt; </td></tr>
+<tr class="memitem:a777909498caf1400c53f25a786c83613 template"><td class="memItemLeft">stdexec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a777909498caf1400c53f25a786c83613">ReadRequest</a> ()</td></tr>
+<tr class="memdesc:a777909498caf1400c53f25a786c83613"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#a72b787eb62929a8cefdaea7782e5189e" title="Reads the request body into a typed body. The factory runs before any body byte is consumed,...">ReadAs</a></span> with the stock factory (a default constructed body), already assembled into the typed <a class="el" href="struct_thoth_1_1_http_1_1_request.html" title="Request">Request</a> the route callbacks take. The head is copied in, the callback owns its request.  <br /></td></tr>
 <tr class="memitem:a172888f42a49dd0e2046d0bd06af0bb0" id="r_a172888f42a49dd0e2046d0bd06af0bb0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a172888f42a49dd0e2046d0bd06af0bb0">HasBody</a> () const noexcept</td></tr>
 <tr class="memitem:adb5288a4d8bffeecfe776826a4010403" id="r_adb5288a4d8bffeecfe776826a4010403"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adb5288a4d8bffeecfe776826a4010403">Streamed</a> () const noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:afe3e302d1eb1489fbd36bc22eb569f89" id="r_afe3e302d1eb1489fbd36bc22eb569f89"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#afe3e302d1eb1489fbd36bc22eb569f89">method</a></td></tr>
-<tr class="memdesc:afe3e302d1eb1489fbd36bc22eb569f89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw method text from the request line. Methods are compile-time on the <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Class that transforms requests with a given method AndParse their responses, monad friendly.">Client</a>, on the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> they only exist at runtime, the Router is the one giving them meaning (if it cares at all).  <br /></td></tr>
+<tr class="memdesc:afe3e302d1eb1489fbd36bc22eb569f89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw method text from the request line. Methods are compile-time on the <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="A class that transforms requests with a given method AndParse their responses. Supports sync and asyn...">Client</a>, on the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> they only exist at runtime, the Router is the one giving them meaning (if it cares at all).  <br /></td></tr>
 <tr class="memitem:a9082e405da9d001d5620c9f7ee6fd5ab" id="r_a9082e405da9d001d5620c9f7ee6fd5ab"><td class="memItemLeft"><a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9082e405da9d001d5620c9f7ee6fd5ab">head</a></td></tr>
 <tr class="memdesc:a9082e405da9d001d5620c9f7ee6fd5ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">The parsed request head (target, version, headers).  <br /></td></tr>
 <tr class="memitem:a67efe0350b64800e1ebcbb399d94a527" id="r_a67efe0350b64800e1ebcbb399d94a527"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_http.html#a3fd53ccfe9f52f26a8cf9b7b15a5b270">BodyFraming</a>&#160;</td><td class="memItemRight"><a class="el" href="#a67efe0350b64800e1ebcbb399d94a527">framing</a> {}</td></tr>
@@ -184,12 +184,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a375d40e6a2f0180037f95ab8a095b63f" id="r_a375d40e6a2f0180037f95ab8a095b63f"><td class="memItemLeft"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; Socket &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a375d40e6a2f0180037f95ab8a095b63f">context</a></td></tr>
 <tr class="memdesc:a375d40e6a2f0180037f95ab8a095b63f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the body still comes from, borrowed from the connection that owns the socket.  <br /></td></tr>
 <tr class="memitem:a1f3b04b5b973f79a60ecc07c20d09d90" id="r_a1f3b04b5b973f79a60ecc07c20d09d90"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1f3b04b5b973f79a60ecc07c20d09d90">bodyRead</a> { false }</td></tr>
-<tr class="memdesc:a1f3b04b5b973f79a60ecc07c20d09d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flipped by <a class="el" href="#a77fefe23197694cd02d85e62db971afd" title="ReadAs">ReadAs</a>. When the Router never reads the body the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> drains it before the next request on the same connection (chunked leftovers close it instead, draining those is a gamble).  <br /></td></tr>
+<tr class="memdesc:a1f3b04b5b973f79a60ecc07c20d09d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flipped by <a class="el" href="#a72b787eb62929a8cefdaea7782e5189e" title="ReadAs">ReadAs</a>. When the Router never reads the body the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> drains it before the next request on the same connection (chunked leftovers close it instead, draining those is a gamble).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;CommonSocketConcept Socket&gt;<br />
 struct Thoth::Http::Exchange&lt; Socket &gt;</div><p>One live request handed to the Router, the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> side of an exchange. </p>
-<p>The head is already parsed (a broken head never reaches a Router, the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> answers those itself through <span class="tt">Http1::WriteErrorResponse</span>) and the <a class="el" href="struct_thoth_1_1_http_1_1_read_context.html" title="ReadContext">ReadContext</a> is borrowed from the connection, so a handler can still pull the body from the wire through <a class="el" href="#a77fefe23197694cd02d85e62db971afd" title="ReadAs">ReadAs</a>. The exchange never owns the socket, the connection does, which keeps keep-alive (and a future connection pool) entirely in the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a>'s hands.</p>
+<p>The head is already parsed (a broken head never reaches a Router, the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> answers those itself through <span class="tt">Http1::WriteErrorResponse</span>) and the <a class="el" href="struct_thoth_1_1_http_1_1_read_context.html" title="ReadContext">ReadContext</a> is borrowed from the connection, so a handler can still pull the body from the wire through <a class="el" href="#a72b787eb62929a8cefdaea7782e5189e" title="ReadAs">ReadAs</a>. The exchange never owns the socket, the connection does, which keeps keep-alive (and a future connection pool) entirely in the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a>'s hands.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">Socket</td><td>The accepted socket type the connection reads from. </td></tr>
@@ -224,8 +224,8 @@ template&lt;CommonSocketConcept Socket&gt; </div>
 
 </div>
 </div>
-<a id="a77fefe23197694cd02d85e62db971afd" name="a77fefe23197694cd02d85e62db971afd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a77fefe23197694cd02d85e62db971afd">&#9670;&#160;</a></span>ReadAs()</h2>
+<a id="a72b787eb62929a8cefdaea7782e5189e" name="a72b787eb62929a8cefdaea7782e5189e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72b787eb62929a8cefdaea7782e5189e">&#9670;&#160;</a></span>ReadAs()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -236,7 +236,7 @@ template&lt;IncomingBodyConcept Body, class F&gt; <br />
 requires RequestBodyFactoryConcept&lt;F, Body&gt;</div>
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; Body &gt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Thoth::Http::Exchange</a>&lt; Socket &gt;::ReadAs </td>
+          <td class="memname">stdexec::task&lt; Body &gt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Thoth::Http::Exchange</a>&lt; Socket &gt;::ReadAs </td>
           <td>(</td>
           <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>factory</em></span></td><td>)</td>
           <td></td>
@@ -248,8 +248,8 @@ requires RequestBodyFactoryConcept&lt;F, Body&gt;</div>
 
 </div>
 </div>
-<a id="a81913b8ebdbd1b03362195e27e305a48" name="a81913b8ebdbd1b03362195e27e305a48"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a81913b8ebdbd1b03362195e27e305a48">&#9670;&#160;</a></span>ReadRequest()</h2>
+<a id="a777909498caf1400c53f25a786c83613" name="a777909498caf1400c53f25a786c83613"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a777909498caf1400c53f25a786c83613">&#9670;&#160;</a></span>ReadRequest()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -259,7 +259,7 @@ template&lt;CommonSocketConcept Socket&gt; </div>
 template&lt;MethodConcept Method, IncomingBodyConcept Body&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; &gt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Thoth::Http::Exchange</a>&lt; Socket &gt;::ReadRequest </td>
+          <td class="memname">stdexec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; &gt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Thoth::Http::Exchange</a>&lt; Socket &gt;::ReadRequest </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -267,7 +267,7 @@ template&lt;MethodConcept Method, IncomingBodyConcept Body&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p><span class="tt"><a class="el" href="#a77fefe23197694cd02d85e62db971afd" title="Reads the request body into a typed body. The factory runs before any body byte is consumed,...">ReadAs</a></span> with the stock factory (a default constructed body), already assembled into the typed <a class="el" href="struct_thoth_1_1_http_1_1_request.html" title="Request">Request</a> the route callbacks take. The head is copied in, the callback owns its request. </p>
+<p><span class="tt"><a class="el" href="#a72b787eb62929a8cefdaea7782e5189e" title="Reads the request body into a typed body. The factory runs before any body byte is consumed,...">ReadAs</a></span> with the stock factory (a default constructed body), already assembled into the typed <a class="el" href="struct_thoth_1_1_http_1_1_request.html" title="Request">Request</a> the route callbacks take. The head is copied in, the callback owns its request. </p>
 
 </div>
 </div>
@@ -313,7 +313,7 @@ template&lt;CommonSocketConcept Socket&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Flipped by <a class="el" href="#a77fefe23197694cd02d85e62db971afd" title="ReadAs">ReadAs</a>. When the Router never reads the body the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> drains it before the next request on the same connection (chunked leftovers close it instead, draining those is a gamble). </p>
+<p>Flipped by <a class="el" href="#a72b787eb62929a8cefdaea7782e5189e" title="ReadAs">ReadAs</a>. When the Router never reads the body the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> drains it before the next request on the same connection (chunked leftovers close it instead, draining those is a gamble). </p>
 
 </div>
 </div>
@@ -385,7 +385,7 @@ template&lt;CommonSocketConcept Socket&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Raw method text from the request line. Methods are compile-time on the <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Class that transforms requests with a given method AndParse their responses, monad friendly.">Client</a>, on the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> they only exist at runtime, the Router is the one giving them meaning (if it cares at all). </p>
+<p>Raw method text from the request line. Methods are compile-time on the <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="A class that transforms requests with a given method AndParse their responses. Supports sync and asyn...">Client</a>, on the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> they only exist at runtime, the Router is the one giving them meaning (if it cares at all). </p>
 
 </div>
 </div>

@@ -160,14 +160,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('concept_thoth_
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">class</span> T&gt;</div>
 <div class="line">    <span class="keyword">concept </span><a class="code hl_concept" href="concept_thoth_1_1_http_1_1_async_socket_concept.html">AsyncSocketConcept</a> = (Hermes::AsyncClientSocketConcept&lt;T&gt; || Hermes::AsyncServerSocketConcept&lt;T&gt;)</div>
-<div class="line">        &amp;&amp; <span class="keyword">requires</span>(T&amp; sock, std::span&lt;std::byte&gt; rx, std::span&lt;const std::byte&gt; tx) {</div>
+<div class="line">        &amp;&amp; <span class="keyword">requires</span>(T&amp; sock, std::span&lt;std::byte&gt; rx, std::span&lt;const std::byte&gt; tx, <span class="keyword">const</span> <a class="code hl_typedef" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a>&amp; at) {</div>
 <div class="line">            { sock.Send(tx) } -&gt; details_::StoppableSender;</div>
 <div class="line">            { sock.Recv(rx) } -&gt; details_::StoppableSender;</div>
 <div class="line"> </div>
 <div class="line">            { stdexec::get_completion_scheduler&lt;stdexec::set_value_t&gt;(stdexec::get_env(sock.Send(tx))) } -&gt; exec::timed_scheduler;</div>
 <div class="line">            { stdexec::get_completion_scheduler&lt;stdexec::set_value_t&gt;(stdexec::get_env(sock.Recv(rx))) } -&gt; exec::timed_scheduler;</div>
+<div class="line"> </div>
+<div class="line">            { exec::schedule_at(stdexec::get_completion_scheduler&lt;stdexec::set_value_t&gt;(stdexec::get_env(sock.Send(tx))), at) } -&gt; stdexec::sender;</div>
+<div class="line">            { exec::schedule_at(stdexec::get_completion_scheduler&lt;stdexec::set_value_t&gt;(stdexec::get_env(sock.Recv(rx))), at) } -&gt; stdexec::sender;</div>
 <div class="line">        }</div>
-<div class="ttc" id="aconcept_thoth_1_1_http_1_1_async_socket_concept_html"><div class="ttname"><a href="concept_thoth_1_1_http_1_1_async_socket_concept.html">Thoth::Http::AsyncSocketConcept</a></div><div class="ttdef"><b>Definition</b> _base.hpp:120</div></div>
+<div class="ttc" id="aconcept_thoth_1_1_http_1_1_async_socket_concept_html"><div class="ttname"><a href="concept_thoth_1_1_http_1_1_async_socket_concept.html">Thoth::Http::AsyncSocketConcept</a></div><div class="ttdef"><b>Definition</b> _base.hpp:124</div></div>
+<div class="ttc" id="anamespace_thoth_1_1_http_html_a8753fb903ecc15190b503dedfc908ed0"><div class="ttname"><a href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">Thoth::Http::ExchangeDeadline</a></div><div class="ttdeci">Hermes::DeadlineTimepoint ExchangeDeadline</div><div class="ttdoc">Used to represent deadlines in this lib.</div><div class="ttdef"><b>Definition</b> _base.hpp:113</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

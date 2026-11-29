@@ -157,8 +157,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_http_2__base_
 <div class="contents">
 <div class="textblock"><code>#include &lt;chrono&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;span&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
 <code>#include &lt;Hermes/Socket/Sync/ClientSocket.hpp&gt;</code><br />
 <code>#include &lt;Hermes/Socket/Sync/ServerSocket.hpp&gt;</code><br />
 <code>#include &lt;Hermes/Socket/Async/AsyncClientSocket.hpp&gt;</code><br />
@@ -166,16 +168,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_http_2__base_
 <code>#include &lt;<a class="el" href="__base_2_body_io_2__base_2__pch_8hpp_source.html">Thoth/Http/_base/BodyIo/_base/_pch.hpp</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="_method_concept_8hpp_source.html">Thoth/Http/Methods/_base/MethodConcept.hpp</a>&gt;</code><br />
 <code>#include &lt;exec/timed_scheduler.hpp&gt;</code><br />
+<code>#include &lt;<a class="el" href="_sync_task_8hpp_source.html">Thoth/Utils/SyncTask.hpp</a>&gt;</code><br />
 <code>#include &lt;Thoth/Http/_base/Transport/_base.tpp&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for _base.hpp:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2__base_2_transport_2__base_8hpp__incl.svg" width="4124" height="595"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2__base_2_transport_2__base_8hpp__incl.svg" width="4266" height="410"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2__base_2_transport_2__base_8hpp__dep__incl.svg" width="348" height="519"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="_http_2__base_2_transport_2__base_8hpp__dep__incl.svg" width="1014" height="570"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="_http_2__base_2_transport_2__base_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -204,6 +207,24 @@ Concepts</h2></td></tr>
 Typedefs</h2></td></tr>
 <tr class="memitem:a8753fb903ecc15190b503dedfc908ed0" id="r_a8753fb903ecc15190b503dedfc908ed0"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">Thoth::Http::ExchangeDeadline</a> = Hermes::DeadlineTimepoint</td></tr>
 <tr class="memdesc:a8753fb903ecc15190b503dedfc908ed0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to represent deadlines in this lib.  <br /></td></tr>
+<tr class="memitem:af7d32f959421d3c394f28a2b8a90d2d7" id="r_af7d32f959421d3c394f28a2b8a90d2d7"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a> E, class T&gt; </td></tr>
+<tr class="memitem:af7d32f959421d3c394f28a2b8a90d2d7 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_thoth_1_1_http.html#af7d32f959421d3c394f28a2b8a90d2d7">Thoth::Http::TaskFor</a> = std::conditional_t&lt;E == <a class="el" href="namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a>, <a class="el" href="struct_thoth_1_1_utils_1_1_sync_task.html">Utils::SyncTask</a>&lt;T&gt;, stdexec::task&lt;T&gt;&gt;</td></tr>
+<tr class="memdesc:af7d32f959421d3c394f28a2b8a90d2d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coroutine type of each execution model: <span class="tt"><a class="el" href="struct_thoth_1_1_utils_1_1_sync_task.html" title="A wrapper to sync code in the C++ coroutines pipeline.">Utils::SyncTask</a></span> (eager, no stdexec) or <span class="tt">stdexec::task</span>.  <br /></td></tr>
+<tr class="memitem:a3b65505a91c4990df9bf4120f38360ea" id="r_a3b65505a91c4990df9bf4120f38360ea"><td class="memTemplParams" colspan="2">template&lt;class S, class T&gt; </td></tr>
+<tr class="memitem:a3b65505a91c4990df9bf4120f38360ea template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">Thoth::Http::SocketTask</a> = <a class="el" href="namespace_thoth_1_1_http.html#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt;<a class="el" href="namespace_thoth_1_1_http.html#ae50c1d19eb0ace6c22a77b2bab3da63d">executionModelFor</a>&lt;S&gt;, T&gt;</td></tr>
+<tr class="memdesc:a3b65505a91c4990df9bf4120f38360ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coroutine type that drives a socket of type <span class="tt">S</span>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a3b0989f3db2f090f45fd41b9a9f21a01" id="r_a3b0989f3db2f090f45fd41b9a9f21a01"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01">Thoth::Http::ExecutionModel</a> : std::uint8_t { <a class="el" href="namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">Thoth::Http::Sync</a>
+, <a class="el" href="namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">Thoth::Http::Async</a>
+ }</td></tr>
+<tr class="memdesc:a3b0989f3db2f090f45fd41b9a9f21a01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which kind of socket a connection (and every coroutine that drives it) uses.  <a href="namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ae50c1d19eb0ace6c22a77b2bab3da63d" id="r_ae50c1d19eb0ace6c22a77b2bab3da63d"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
+<tr class="memitem:ae50c1d19eb0ace6c22a77b2bab3da63d template"><td class="memItemLeft">constexpr <a class="el" href="namespace_thoth_1_1_http.html#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_thoth_1_1_http.html#ae50c1d19eb0ace6c22a77b2bab3da63d">Thoth::Http::executionModelFor</a></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

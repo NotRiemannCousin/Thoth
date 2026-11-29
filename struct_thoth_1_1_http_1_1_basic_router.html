@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_thoth_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a4ba23ea2182be5dcbcf96152b58da8d5" id="r_a4ba23ea2182be5dcbcf96152b58da8d5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a4ba23ea2182be5dcbcf96152b58da8d5">ResolvedPair</a> = exec::task&lt;std::pair&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, <a class="el" href="namespace_thoth_1_1_http.html#a8449200ee924e31c92dfc0c21f255a43">AnyBodyOut</a>&gt;&gt;</td></tr>
+<tr class="memitem:a2c2d4aba9a8d12b2577a90c0eb8136bb" id="r_a2c2d4aba9a8d12b2577a90c0eb8136bb"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a2c2d4aba9a8d12b2577a90c0eb8136bb">ResolvedPair</a> = stdexec::task&lt;std::pair&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, <a class="el" href="namespace_thoth_1_1_http.html#a8449200ee924e31c92dfc0c21f255a43">AnyBodyOut</a>&gt;&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -177,14 +177,14 @@ requires (sizeof...(Fs) &gt; 0)</td></tr>
 <tr class="memitem:af0ce632890a620e4b6fdb1a996809eda" id="r_af0ce632890a620e4b6fdb1a996809eda"><td class="memTemplParams" colspan="2">template&lt;class... Middlewares, class... Fs&gt; <br />
 requires (sizeof...(Fs) &gt; 0)</td></tr>
 <tr class="memitem:af0ce632890a620e4b6fdb1a996809eda template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af0ce632890a620e4b6fdb1a996809eda">Match</a> (std::string path, <a class="el" href="namespace_thoth_1_1_http.html#a8c45322a118ee15c1bd4cb201d312836">MiddlewarePack</a>&lt; Middlewares... &gt; mws, Fs... callbacks)</td></tr>
-<tr class="memitem:acbd7144b809808c1a63f82e152a28f0a" id="r_acbd7144b809808c1a63f82e152a28f0a"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#acbd7144b809808c1a63f82e152a28f0a">Resolve</a> (<a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange</a>&lt; Socket &gt; &amp;exchange) -&gt; <a class="el" href="#a4ba23ea2182be5dcbcf96152b58da8d5">ResolvedPair</a></td></tr>
+<tr class="memitem:acbd7144b809808c1a63f82e152a28f0a" id="r_acbd7144b809808c1a63f82e152a28f0a"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#acbd7144b809808c1a63f82e152a28f0a">Resolve</a> (<a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange</a>&lt; Socket &gt; &amp;exchange) -&gt; <a class="el" href="#a2c2d4aba9a8d12b2577a90c0eb8136bb">ResolvedPair</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;CommonSocketConcept Socket&gt;<br />
 struct Thoth::Http::BasicRouter&lt; Socket &gt;</div><p>A simple router. </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="a4ba23ea2182be5dcbcf96152b58da8d5" name="a4ba23ea2182be5dcbcf96152b58da8d5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4ba23ea2182be5dcbcf96152b58da8d5">&#9670;&#160;</a></span>ResolvedPair</h2>
+<a id="a2c2d4aba9a8d12b2577a90c0eb8136bb" name="a2c2d4aba9a8d12b2577a90c0eb8136bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c2d4aba9a8d12b2577a90c0eb8136bb">&#9670;&#160;</a></span>ResolvedPair</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -192,7 +192,7 @@ struct Thoth::Http::BasicRouter&lt; Socket &gt;</div><p>A simple router. </p>
 template&lt;CommonSocketConcept Socket&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="struct_thoth_1_1_http_1_1_basic_router.html">Thoth::Http::BasicRouter</a>&lt; Socket &gt;::ResolvedPair = exec::task&lt;std::pair&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, <a class="el" href="namespace_thoth_1_1_http.html#a8449200ee924e31c92dfc0c21f255a43">AnyBodyOut</a>&gt;&gt;</td>
+          <td class="memname">using <a class="el" href="struct_thoth_1_1_http_1_1_basic_router.html">Thoth::Http::BasicRouter</a>&lt; Socket &gt;::ResolvedPair = stdexec::task&lt;std::pair&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, <a class="el" href="namespace_thoth_1_1_http.html#a8449200ee924e31c92dfc0c21f255a43">AnyBodyOut</a>&gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -269,7 +269,7 @@ template&lt;CommonSocketConcept Socket&gt; </div>
           <td class="memname">auto <a class="el" href="struct_thoth_1_1_http_1_1_basic_router.html">Thoth::Http::BasicRouter</a>&lt; Socket &gt;::Resolve </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange</a>&lt; Socket &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>exchange</em></span></td><td>)</td>
-          <td> -&gt;  <a class="el" href="#a4ba23ea2182be5dcbcf96152b58da8d5">ResolvedPair</a></td>
+          <td> -&gt;  <a class="el" href="#a2c2d4aba9a8d12b2577a90c0eb8136bb">ResolvedPair</a></td>
         </tr>
       </table>
 </div><div class="memdoc">

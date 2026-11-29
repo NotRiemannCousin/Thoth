@@ -6,10 +6,14 @@ var searchData=
   ['scanner_3c_20std_3a_3amonostate_20_3e_3',['Scanner&lt; std::monostate &gt;',['../struct_thoth_1_1_utils_1_1_scanner_3_01std_1_1monostate_01_4.html',1,'Thoth::Utils']]],
   ['scanner_3c_20std_3a_3astring_20_3e_4',['Scanner&lt; std::string &gt;',['../struct_thoth_1_1_utils_1_1_scanner_3_01std_1_1string_01_4.html',1,'Thoth::Utils']]],
   ['scanner_3c_20t_20_3e_5',['Scanner&lt; T &gt;',['../struct_thoth_1_1_utils_1_1_scanner_3_01_t_01_4.html',1,'Thoth::Utils']]],
-  ['sendoptions_6',['SendOptions',['../struct_thoth_1_1_http_1_1_client_connection_1_1_send_options.html',1,'Thoth::Http::ClientConnection']]],
-  ['server_7',['Server',['../struct_thoth_1_1_http_1_1_server.html',1,'Thoth::Http']]],
-  ['sharedinputview_8',['SharedInputView',['../struct_thoth_1_1_utils_1_1_shared_input_view.html',1,'Thoth::Utils']]],
-  ['stringown_9',['StringOwn',['../struct_thoth_1_1_n_json_1_1_string_own.html',1,'Thoth::NJson']]],
-  ['stringref_10',['StringRef',['../struct_thoth_1_1_n_json_1_1_string_ref.html',1,'Thoth::NJson']]],
-  ['suffixedrange_11',['SuffixedRange',['../struct_thoth_1_1_http_1_1_n_headers_1_1_suffixed_range.html',1,'Thoth::Http::NHeaders']]]
+  ['server_6',['Server',['../struct_thoth_1_1_http_1_1_server.html',1,'Thoth::Http']]],
+  ['session_7',['Session',['../struct_thoth_1_1_http_1_1_session.html',1,'Thoth::Http']]],
+  ['session_3c_20executionmodel_20_3e_8',['Session&lt; executionModel &gt;',['../struct_thoth_1_1_http_1_1_session.html',1,'Thoth::Http']]],
+  ['session_3c_20executionmodelfor_3c_20sock_20_3e_20_3e_9',['Session&lt; executionModelFor&lt; Sock &gt; &gt;',['../struct_thoth_1_1_http_1_1_session.html',1,'Thoth::Http']]],
+  ['sessionhandle_10',['SessionHandle',['../class_thoth_1_1_http_1_1_session_handle.html',1,'Thoth::Http']]],
+  ['sharedinputview_11',['SharedInputView',['../struct_thoth_1_1_utils_1_1_shared_input_view.html',1,'Thoth::Utils']]],
+  ['stringown_12',['StringOwn',['../struct_thoth_1_1_n_json_1_1_string_own.html',1,'Thoth::NJson']]],
+  ['stringref_13',['StringRef',['../struct_thoth_1_1_n_json_1_1_string_ref.html',1,'Thoth::NJson']]],
+  ['suffixedrange_14',['SuffixedRange',['../struct_thoth_1_1_http_1_1_n_headers_1_1_suffixed_range.html',1,'Thoth::Http::NHeaders']]],
+  ['synctask_15',['SyncTask',['../struct_thoth_1_1_utils_1_1_sync_task.html',1,'Thoth::Utils']]]
 ];

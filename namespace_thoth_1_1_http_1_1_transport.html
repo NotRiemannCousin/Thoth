@@ -161,31 +161,12 @@ Classes</h2></td></tr>
 <tr class="memitem:Http1" id="r_Http1"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_transport_1_1_http1.html">Http1</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class that makes the HTTP/1.X communication. It transforms "bytes on the wire" into request/response pieces and back. It's just the act of send/receive data, no connection pooling, method resolution, routing, etc.  <a href="struct_thoth_1_1_http_1_1_transport_1_1_http1.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-Typedefs</h2></td></tr>
-<tr class="memitem:ab5918e19be9ef02cb383ea8972a0e5e7" id="r_ab5918e19be9ef02cb383ea8972a0e5e7"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab5918e19be9ef02cb383ea8972a0e5e7">RequestPair</a> = std::pair&lt;std::string, <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1386bc2197733bc4875c28ac302c019d" id="r_a1386bc2197733bc4875c28ac302c019d"><td class="memTemplParams" colspan="2">template&lt;class HeadT&gt; </td></tr>
 <tr class="memitem:a1386bc2197733bc4875c28ac302c019d template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1386bc2197733bc4875c28ac302c019d">HeadWantsKeepAlive</a> (const HeadT &amp;head)</td></tr>
 <tr class="memdesc:a1386bc2197733bc4875c28ac302c019d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The head's own opinion about the connection, the response and the house rules are decided elsewhere. HTTP/1.1 lives unless it says <span class="tt">close</span>, HTTP/1.0 dies unless it says <span class="tt">keep-alive</span>.  <br /></td></tr>
 </table>
-<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
-<a id="ab5918e19be9ef02cb383ea8972a0e5e7" name="ab5918e19be9ef02cb383ea8972a0e5e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab5918e19be9ef02cb383ea8972a0e5e7">&#9670;&#160;</a></span>RequestPair</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#ab5918e19be9ef02cb383ea8972a0e5e7">Thoth::Http::Transport::RequestPair</a> = std::pair&lt;std::string, <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a1386bc2197733bc4875c28ac302c019d" name="a1386bc2197733bc4875c28ac302c019d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1386bc2197733bc4875c28ac302c019d">&#9670;&#160;</a></span>HeadWantsKeepAlive()</h2>

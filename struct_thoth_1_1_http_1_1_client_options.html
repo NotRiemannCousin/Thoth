@@ -166,19 +166,22 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aa3023f155e7fa39b305b7388c3d8912a" id="r_aa3023f155e7fa39b305b7388c3d8912a"><td class="memItemLeft">std::chrono::milliseconds&#160;</td><td class="memItemRight"><a class="el" href="#aa3023f155e7fa39b305b7388c3d8912a">requestTimeout</a> { std::chrono::milliseconds::max() }</td></tr>
 <tr class="memdesc:aa3023f155e7fa39b305b7388c3d8912a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum duration allowed for a complete HTTP exchange (send + receive).  <br /></td></tr>
 <tr class="memitem:a2463de1d54ef0a4e750b7ee14a7179f8" id="r_a2463de1d54ef0a4e750b7ee14a7179f8"><td class="memItemLeft">std::chrono::milliseconds&#160;</td><td class="memItemRight"><a class="el" href="#a2463de1d54ef0a4e750b7ee14a7179f8">connectionTimeout</a> { std::chrono::seconds{ 300 } }</td></tr>
-<tr class="memdesc:a2463de1d54ef0a4e750b7ee14a7179f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum duration allowed for establishing a TCP connection.  <br /></td></tr>
+<tr class="memdesc:a2463de1d54ef0a4e750b7ee14a7179f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum duration allowed for establishing a non-pooled TCP connection.  <br /></td></tr>
 <tr class="memitem:a2ad5c299780dccefee2a0f1e327dc6da" id="r_a2ad5c299780dccefee2a0f1e327dc6da"><td class="memItemLeft">std::chrono::milliseconds&#160;</td><td class="memItemRight"><a class="el" href="#a2ad5c299780dccefee2a0f1e327dc6da">handshakeTimeout</a> { std::chrono::seconds{ 300 } }</td></tr>
-<tr class="memdesc:a2ad5c299780dccefee2a0f1e327dc6da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum duration allowed for the TLS handshake.  <br /></td></tr>
+<tr class="memdesc:a2ad5c299780dccefee2a0f1e327dc6da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum duration allowed for the TLS handshake (in non-pooled connections).  <br /></td></tr>
 <tr class="memitem:a8e4f006c329b8b820a6a67ca18b95040" id="r_a8e4f006c329b8b820a6a67ca18b95040"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8e4f006c329b8b820a6a67ca18b95040">ignoreCertificateErrors</a> {}</td></tr>
 <tr class="memdesc:a8e4f006c329b8b820a6a67ca18b95040"><td class="mdescLeft">&#160;</td><td class="mdescRight">If <span class="tt">true</span>, TLS certificate validation errors are suppressed.  <br /></td></tr>
 <tr class="memitem:a18e477ebecf36dd59b21f27154db504f" id="r_a18e477ebecf36dd59b21f27154db504f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a18e477ebecf36dd59b21f27154db504f">requestMutualAuth</a> {}</td></tr>
 <tr class="memdesc:a18e477ebecf36dd59b21f27154db504f"><td class="mdescLeft">&#160;</td><td class="mdescRight">If <span class="tt">true</span>, mutual TLS authentication is requested during the handshake.  <br /></td></tr>
-<tr class="memitem:af3f8006187b276e83d39f8c332c2e761" id="r_af3f8006187b276e83d39f8c332c2e761"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#af3f8006187b276e83d39f8c332c2e761">maxBodyLength</a> { 0x14000000 }</td></tr>
-<tr class="memdesc:af3f8006187b276e83d39f8c332c2e761"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum total body size accepted in the response, whether framed by Content-Length or by the sum of all chunks in a chunked transfer.  <br /></td></tr>
+<tr class="memitem:af3f8006187b276e83d39f8c332c2e761" id="r_af3f8006187b276e83d39f8c332c2e761"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#af3f8006187b276e83d39f8c332c2e761">maxBodyLength</a> { 320ULL &lt;&lt; 20 }</td></tr>
+<tr class="memdesc:af3f8006187b276e83d39f8c332c2e761"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum total body size accepted in the response.  <br /></td></tr>
+<tr class="memitem:aa3420b3e135b308e1ce07ed9f4c0f2fc" id="r_aa3420b3e135b308e1ce07ed9f4c0f2fc"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_http.html#a761de87434f1480930f39f6cb9d900cb">VersionPolicyEnum</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa3420b3e135b308e1ce07ed9f4c0f2fc">versionBehavior</a> {}</td></tr>
+<tr class="memdesc:aa3420b3e135b308e1ce07ed9f4c0f2fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Behavior when the server sends a different HTTP version than the client requested.  <br /></td></tr>
+<tr class="memitem:a5510427ef10c089116173032ab338205" id="r_a5510427ef10c089116173032ab338205"><td class="memItemLeft">Hermes::FastIoLoop *&#160;</td><td class="memItemRight"><a class="el" href="#a5510427ef10c089116173032ab338205">ioLoop</a> {}</td></tr>
+<tr class="memdesc:a5510427ef10c089116173032ab338205"><td class="mdescLeft">&#160;</td><td class="mdescRight">The I/O loop async connections runs on.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Configuration options for HTTP exchanges performed by <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Client">Client</a>. </p>
-<p>Options related to connection establishment (<a class="el" href="#a2463de1d54ef0a4e750b7ee14a7179f8" title="connectionTimeout">connectionTimeout</a>, <a class="el" href="#a2ad5c299780dccefee2a0f1e327dc6da" title="handshakeTimeout">handshakeTimeout</a>, <a class="el" href="#a8e4f006c329b8b820a6a67ca18b95040" title="ignoreCertificateErrors">ignoreCertificateErrors</a>, <a class="el" href="#a18e477ebecf36dd59b21f27154db504f" title="requestMutualAuth">requestMutualAuth</a>) are applied only when a new connection is created. When a pooled connection is reused, these fields are silently ignored. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a2463de1d54ef0a4e750b7ee14a7179f8" name="a2463de1d54ef0a4e750b7ee14a7179f8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2463de1d54ef0a4e750b7ee14a7179f8">&#9670;&#160;</a></span>connectionTimeout</h2>
@@ -192,8 +195,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Maximum duration allowed for establishing a TCP connection. </p>
-<p>Ignored when a pooled connection is reused. </p>
+<p>Maximum duration allowed for establishing a non-pooled TCP connection. </p>
 
 </div>
 </div>
@@ -209,8 +211,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Maximum duration allowed for the TLS handshake. </p>
-<p>Has no effect on plain HTTP connections. Ignored when a pooled connection is reused. </p>
+<p>Maximum duration allowed for the TLS handshake (in non-pooled connections). </p>
 
 </div>
 </div>
@@ -227,8 +228,23 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>If <span class="tt">true</span>, TLS certificate validation errors are suppressed. </p>
-<dl class="section warning"><dt>Warning</dt><dd>Disabling certificate validation exposes the connection to man-in-the-middle attacks. Use only in controlled environments.</dd></dl>
-<p>Has no effect on plain HTTP connections. Ignored when a pooled connection is reused. </p>
+<dl class="section warning"><dt>Warning</dt><dd>Disabling certificate validation exposes the connection to man-in-the-middle attacks. Use only in controlled environments. </dd></dl>
+
+</div>
+</div>
+<a id="a5510427ef10c089116173032ab338205" name="a5510427ef10c089116173032ab338205"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5510427ef10c089116173032ab338205">&#9670;&#160;</a></span>ioLoop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Hermes::FastIoLoop* Thoth::Http::ClientOptions::ioLoop {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The I/O loop async connections runs on. </p>
 
 </div>
 </div>
@@ -239,12 +255,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t Thoth::Http::ClientOptions::maxBodyLength { 0x14000000 }</td>
+          <td class="memname">std::size_t Thoth::Http::ClientOptions::maxBodyLength { 320ULL &lt;&lt; 20 }</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Maximum total body size accepted in the response, whether framed by Content-Length or by the sum of all chunks in a chunked transfer. </p>
+<p>Maximum total body size accepted in the response. </p>
 
 </div>
 </div>
@@ -261,8 +277,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>If <span class="tt">true</span>, mutual TLS authentication is requested during the handshake. </p>
-<p>Requires the peer to present a valid certificate in addition to the server's own.</p>
-<p>Has no effect on plain HTTP connections. Ignored when a pooled connection is reused. </p>
+<p>Requires the peer to present a valid certificate in addition to the server's own. </p>
 
 </div>
 </div>
@@ -279,7 +294,22 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Maximum duration allowed for a complete HTTP exchange (send + receive). </p>
-<p>Measured from the moment the request is handed to the socket until the last byte of the response body is received. </p>
+
+</div>
+</div>
+<a id="aa3420b3e135b308e1ce07ed9f4c0f2fc" name="aa3420b3e135b308e1ce07ed9f4c0f2fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3420b3e135b308e1ce07ed9f4c0f2fc">&#9670;&#160;</a></span>versionBehavior</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a761de87434f1480930f39f6cb9d900cb">VersionPolicyEnum</a> Thoth::Http::ClientOptions::versionBehavior {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Behavior when the server sends a different HTTP version than the client requested. </p>
 
 </div>
 </div>

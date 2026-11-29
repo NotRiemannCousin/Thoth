@@ -167,6 +167,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A type-erased body (still fixed with its <a class="el" href="#ab9c4f059d915ec202397d13552f97328" title="BodyDirection">BodyDirection</a>, <a class="el" href="#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e" title="BodyDirection::Both">BodyDirection::Both</a> can convert to any <a class="el" href="struct_thoth_1_1_http_1_1_any_body.html" title="A type-erased body (still fixed with its BodyDirection, BodyDirection::Both can convert to any AnyBod...">AnyBody</a>).  <a href="struct_thoth_1_1_http_1_1_any_body.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Authority" id="r_Authority"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_authority.html">Authority</a></td></tr>
 <tr class="memitem:AuthorityView" id="r_AuthorityView"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_authority_view.html">AuthorityView</a></td></tr>
+<tr class="memitem:BasicHost" id="r_BasicHost"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_basic_host.html">BasicHost</a></td></tr>
 <tr class="memitem:BasicRouter" id="r_BasicRouter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_basic_router.html">BasicRouter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A simple router.  <a href="struct_thoth_1_1_http_1_1_basic_router.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BasicRouterMiddlewareTraits" id="r_BasicRouterMiddlewareTraits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_basic_router_middleware_traits.html">BasicRouterMiddlewareTraits</a></td></tr>
@@ -181,17 +182,17 @@ Classes</h2></td></tr>
 <tr class="memitem:BodyIo_3C_20FileBody_20_3E" id="r_BodyIo_3C_20FileBody_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_body_io_3_01_file_body_01_4.html">BodyIo&lt; FileBody &gt;</a></td></tr>
 <tr class="memitem:BodyIo_3C_20R_20_3E" id="r_BodyIo_3C_20R_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_body_io_3_01_r_01_4.html">BodyIo&lt; R &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Symmetric in-memory body over any range of bytes (<span class="tt">std::vector&lt;std::byte&gt;</span>, <span class="tt">std::deque&lt;char&gt;</span>, a vector of chunks...). The outgoing side needs a range that is const iterable, the incoming side needs a <a class="el" href="struct_thoth_1_1_http_1_1_body_info_behavior.html" title="BodyInfoBehavior">BodyInfoBehavior</a> for the range (growable value ranges have one out of the box).  <a href="struct_thoth_1_1_http_1_1_body_io_3_01_r_01_4.html#details">More...</a><br /></td></tr>
+<tr class="memitem:BodyIo_3C_20RefBody_3C_20Body_20_3E_20_3E" id="r_BodyIo_3C_20RefBody_3C_20Body_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_body_io_3_01_ref_body_3_01_body_01_4_01_4.html">BodyIo&lt; RefBody&lt; Body &gt; &gt;</a></td></tr>
 <tr class="memitem:BodyIo_3C_20std_3A_3Astring_20_3E" id="r_BodyIo_3C_20std_3A_3Astring_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_body_io_3_01std_1_1string_01_4.html">BodyIo&lt; std::string &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Symmetric in-memory text body. The whole payload is materialized, Read hands the remaining bytes out as a single zero-copy slice over the string storage and Write appends received bytes at the end.  <a href="struct_thoth_1_1_http_1_1_body_io_3_01std_1_1string_01_4.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Client" id="r_Client"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client.html">Client</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class that transforms requests with a given method AndParse their responses, monad friendly.  <a href="struct_thoth_1_1_http_1_1_client.html#details">More...</a><br /></td></tr>
-<tr class="memitem:ClientConnection" id="r_ClientConnection"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_connection.html">ClientConnection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores per-connection information for an open socket managed by a <a class="el" href="namespace_thoth.html">Thoth</a> HTTP client.  <a href="struct_thoth_1_1_http_1_1_client_connection.html#details">More...</a><br /></td></tr>
-<tr class="memitem:ClientConnectionKey" id="r_ClientConnectionKey"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_connection_key.html">ClientConnectionKey</a></td></tr>
-<tr class="memitem:ClientJanitor" id="r_ClientJanitor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_janitor.html">ClientJanitor</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manages a pool of reusable HTTP sockets to optimize consecutive calls.  <a href="struct_thoth_1_1_http_1_1_client_janitor.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A class that transforms requests with a given method AndParse their responses. Supports sync and async monad operations (via <span class="tt">stdexec</span> senders and <span class="tt">std::expected</span>).  <a href="struct_thoth_1_1_http_1_1_client.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ClientOptions" id="r_ClientOptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration options for HTTP exchanges performed by <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Client">Client</a>.  <a href="struct_thoth_1_1_http_1_1_client_options.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ConnectionKey" id="r_ConnectionKey"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifier used in connection pools.  <a href="struct_thoth_1_1_http_1_1_connection_key.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ConnectionPool" id="r_ConnectionPool"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_connection_pool.html">ConnectionPool</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_thoth_1_1_http_1_1_connection_pool_1_1_connection.html" title="Pool entry.">Connection</a> pool used by the client requests. Grouped by <a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html" title="ConnectionKey">ConnectionKey</a>, returns <a class="el" href="class_thoth_1_1_http_1_1_session_handle.html" title="SessionHandle">SessionHandle</a>.  <a href="struct_thoth_1_1_http_1_1_connection_pool.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DeleteMethod" id="r_DeleteMethod"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_delete_method.html">DeleteMethod</a></td></tr>
 <tr class="memitem:EmptyBody" id="r_EmptyBody"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_empty_body.html">EmptyBody</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A body with a known empty payload. <span class="tt">Size</span> reports zero (a valid <span class="tt">Content-Length: 0</span>, not the unknown of <span class="tt">nullopt</span>), Read ends immediately and the incoming side accepts and drops whatever arrives.  <a href="struct_thoth_1_1_http_1_1_empty_body.html#details">More...</a><br /></td></tr>
@@ -199,6 +200,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One live request handed to the Router, the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> side of an exchange.  <a href="struct_thoth_1_1_http_1_1_exchange.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ExchangeBuffer" id="r_ExchangeBuffer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_exchange_buffer.html">ExchangeBuffer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixed-size sliding window that accumulates intermediate Recvs between parse steps (head lines, chunk frames, body slices).  <a href="struct_thoth_1_1_http_1_1_exchange_buffer.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ExchangeOptions" id="r_ExchangeOptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_exchange_options.html">ExchangeOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for every exchange.  <a href="struct_thoth_1_1_http_1_1_exchange_options.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FileBody" id="r_FileBody"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_file_body.html">FileBody</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A file on disk as a body, symmetric. The outgoing side serves it: <span class="tt">Size</span> comes from the filesystem metadata (no byte is read) and Read hands out slices through an internal bounce buffer, so a multi-gigabyte upload never gets materialized. The incoming side downloads into it: Write appends whole windows to the file and FinishWrite flushes (the RAII close on destruction stays as the failure-path backstop, where flushing would be wrong anyway). The stream is always binary, bytes are bytes and no EOL magic is welcome on the wire.  <a href="struct_thoth_1_1_http_1_1_file_body.html#details">More...</a><br /></td></tr>
 <tr class="memitem:FileBuilderParams" id="r_FileBuilderParams"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_file_builder_params.html">FileBuilderParams</a></td></tr>
@@ -211,7 +214,9 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the common header fields of an HTTP message.  <a href="struct_thoth_1_1_http_1_1_headers.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HeadMethod" id="r_HeadMethod"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_head_method.html">HeadMethod</a></td></tr>
 <tr class="memitem:HostPolicy" id="r_HostPolicy"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_host_policy.html">HostPolicy</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls which <span class="tt"><a class="el" href="#a923afcf85ecdad1fd277e5701e93a57a">Host</a></span> values the server accepts.  <a href="struct_thoth_1_1_http_1_1_host_policy.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls which <span class="tt"><a class="el" href="#a132e6e6fa751738d31cd2557e28b88c6">Host</a></span> values the server accepts.  <a href="struct_thoth_1_1_http_1_1_host_policy.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Http1Session" id="r_Http1Session"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_http1_session.html">Http1Session</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_thoth_1_1_http_1_1_session.html" title="A living connection to the server.">Session</a> for HTTP/1.X connections.  <a href="struct_thoth_1_1_http_1_1_http1_session.html#details">More...</a><br /></td></tr>
 <tr class="memitem:HttpLimits" id="r_HttpLimits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_http_limits.html">HttpLimits</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-exchange ceilings and deadlines shared by <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Client">Client</a> and <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="Server">Server</a>, independent of the HTTP flavour (1.x today, 2/3 reuse the same struct).  <a href="struct_thoth_1_1_http_1_1_http_limits.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IntoPayload" id="r_IntoPayload"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_into_payload.html">IntoPayload</a></td></tr>
@@ -235,6 +240,8 @@ Classes</h2></td></tr>
 <tr class="memitem:QueryParams" id="r_QueryParams"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_query_params.html">QueryParams</a></td></tr>
 <tr class="memitem:ReadContext" id="r_ReadContext"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Everything the Http1 read coroutines need besides the message itself, the transfer source, the intermediate-recv window, the ceilings and the exchange deadline. Handed down through the whole Read* family so no function ever opens its own recv loop (leftovers from one stage flow into the next one through <a class="el" href="struct_thoth_1_1_http_1_1_exchange_buffer.html" title="ExchangeBuffer">ExchangeBuffer</a>).  <a href="struct_thoth_1_1_http_1_1_read_context.html#details">More...</a><br /></td></tr>
+<tr class="memitem:RefBody" id="r_RefBody"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_ref_body.html">RefBody</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-owning incoming body.  <a href="struct_thoth_1_1_http_1_1_ref_body.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Request" id="r_Request"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a></td></tr>
 <tr class="memitem:RequestEntry" id="r_RequestEntry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_request_entry.html">RequestEntry</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>'s evil twin designed to help in conversions.  <a href="struct_thoth_1_1_http_1_1_request_entry.html#details">More...</a><br /></td></tr>
@@ -249,6 +256,10 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the response-specific HTTP header fields.  <a href="struct_thoth_1_1_http_1_1_response_headers.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Server" id="r_Server"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_server.html">Server</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The server. Owns the routing, the listener configuration (imutable, keep it right from the start), and the accept loop definition.  <a href="struct_thoth_1_1_http_1_1_server.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Session" id="r_Session"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_session.html">Session</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A living connection to the server.  <a href="struct_thoth_1_1_http_1_1_session.html#details">More...</a><br /></td></tr>
+<tr class="memitem:SessionHandle" id="r_SessionHandle"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_thoth_1_1_http_1_1_session_handle.html">SessionHandle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class that offers RAII management for <a class="el" href="struct_thoth_1_1_http_1_1_session.html" title="Session">client sessions</a> returned by <a class="el" href="struct_thoth_1_1_http_1_1_connection_pool.html#a1608881db52e94611346c8865fdd0bf8" title="ConnectionPool::GetConnection">ConnectionPool::GetConnection</a>.  <a href="class_thoth_1_1_http_1_1_session_handle.html#details">More...</a><br /></td></tr>
 <tr class="memitem:TraceMethod" id="r_TraceMethod"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_trace_method.html">TraceMethod</a></td></tr>
 <tr class="memitem:Url" id="r_Url"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_thoth_1_1_http_1_1_url.html">Url</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A subset of URL as defined in <a href="https://datatracker.ietf.org/doc/html/rfc3986">RFC 3986</a>.  <a href="struct_thoth_1_1_http_1_1_url.html#details">More...</a><br /></td></tr>
@@ -269,7 +280,7 @@ Concepts</h2></td></tr>
 <tr class="memitem:DefaultBodyConcept" id="r_DefaultBodyConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_default_body_concept.html">DefaultBodyConcept</a></td></tr>
 <tr class="memitem:DefaultIncomingBodyConcept" id="r_DefaultIncomingBodyConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_default_incoming_body_concept.html">DefaultIncomingBodyConcept</a></td></tr>
 <tr class="memitem:DefaultOutgoingBodyConcept" id="r_DefaultOutgoingBodyConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_default_outgoing_body_concept.html">DefaultOutgoingBodyConcept</a></td></tr>
-<tr class="memitem:DefaultSymetricBodyConcept" id="r_DefaultSymetricBodyConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_default_symetric_body_concept.html">DefaultSymetricBodyConcept</a></td></tr>
+<tr class="memitem:DefaultSymmetricBodyConcept" id="r_DefaultSymmetricBodyConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_default_symmetric_body_concept.html">DefaultSymmetricBodyConcept</a></td></tr>
 <tr class="memitem:DirectValueRange" id="r_DirectValueRange"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_direct_value_range.html">DirectValueRange</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A range yielding byte-like elements directly. <br /></td></tr>
 <tr class="memitem:HandlerConcept" id="r_HandlerConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_handler_concept.html">HandlerConcept</a></td></tr>
@@ -298,8 +309,8 @@ Concepts</h2></td></tr>
 <tr class="memitem:ResponseEntryConcept" id="r_ResponseEntryConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_response_entry_concept.html">ResponseEntryConcept</a></td></tr>
 <tr class="memitem:RouterForConcept" id="r_RouterForConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_router_for_concept.html">RouterForConcept</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A Router decides what to do with an already-received exchange. <br /></td></tr>
-<tr class="memitem:SymetricBodyConcept" id="r_SymetricBodyConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_symetric_body_concept.html">SymetricBodyConcept</a></td></tr>
-<tr class="memitem:SymetricPayloadConcept" id="r_SymetricPayloadConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_symetric_payload_concept.html">SymetricPayloadConcept</a></td></tr>
+<tr class="memitem:SymmetricBodyConcept" id="r_SymmetricBodyConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_symmetric_body_concept.html">SymmetricBodyConcept</a></td></tr>
+<tr class="memitem:SymmetricPayloadConcept" id="r_SymmetricPayloadConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_symmetric_payload_concept.html">SymmetricPayloadConcept</a></td></tr>
 <tr class="memitem:SyncSocketConcept" id="r_SyncSocketConcept"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="concept_thoth_1_1_http_1_1_sync_socket_concept.html">SyncSocketConcept</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
@@ -327,6 +338,14 @@ Typedefs</h2></td></tr>
 <tr class="memdesc:a408b39ccfa3420f3fdefbf9895b74997"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalized alias to <a class="el" href="struct_thoth_1_1_http_1_1_into_payload.html" title="CPO detailed in RequestEntry and ResponseEntry.">IntoPayload</a>.  <br /></td></tr>
 <tr class="memitem:a8753fb903ecc15190b503dedfc908ed0" id="r_a8753fb903ecc15190b503dedfc908ed0"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> = Hermes::DeadlineTimepoint</td></tr>
 <tr class="memdesc:a8753fb903ecc15190b503dedfc908ed0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used to represent deadlines in this lib.  <br /></td></tr>
+<tr class="memitem:af7d32f959421d3c394f28a2b8a90d2d7" id="r_af7d32f959421d3c394f28a2b8a90d2d7"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a> E, class T&gt; </td></tr>
+<tr class="memitem:af7d32f959421d3c394f28a2b8a90d2d7 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a> = std::conditional_t&lt;E == <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a>, <a class="el" href="struct_thoth_1_1_utils_1_1_sync_task.html">Utils::SyncTask</a>&lt;T&gt;, stdexec::task&lt;T&gt;&gt;</td></tr>
+<tr class="memdesc:af7d32f959421d3c394f28a2b8a90d2d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coroutine type of each execution model: <span class="tt"><a class="el" href="struct_thoth_1_1_utils_1_1_sync_task.html" title="A wrapper to sync code in the C++ coroutines pipeline.">Utils::SyncTask</a></span> (eager, no stdexec) or <span class="tt">stdexec::task</span>.  <br /></td></tr>
+<tr class="memitem:a3b65505a91c4990df9bf4120f38360ea" id="r_a3b65505a91c4990df9bf4120f38360ea"><td class="memTemplParams" colspan="2">template&lt;class S, class T&gt; </td></tr>
+<tr class="memitem:a3b65505a91c4990df9bf4120f38360ea template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a> = <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt;<a class="el" href="#ae50c1d19eb0ace6c22a77b2bab3da63d">executionModelFor</a>&lt;S&gt;, T&gt;</td></tr>
+<tr class="memdesc:a3b65505a91c4990df9bf4120f38360ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">The coroutine type that drives a socket of type <span class="tt">S</span>.  <br /></td></tr>
+<tr class="memitem:a4b7c7522ae8f3528dd121519079f4f38" id="r_a4b7c7522ae8f3528dd121519079f4f38"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a4b7c7522ae8f3528dd121519079f4f38">ResponseBodyFactory</a> = std::move_only_function&lt;std::expected&lt;<a class="el" href="#a988e30f9f0859329e048f9eb0d24f141">AnyBodyIn</a>, <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>&gt;(const <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>&amp;)&gt;</td></tr>
+<tr class="memdesc:a4b7c7522ae8f3528dd121519079f4f38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type-erased response body factory.  <br /></td></tr>
 <tr class="memitem:a5f6110120451f946ba71306abcb08600" id="r_a5f6110120451f946ba71306abcb08600"><td class="memTemplParams" colspan="2">template&lt;MethodConcept M&gt; </td></tr>
 <tr class="memitem:a5f6110120451f946ba71306abcb08600 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5f6110120451f946ba71306abcb08600">SeeOtherMethod</a> = std::conditional_t&lt;std::same_as&lt;M, <a class="el" href="struct_thoth_1_1_http_1_1_get_method.html">GetMethod</a>&gt; || std::same_as&lt;M, <a class="el" href="struct_thoth_1_1_http_1_1_head_method.html">HeadMethod</a>&gt;, M, <a class="el" href="struct_thoth_1_1_http_1_1_get_method.html">GetMethod</a>&gt;</td></tr>
 <tr class="memdesc:a5f6110120451f946ba71306abcb08600"><td class="mdescLeft">&#160;</td><td class="mdescRight">The HTTP method a request is left with after a <span class="tt">303 See Other</span> (RFC 9110 §15.4.4):  <br /></td></tr>
@@ -341,6 +360,7 @@ Typedefs</h2></td></tr>
 <tr class="memitem:adfaeef9ec678bf1b6c21e03b70a97fa4" id="r_adfaeef9ec678bf1b6c21e03b70a97fa4"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#adfaeef9ec678bf1b6c21e03b70a97fa4">PostRequestEntry</a> = <a class="el" href="struct_thoth_1_1_http_1_1_request_entry.html">RequestEntry</a>&lt;<a class="el" href="struct_thoth_1_1_http_1_1_post_method.html">PostMethod</a>&gt;</td></tr>
 <tr class="memitem:a7478ec9c2604639e696f76caab7dbc6e" id="r_a7478ec9c2604639e696f76caab7dbc6e"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7478ec9c2604639e696f76caab7dbc6e">GetBinRequestEntry</a> = <a class="el" href="struct_thoth_1_1_http_1_1_request_entry.html">RequestEntry</a>&lt;<a class="el" href="struct_thoth_1_1_http_1_1_get_method.html">GetMethod</a>, std::vector&lt;std::byte&gt;&gt;</td></tr>
 <tr class="memitem:a0ca7db74c1f9f270066afba6000eec73" id="r_a0ca7db74c1f9f270066afba6000eec73"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0ca7db74c1f9f270066afba6000eec73">PostBinRequestEntry</a> = <a class="el" href="struct_thoth_1_1_http_1_1_request_entry.html">RequestEntry</a>&lt;<a class="el" href="struct_thoth_1_1_http_1_1_post_method.html">PostMethod</a>, std::vector&lt;std::byte&gt;&gt;</td></tr>
+<tr class="memitem:a54eb0eedd5b04485d8831dbc58c02ad8" id="r_a54eb0eedd5b04485d8831dbc58c02ad8"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a54eb0eedd5b04485d8831dbc58c02ad8">RequestPair</a> = std::pair&lt;std::string, <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</td></tr>
 <tr class="memitem:a751fd40f9427cdaf49cf73299039168c" id="r_a751fd40f9427cdaf49cf73299039168c"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a751fd40f9427cdaf49cf73299039168c">GetResponse</a> = <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt;&gt;</td></tr>
 <tr class="memitem:a406725da08567057c843e7aca9772dd7" id="r_a406725da08567057c843e7aca9772dd7"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a406725da08567057c843e7aca9772dd7">PostResponse</a> = <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt;<a class="el" href="struct_thoth_1_1_http_1_1_post_method.html">PostMethod</a>&gt;</td></tr>
 <tr class="memitem:a5a11f91ee917968ff96b6abf4d684139" id="r_a5a11f91ee917968ff96b6abf4d684139"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5a11f91ee917968ff96b6abf4d684139">GetBinResponse</a> = <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt;<a class="el" href="struct_thoth_1_1_http_1_1_get_method.html">GetMethod</a>, std::vector&lt;std::byte&gt;&gt;</td></tr>
@@ -361,8 +381,8 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a3fd53ccfe9f52f26a8cf9b7b15a5b270" id="r_a3fd53ccfe9f52f26a8cf9b7b15a5b270"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a3fd53ccfe9f52f26a8cf9b7b15a5b270">BodyFraming</a> = std::variant&lt;<a class="el" href="struct_thoth_1_1_http_1_1_framing_empty.html">FramingEmpty</a>, <a class="el" href="struct_thoth_1_1_http_1_1_framing_sized.html">FramingSized</a>, <a class="el" href="struct_thoth_1_1_http_1_1_framing_streamed.html">FramingStreamed</a>&gt;</td></tr>
 <tr class="memitem:a8c45322a118ee15c1bd4cb201d312836" id="r_a8c45322a118ee15c1bd4cb201d312836"><td class="memTemplParams" colspan="2">template&lt;class... Mws&gt; </td></tr>
 <tr class="memitem:a8c45322a118ee15c1bd4cb201d312836 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a8c45322a118ee15c1bd4cb201d312836">MiddlewarePack</a> = std::tuple&lt;Mws...&gt;</td></tr>
-<tr class="memitem:a923afcf85ecdad1fd277e5701e93a57a" id="r_a923afcf85ecdad1fd277e5701e93a57a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a923afcf85ecdad1fd277e5701e93a57a">Host</a> = std::variant&lt;std::string, Hermes::IpAddress&gt;</td></tr>
-<tr class="memitem:a81b60dcfe24209c22282f216128242e3" id="r_a81b60dcfe24209c22282f216128242e3"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a81b60dcfe24209c22282f216128242e3">HostView</a> = std::variant&lt;std::string_view, Hermes::IpAddress&gt;</td></tr>
+<tr class="memitem:a132e6e6fa751738d31cd2557e28b88c6" id="r_a132e6e6fa751738d31cd2557e28b88c6"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a132e6e6fa751738d31cd2557e28b88c6">Host</a> = <a class="el" href="struct_thoth_1_1_http_1_1_basic_host.html">BasicHost</a>&lt;std::string&gt;</td></tr>
+<tr class="memitem:a31cf1b638c2fcec5fb1d46e8d8eab38b" id="r_a31cf1b638c2fcec5fb1d46e8d8eab38b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a31cf1b638c2fcec5fb1d46e8d8eab38b">HostView</a> = <a class="el" href="struct_thoth_1_1_http_1_1_basic_host.html">BasicHost</a>&lt;std::string_view&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -371,10 +391,17 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e">Both</a>
  }</td></tr>
 <tr class="memdesc:ab9c4f059d915ec202397d13552f97328"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which sides of an exchange a body can feed, the minimum <a class="el" href="struct_thoth_1_1_http_1_1_body_io.html" title="BodyIo">BodyIo</a> surface an erased body promises.  <a href="#ab9c4f059d915ec202397d13552f97328">More...</a><br /></td></tr>
+<tr class="memitem:a3b0989f3db2f090f45fd41b9a9f21a01" id="r_a3b0989f3db2f090f45fd41b9a9f21a01"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a> : std::uint8_t { <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">Sync</a>
+, <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">Async</a>
+ }</td></tr>
+<tr class="memdesc:a3b0989f3db2f090f45fd41b9a9f21a01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which kind of socket a connection (and every coroutine that drives it) uses.  <a href="#a3b0989f3db2f090f45fd41b9a9f21a01">More...</a><br /></td></tr>
 <tr class="memitem:a72faa013ee37fee0d5979ca7ccde3bbd" id="r_a72faa013ee37fee0d5979ca7ccde3bbd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbd">VersionEnum</a> : std::uint8_t { <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbdaa820a7cca3410e94af1e51058023680a">Http1_0</a>
 , <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbda2c494112f4c9bef921aacd3650fd34ea">Http1_1</a>
 , <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbdab354a53a47e18f05f6cc27c7259e0791">Http2</a>
 , <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbda19a76329e8cb1f096b70e38f1e41cb6f">Http3</a>
+ }</td></tr>
+<tr class="memitem:a761de87434f1480930f39f6cb9d900cb" id="r_a761de87434f1480930f39f6cb9d900cb"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a761de87434f1480930f39f6cb9d900cb">VersionPolicyEnum</a> { <a class="el" href="#a761de87434f1480930f39f6cb9d900cba1649aed298f99d587e2eb30c1db5946b">Exact</a>
+, <a class="el" href="#a761de87434f1480930f39f6cb9d900cba8174b398bee4fe8d1f8f4bb128b259da">UpTo</a>
  }</td></tr>
 <tr class="memitem:a2bf11744ec8f13e9d75fe88e28f7326c" id="r_a2bf11744ec8f13e9d75fe88e28f7326c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2bf11744ec8f13e9d75fe88e28f7326c">UrlParseErrorEnum</a> { <br />
 &#160;&#160;<a class="el" href="#a2bf11744ec8f13e9d75fe88e28f7326cac01c34aaeac473342fc7a51889740d05">EmptyUrl</a>
@@ -489,6 +516,13 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:abc2a90c8a8f3befce01ced480228c678" id="r_abc2a90c8a8f3befce01ced480228c678"><td class="memItemLeft">constexpr std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#abc2a90c8a8f3befce01ced480228c678">VersionToString</a> (<a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbd">VersionEnum</a> version)</td></tr>
 <tr class="memdesc:abc2a90c8a8f3befce01ced480228c678"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exactly what you think it is.  <br /></td></tr>
+<tr class="memitem:a28707dc6ed86842116f4ef97bff40acf" id="r_a28707dc6ed86842116f4ef97bff40acf"><td class="memItemLeft">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a>, <a class="el" href="class_thoth_1_1_http_1_1_session_handle.html">SessionHandle</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a28707dc6ed86842116f4ef97bff40acf">ConnectionPool::GetConnection&lt; ExecutionModel::Sync &gt;</a> (<a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a>, <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbd">VersionEnum</a>, <a class="el" href="#a761de87434f1480930f39f6cb9d900cb">VersionPolicyEnum</a>, ConnectionFactory&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt;)</td></tr>
+<tr class="memitem:a85a1a63934c562906c198d752787f102" id="r_a85a1a63934c562906c198d752787f102"><td class="memItemLeft">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a>, <a class="el" href="class_thoth_1_1_http_1_1_session_handle.html">SessionHandle</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a85a1a63934c562906c198d752787f102">ConnectionPool::GetConnection&lt; ExecutionModel::Async &gt;</a> (<a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a>, <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbd">VersionEnum</a>, <a class="el" href="#a761de87434f1480930f39f6cb9d900cb">VersionPolicyEnum</a>, ConnectionFactory&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt;)</td></tr>
+<tr class="memitem:ab4dd19911e1b77f587336ac208b35933" id="r_ab4dd19911e1b77f587336ac208b35933"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a> E&gt; </td></tr>
+<tr class="memitem:ab4dd19911e1b77f587336ac208b35933 template"><td class="memItemLeft"><a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; E, typename <a class="el" href="struct_thoth_1_1_http_1_1_session.html">Session</a>&lt; E &gt;::SharedPtr &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab4dd19911e1b77f587336ac208b35933">ConnectSession</a> (<a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a> key, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a> opts)</td></tr>
+<tr class="memdesc:ab4dd19911e1b77f587336ac208b35933"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new session for <code class="param">key</code>.  <br /></td></tr>
+<tr class="memitem:af694102ddfda4ea2bbf496baa2beec3b" id="r_af694102ddfda4ea2bbf496baa2beec3b"><td class="memItemLeft">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a>, <a class="el" href="struct_thoth_1_1_http_1_1_session.html">Session</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt;::SharedPtr &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af694102ddfda4ea2bbf496baa2beec3b">ConnectSession&lt; ExecutionModel::Sync &gt;</a> (<a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a>, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a>)</td></tr>
+<tr class="memitem:a52cee29ecdc9fc11a55b63bdf730e8e1" id="r_a52cee29ecdc9fc11a55b63bdf730e8e1"><td class="memItemLeft">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a>, <a class="el" href="struct_thoth_1_1_http_1_1_session.html">Session</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt;::SharedPtr &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a52cee29ecdc9fc11a55b63bdf730e8e1">ConnectSession&lt; ExecutionModel::Async &gt;</a> (<a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a>, <a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a>)</td></tr>
 <tr class="memitem:ac59f07d152364c628f6e962657e16b54" id="r_ac59f07d152364c628f6e962657e16b54"><td class="memTemplParams" colspan="2">template&lt;class Next&gt; </td></tr>
 <tr class="memitem:ac59f07d152364c628f6e962657e16b54 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ac59f07d152364c628f6e962657e16b54">Decompress</a> (Next next)</td></tr>
 <tr class="memdesc:ac59f07d152364c628f6e962657e16b54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a handler to reverse <span class="tt">Content-Encoding</span> on the response body (RFC 9110 §8.4). Undoes codings in reverse application order.  <br /></td></tr>
@@ -505,15 +539,19 @@ Functions</h2></td></tr>
 <tr class="memitem:a82e39416186b866106d46b2a4d8cc6f3" id="r_a82e39416186b866106d46b2a4d8cc6f3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a82e39416186b866106d46b2a4d8cc6f3">IsSingleValue</a> (std::string_view key)</td></tr>
 <tr class="memitem:a82a2512e3a342947a207d53e49974abc" id="r_a82a2512e3a342947a207d53e49974abc"><td class="memItemLeft">constexpr <a class="el" href="#a6c950c34bcd876414d00b8c445bb877d">StatusTypeEnum</a>&#160;</td><td class="memItemRight"><a class="el" href="#a82a2512e3a342947a207d53e49974abc">GetStatusType</a> (<a class="el" href="#abe0a39d144f57bf42563f8b605077e80">StatusCodeEnum</a> code)</td></tr>
 <tr class="memdesc:a82a2512e3a342947a207d53e49974abc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check what type of code <a class="el" href="#abe0a39d144f57bf42563f8b605077e80">StatusCodeEnum</a> is, the first digit of it's number.  <br /></td></tr>
-<tr class="memitem:aa25edaf9e5cb133868bbae13f3e14b38" id="r_aa25edaf9e5cb133868bbae13f3e14b38"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept Socket&gt; </td></tr>
-<tr class="memitem:aa25edaf9e5cb133868bbae13f3e14b38 template"><td class="memItemLeft">exec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange</a>&lt; Socket &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa25edaf9e5cb133868bbae13f3e14b38">ReceiveHead</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; Socket &gt; &amp;context, const <a class="el" href="struct_thoth_1_1_http_1_1_host_policy.html">HostPolicy</a> &amp;hosts)</td></tr>
-<tr class="memdesc:aa25edaf9e5cb133868bbae13f3e14b38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one request head and validates it, producing a live <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html" title="Exchange">Exchange</a> for the Router or the <a class="el" href="struct_thoth_1_1_thoth_error.html" title="ThothError">ThothError</a> that explains the refusal.  <br /></td></tr>
+<tr class="memitem:a98300da66329c0cf853a4e6c28f81fc6" id="r_a98300da66329c0cf853a4e6c28f81fc6"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept Socket&gt; </td></tr>
+<tr class="memitem:a98300da66329c0cf853a4e6c28f81fc6 template"><td class="memItemLeft">stdexec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange</a>&lt; Socket &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a98300da66329c0cf853a4e6c28f81fc6">ReceiveHead</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; Socket &gt; &amp;context, const <a class="el" href="struct_thoth_1_1_http_1_1_host_policy.html">HostPolicy</a> &amp;hosts)</td></tr>
+<tr class="memdesc:a98300da66329c0cf853a4e6c28f81fc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one request head and validates it, producing a live <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html" title="Exchange">Exchange</a> for the Router or the <a class="el" href="struct_thoth_1_1_thoth_error.html" title="ThothError">ThothError</a> that explains the refusal.  <br /></td></tr>
 <tr class="memitem:a7550281b3370448a0074975050e2d617" id="r_a7550281b3370448a0074975050e2d617"><td class="memTemplParams" colspan="2">template&lt;class... Mws&gt; </td></tr>
 <tr class="memitem:a7550281b3370448a0074975050e2d617 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a7550281b3370448a0074975050e2d617">Use</a> (Mws &amp;&amp;... mws)</td></tr>
 <tr class="memitem:a2b28c97564db3adc49d3439fc450b2ab" id="r_a2b28c97564db3adc49d3439fc450b2ab"><td class="memItemLeft">std::optional&lt; std::uint16_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2b28c97564db3adc49d3439fc450b2ab">GetDefaultPort</a> (std::string_view scheme) noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:ae50c1d19eb0ace6c22a77b2bab3da63d" id="r_ae50c1d19eb0ace6c22a77b2bab3da63d"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
+<tr class="memitem:ae50c1d19eb0ace6c22a77b2bab3da63d template"><td class="memItemLeft">constexpr <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae50c1d19eb0ace6c22a77b2bab3da63d">executionModelFor</a></td></tr>
+<tr class="memitem:aff5b3b2b204c1ab6076a4ce6419bb4e1" id="r_aff5b3b2b204c1ab6076a4ce6419bb4e1"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
+<tr class="memitem:aff5b3b2b204c1ab6076a4ce6419bb4e1 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aff5b3b2b204c1ab6076a4ce6419bb4e1">preferedVersionFor</a> { <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbda2c494112f4c9bef921aacd3650fd34ea">VersionEnum::Http1_1</a> }</td></tr>
 <tr class="memitem:ad4e83fcce544d2cabced4201577a65f5" id="r_ad4e83fcce544d2cabced4201577a65f5"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
 <tr class="memitem:ad4e83fcce544d2cabced4201577a65f5 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ad4e83fcce544d2cabced4201577a65f5">IsRequest</a> { false }</td></tr>
 <tr class="memitem:ae99fcdd4f38e79b0d81059de7a4ce61b" id="r_ae99fcdd4f38e79b0d81059de7a4ce61b"><td class="memTemplParams" colspan="2">template&lt;class... T&gt; </td></tr>
@@ -837,28 +875,28 @@ template&lt;class Body&gt; </div>
 
 </div>
 </div>
-<a id="a923afcf85ecdad1fd277e5701e93a57a" name="a923afcf85ecdad1fd277e5701e93a57a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a923afcf85ecdad1fd277e5701e93a57a">&#9670;&#160;</a></span>Host</h2>
+<a id="a132e6e6fa751738d31cd2557e28b88c6" name="a132e6e6fa751738d31cd2557e28b88c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a132e6e6fa751738d31cd2557e28b88c6">&#9670;&#160;</a></span>Host</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a923afcf85ecdad1fd277e5701e93a57a">Thoth::Http::Host</a> = std::variant&lt;std::string, Hermes::IpAddress&gt;</td>
+          <td class="memname">using <a class="el" href="#a132e6e6fa751738d31cd2557e28b88c6">Thoth::Http::Host</a> = <a class="el" href="struct_thoth_1_1_http_1_1_basic_host.html">BasicHost</a>&lt;std::string&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a81b60dcfe24209c22282f216128242e3" name="a81b60dcfe24209c22282f216128242e3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a81b60dcfe24209c22282f216128242e3">&#9670;&#160;</a></span>HostView</h2>
+<a id="a31cf1b638c2fcec5fb1d46e8d8eab38b" name="a31cf1b638c2fcec5fb1d46e8d8eab38b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31cf1b638c2fcec5fb1d46e8d8eab38b">&#9670;&#160;</a></span>HostView</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a81b60dcfe24209c22282f216128242e3">Thoth::Http::HostView</a> = std::variant&lt;std::string_view, Hermes::IpAddress&gt;</td>
+          <td class="memname">using <a class="el" href="#a31cf1b638c2fcec5fb1d46e8d8eab38b">Thoth::Http::HostView</a> = <a class="el" href="struct_thoth_1_1_http_1_1_basic_host.html">BasicHost</a>&lt;std::string_view&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1115,6 +1153,36 @@ template&lt;class... Mws&gt; </div>
 
 </div>
 </div>
+<a id="a54eb0eedd5b04485d8831dbc58c02ad8" name="a54eb0eedd5b04485d8831dbc58c02ad8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54eb0eedd5b04485d8831dbc58c02ad8">&#9670;&#160;</a></span>RequestPair</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a54eb0eedd5b04485d8831dbc58c02ad8">Thoth::Http::RequestPair</a> = std::pair&lt;std::string, <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4b7c7522ae8f3528dd121519079f4f38" name="a4b7c7522ae8f3528dd121519079f4f38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b7c7522ae8f3528dd121519079f4f38">&#9670;&#160;</a></span>ResponseBodyFactory</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a4b7c7522ae8f3528dd121519079f4f38">Thoth::Http::ResponseBodyFactory</a> = std::move_only_function&lt;std::expected&lt;<a class="el" href="#a988e30f9f0859329e048f9eb0d24f141">AnyBodyIn</a>, <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a>&gt;(const <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Type-erased response body factory. </p>
+
+</div>
+</div>
 <a id="a5f6110120451f946ba71306abcb08600" name="a5f6110120451f946ba71306abcb08600"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5f6110120451f946ba71306abcb08600">&#9670;&#160;</a></span>SeeOtherMethod</h2>
 
@@ -1135,6 +1203,42 @@ template&lt;MethodConcept M&gt; </div>
 <li>Everything else downgrades to <span class="tt"><a class="el" href="struct_thoth_1_1_http_1_1_get_method.html">GetMethod</a></span>.</li>
 <li>Pure function of <span class="tt">M</span> — no runtime data needed, so no <span class="tt">std::variant</span> is required. </li>
 </ul>
+
+</div>
+</div>
+<a id="a3b65505a91c4990df9bf4120f38360ea" name="a3b65505a91c4990df9bf4120f38360ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b65505a91c4990df9bf4120f38360ea">&#9670;&#160;</a></span>SocketTask</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class S, class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a3b65505a91c4990df9bf4120f38360ea">Thoth::Http::SocketTask</a> = <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt;<a class="el" href="#ae50c1d19eb0ace6c22a77b2bab3da63d">executionModelFor</a>&lt;S&gt;, T&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The coroutine type that drives a socket of type <span class="tt">S</span>. </p>
+
+</div>
+</div>
+<a id="af7d32f959421d3c394f28a2b8a90d2d7" name="af7d32f959421d3c394f28a2b8a90d2d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7d32f959421d3c394f28a2b8a90d2d7">&#9670;&#160;</a></span>TaskFor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a> E, class T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">Thoth::Http::TaskFor</a> = std::conditional_t&lt;E == <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a>, <a class="el" href="struct_thoth_1_1_utils_1_1_sync_task.html">Utils::SyncTask</a>&lt;T&gt;, stdexec::task&lt;T&gt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The coroutine type of each execution model: <span class="tt"><a class="el" href="struct_thoth_1_1_utils_1_1_sync_task.html" title="A wrapper to sync code in the C++ coroutines pipeline.">Utils::SyncTask</a></span> (eager, no stdexec) or <span class="tt">stdexec::task</span>. </p>
 
 </div>
 </div>
@@ -1211,6 +1315,34 @@ template&lt;class T&gt; </div>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab9c4f059d915ec202397d13552f97328aefeb369cccbd560588a756610865664c" name="ab9c4f059d915ec202397d13552f97328aefeb369cccbd560588a756610865664c"></a>In&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ab9c4f059d915ec202397d13552f97328a7c147cda9e49590f6abe83d118b7353b" name="ab9c4f059d915ec202397d13552f97328a7c147cda9e49590f6abe83d118b7353b"></a>Out&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e" name="ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e"></a>Both&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a3b0989f3db2f090f45fd41b9a9f21a01" name="a3b0989f3db2f090f45fd41b9a9f21a01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b0989f3db2f090f45fd41b9a9f21a01">&#9670;&#160;</a></span>ExecutionModel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">Thoth::Http::ExecutionModel</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which kind of socket a connection (and every coroutine that drives it) uses. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f" name="a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f"></a>Sync&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6" name="a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6"></a>Async&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -1419,7 +1551,195 @@ template&lt;class T&gt; </div>
 
 </div>
 </div>
+<a id="a761de87434f1480930f39f6cb9d900cb" name="a761de87434f1480930f39f6cb9d900cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a761de87434f1480930f39f6cb9d900cb">&#9670;&#160;</a></span>VersionPolicyEnum</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a761de87434f1480930f39f6cb9d900cb">Thoth::Http::VersionPolicyEnum</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a761de87434f1480930f39f6cb9d900cba1649aed298f99d587e2eb30c1db5946b" name="a761de87434f1480930f39f6cb9d900cba1649aed298f99d587e2eb30c1db5946b"></a>Exact&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a761de87434f1480930f39f6cb9d900cba8174b398bee4fe8d1f8f4bb128b259da" name="a761de87434f1480930f39f6cb9d900cba8174b398bee4fe8d1f8f4bb128b259da"></a>UpTo&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a85a1a63934c562906c198d752787f102" name="a85a1a63934c562906c198d752787f102"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85a1a63934c562906c198d752787f102">&#9670;&#160;</a></span>ConnectionPool::GetConnection&lt; ExecutionModel::Async &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a>, <a class="el" href="class_thoth_1_1_http_1_1_session_handle.html">SessionHandle</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt; &gt; <a class="el" href="struct_thoth_1_1_http_1_1_connection_pool.html#a1608881db52e94611346c8865fdd0bf8">Thoth::Http::ConnectionPool::GetConnection</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbd">VersionEnum</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a761de87434f1480930f39f6cb9d900cb">VersionPolicyEnum</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ConnectionFactory&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a28707dc6ed86842116f4ef97bff40acf" name="a28707dc6ed86842116f4ef97bff40acf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28707dc6ed86842116f4ef97bff40acf">&#9670;&#160;</a></span>ConnectionPool::GetConnection&lt; ExecutionModel::Sync &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a>, <a class="el" href="class_thoth_1_1_http_1_1_session_handle.html">SessionHandle</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt; &gt; <a class="el" href="struct_thoth_1_1_http_1_1_connection_pool.html#a1608881db52e94611346c8865fdd0bf8">Thoth::Http::ConnectionPool::GetConnection</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbd">VersionEnum</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a761de87434f1480930f39f6cb9d900cb">VersionPolicyEnum</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ConnectionFactory&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab4dd19911e1b77f587336ac208b35933" name="ab4dd19911e1b77f587336ac208b35933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4dd19911e1b77f587336ac208b35933">&#9670;&#160;</a></span>ConnectSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a> E&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; E, typename <a class="el" href="struct_thoth_1_1_http_1_1_session.html">Session</a>&lt; E &gt;::SharedPtr &gt; Thoth::Http::ConnectSession </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em>opts</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a new session for <code class="param">key</code>. </p>
+<dl class="section note"><dt>Note</dt><dd>The async model needs <span class="tt">opts.ioLoop</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a52cee29ecdc9fc11a55b63bdf730e8e1" name="a52cee29ecdc9fc11a55b63bdf730e8e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52cee29ecdc9fc11a55b63bdf730e8e1">&#9670;&#160;</a></span>ConnectSession&lt; ExecutionModel::Async &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a>, <a class="el" href="struct_thoth_1_1_http_1_1_session.html">Session</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt;::SharedPtr &gt; <a class="el" href="#ab4dd19911e1b77f587336ac208b35933">Thoth::Http::ConnectSession</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af694102ddfda4ea2bbf496baa2beec3b" name="af694102ddfda4ea2bbf496baa2beec3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af694102ddfda4ea2bbf496baa2beec3b">&#9670;&#160;</a></span>ConnectSession&lt; ExecutionModel::Sync &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">template <a class="el" href="#af7d32f959421d3c394f28a2b8a90d2d7">TaskFor</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a>, <a class="el" href="struct_thoth_1_1_http_1_1_session.html">Session</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt;::SharedPtr &gt; <a class="el" href="#ab4dd19911e1b77f587336ac208b35933">Thoth::Http::ConnectSession</a>&lt; <a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a> &gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_connection_key.html">ConnectionKey</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_client_options.html">ClientOptions</a></td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac59f07d152364c628f6e962657e16b54" name="ac59f07d152364c628f6e962657e16b54"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac59f07d152364c628f6e962657e16b54">&#9670;&#160;</a></span>Decompress()</h2>
 
@@ -1627,8 +1947,8 @@ template&lt;class Next&gt; </div>
 
 </div>
 </div>
-<a id="aa25edaf9e5cb133868bbae13f3e14b38" name="aa25edaf9e5cb133868bbae13f3e14b38"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa25edaf9e5cb133868bbae13f3e14b38">&#9670;&#160;</a></span>ReceiveHead()</h2>
+<a id="a98300da66329c0cf853a4e6c28f81fc6" name="a98300da66329c0cf853a4e6c28f81fc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98300da66329c0cf853a4e6c28f81fc6">&#9670;&#160;</a></span>ReceiveHead()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1636,7 +1956,7 @@ template&lt;class Next&gt; </div>
 template&lt;CommonSocketConcept Socket&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange</a>&lt; Socket &gt; &gt; Thoth::Http::ReceiveHead </td>
+          <td class="memname">stdexec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange</a>&lt; Socket &gt; &gt; Thoth::Http::ReceiveHead </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; Socket &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
         </tr>
@@ -1649,7 +1969,7 @@ template&lt;CommonSocketConcept Socket&gt; </div>
 </div><div class="memdoc">
 
 <p>Reads one request head and validates it, producing a live <a class="el" href="struct_thoth_1_1_http_1_1_exchange.html" title="Exchange">Exchange</a> for the Router or the <a class="el" href="struct_thoth_1_1_thoth_error.html" title="ThothError">ThothError</a> that explains the refusal. </p>
-<p>The framing is computed here, once, so nobody re-parses headers to reason about the body later. A refused head is thrown as a plain <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a> carrying the <span class="tt"><a class="el" href="#abe0a39d144f57bf42563f8b605077e80">StatusCodeEnum</a></span> to answer with (413 for an oversized <span class="tt">Content-Length</span>, 400 for a <span class="tt"><a class="el" href="#a923afcf85ecdad1fd277e5701e93a57a">Host</a></span> outside the policy), which is everything the caller needs to answer, no intermediate error type between the head and the wire. Anything the transport throws collapses into the same shape, a <span class="tt"><a class="el" href="#abd9e07cde439bfb5e723d453ba619b87">ConnectionErrorEnum</a></span> inside means the socket itself died mid-read and there is nobody left to answer. </p>
+<p>The framing is computed here, once, so nobody re-parses headers to reason about the body later. A refused head is thrown as a plain <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a> carrying the <span class="tt"><a class="el" href="#abe0a39d144f57bf42563f8b605077e80">StatusCodeEnum</a></span> to answer with (413 for an oversized <span class="tt">Content-Length</span>, 400 for a <span class="tt"><a class="el" href="#a132e6e6fa751738d31cd2557e28b88c6">Host</a></span> outside the policy), which is everything the caller needs to answer, no intermediate error type between the head and the wire. Anything the transport throws collapses into the same shape, a <span class="tt"><a class="el" href="#abd9e07cde439bfb5e723d453ba619b87">ConnectionErrorEnum</a></span> inside means the socket itself died mid-read and there is nobody left to answer. </p>
 
 </div>
 </div>
@@ -1758,6 +2078,36 @@ template&lt;class... Mws&gt; </div>
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ae50c1d19eb0ace6c22a77b2bab3da63d" name="ae50c1d19eb0ace6c22a77b2bab3da63d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae50c1d19eb0ace6c22a77b2bab3da63d">&#9670;&#160;</a></span>executionModelFor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3b0989f3db2f090f45fd41b9a9f21a01">ExecutionModel</a> Thoth::Http::executionModelFor</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">        <a class="code hl_concept" href="concept_thoth_1_1_http_1_1_async_socket_concept.html">AsyncSocketConcept&lt;T&gt;</a> ? <a class="code hl_enumvalue" href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">ExecutionModel::Async</a> : <a class="code hl_enumvalue" href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">ExecutionModel::Sync</a></div>
+<div class="line">    }</div>
+<div class="ttc" id="aconcept_thoth_1_1_http_1_1_async_socket_concept_html"><div class="ttname"><a href="concept_thoth_1_1_http_1_1_async_socket_concept.html">Thoth::Http::AsyncSocketConcept</a></div><div class="ttdef"><b>Definition</b> _base.hpp:124</div></div>
+<div class="ttc" id="anamespace_thoth_1_1_http_html_a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6"><div class="ttname"><a href="#a3b0989f3db2f090f45fd41b9a9f21a01a24aa4117da86c41684ad25742832dfa6">Thoth::Http::ExecutionModel::Async</a></div><div class="ttdeci">@ Async</div><div class="ttdef"><b>Definition</b> _base.hpp:140</div></div>
+<div class="ttc" id="anamespace_thoth_1_1_http_html_a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f"><div class="ttname"><a href="#a3b0989f3db2f090f45fd41b9a9f21a01ad8e87c0927539672f54462c837be0b7f">Thoth::Http::ExecutionModel::Sync</a></div><div class="ttdeci">@ Sync</div><div class="ttdef"><b>Definition</b> _base.hpp:140</div></div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="ad4e83fcce544d2cabced4201577a65f5" name="ad4e83fcce544d2cabced4201577a65f5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad4e83fcce544d2cabced4201577a65f5">&#9670;&#160;</a></span>IsRequest</h2>
 
@@ -1944,6 +2294,30 @@ template&lt;class... T&gt; </div>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff5b3b2b204c1ab6076a4ce6419bb4e1" name="aff5b3b2b204c1ab6076a4ce6419bb4e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff5b3b2b204c1ab6076a4ce6419bb4e1">&#9670;&#160;</a></span>preferedVersionFor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto Thoth::Http::preferedVersionFor { <a class="el" href="#a72faa013ee37fee0d5979ca7ccde3bbda2c494112f4c9bef921aacd3650fd34ea">VersionEnum::Http1_1</a> }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

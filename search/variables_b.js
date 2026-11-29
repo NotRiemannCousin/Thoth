@@ -4,7 +4,7 @@ var searchData=
   ['matchport_1',['matchPort',['../struct_thoth_1_1_http_1_1_host_policy.html#aa8b9e8486624c1dbbfb2511627bec69e',1,'Thoth::Http::HostPolicy']]],
   ['maxage_2',['maxAge',['../struct_thoth_1_1_http_1_1_n_headers_1_1_cookie.html#ae505a35a8db9359eb5770d1b653aabfe',1,'Thoth::Http::NHeaders::Cookie']]],
   ['maxbodybytes_3',['maxBodyBytes',['../struct_thoth_1_1_http_1_1_http_limits.html#a143bc5834397e0031a6897418009fbbf',1,'Thoth::Http::HttpLimits']]],
-  ['maxbodylength_4',['maxBodyLength',['../struct_thoth_1_1_http_1_1_client_options.html#af3f8006187b276e83d39f8c332c2e761',1,'Thoth::Http::ClientOptions']]],
+  ['maxbodylength_4',['maxBodyLength',['../struct_thoth_1_1_http_1_1_exchange_options.html#a2ec85e0c09171ef5fd402bd3b655f3ea',1,'Thoth::Http::ExchangeOptions::maxBodyLength'],['../struct_thoth_1_1_http_1_1_client_options.html#af3f8006187b276e83d39f8c332c2e761',1,'Thoth::Http::ClientOptions::maxBodyLength']]],
   ['maxconnections_5',['maxConnections',['../struct_thoth_1_1_http_1_1_http_limits.html#a6d823178306a678c0965dd23385bbf83',1,'Thoth::Http::HttpLimits']]],
   ['maxheadbytes_6',['maxHeadBytes',['../struct_thoth_1_1_http_1_1_http_limits.html#ade4bd8839aa3cea93385236f60be44ae',1,'Thoth::Http::HttpLimits']]],
   ['maxheadercount_7',['maxHeaderCount',['../struct_thoth_1_1_http_1_1_http_limits.html#a11f777fe0f1b3630290e080a5433488c',1,'Thoth::Http::HttpLimits']]],

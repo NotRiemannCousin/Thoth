@@ -163,50 +163,50 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_thoth_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a3a818a96df81bcef8700efbc1b5b14dc" id="r_a3a818a96df81bcef8700efbc1b5b14dc"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S&gt; </td></tr>
-<tr class="memitem:a3a818a96df81bcef8700efbc1b5b14dc template"><td class="memItemLeft">static exec::task&lt; <a class="el" href="namespace_thoth_1_1_http_1_1_transport.html#ab5918e19be9ef02cb383ea8972a0e5e7">RequestPair</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3a818a96df81bcef8700efbc1b5b14dc">ReadRequestHead</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
-<tr class="memdesc:a3a818a96df81bcef8700efbc1b5b14dc"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a> line + headers. See <a class="el" href="#http1_read_tree" title="http1_read_tree">http1_read_tree</a>.  <br /></td></tr>
-<tr class="memitem:a0ca1793f8882b6341865143b79c1d16b" id="r_a0ca1793f8882b6341865143b79c1d16b"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S&gt; </td></tr>
-<tr class="memitem:a0ca1793f8882b6341865143b79c1d16b template"><td class="memItemLeft">static exec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0ca1793f8882b6341865143b79c1d16b">ReadResponseHead</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
-<tr class="memdesc:a0ca1793f8882b6341865143b79c1d16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status line + headers. See <a class="el" href="#http1_read_tree" title="http1_read_tree">http1_read_tree</a>.  <br /></td></tr>
-<tr class="memitem:ac7f99dd48eb14293d6ec7e44eac0aed1" id="r_ac7f99dd48eb14293d6ec7e44eac0aed1"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class F&gt; <br />
+<tr class="memitem:ad4f914329a0142b0ca520cc20ddff43e" id="r_ad4f914329a0142b0ca520cc20ddff43e"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S&gt; </td></tr>
+<tr class="memitem:ad4f914329a0142b0ca520cc20ddff43e template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, <a class="el" href="namespace_thoth_1_1_http.html#a54eb0eedd5b04485d8831dbc58c02ad8">RequestPair</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad4f914329a0142b0ca520cc20ddff43e">ReadRequestHead</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
+<tr class="memdesc:ad4f914329a0142b0ca520cc20ddff43e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a> line + headers. See <a class="el" href="#http1_read_tree" title="http1_read_tree">http1_read_tree</a>.  <br /></td></tr>
+<tr class="memitem:abdbeb4121bda1c3916955e3651f15edc" id="r_abdbeb4121bda1c3916955e3651f15edc"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S&gt; </td></tr>
+<tr class="memitem:abdbeb4121bda1c3916955e3651f15edc template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abdbeb4121bda1c3916955e3651f15edc">ReadResponseHead</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
+<tr class="memdesc:abdbeb4121bda1c3916955e3651f15edc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status line + headers. See <a class="el" href="#http1_read_tree" title="http1_read_tree">http1_read_tree</a>.  <br /></td></tr>
+<tr class="memitem:ab5c8de56086c0ba37feba9ee53b4e15b" id="r_ab5c8de56086c0ba37feba9ee53b4e15b"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class F&gt; <br />
 requires BodyFactoryConcept&lt;F, Body, <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</td></tr>
-<tr class="memitem:ac7f99dd48eb14293d6ec7e44eac0aed1 template"><td class="memItemLeft">static exec::task&lt; std::pair&lt; <a class="el" href="namespace_thoth_1_1_http_1_1_transport.html#ab5918e19be9ef02cb383ea8972a0e5e7">RequestPair</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac7f99dd48eb14293d6ec7e44eac0aed1">ReadRequest</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, F &amp;&amp;bodyFactory)</td></tr>
-<tr class="memdesc:ac7f99dd48eb14293d6ec7e44eac0aed1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Head + body of a request. Method text comes back as a raw string (see class doc).  <br /></td></tr>
-<tr class="memitem:aebd6b7a0bec4d38490b18c7194042f08" id="r_aebd6b7a0bec4d38490b18c7194042f08"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body&gt; <br />
+<tr class="memitem:ab5c8de56086c0ba37feba9ee53b4e15b template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="namespace_thoth_1_1_http.html#a54eb0eedd5b04485d8831dbc58c02ad8">RequestPair</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab5c8de56086c0ba37feba9ee53b4e15b">ReadRequest</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, F &amp;&amp;bodyFactory)</td></tr>
+<tr class="memdesc:ab5c8de56086c0ba37feba9ee53b4e15b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Head + body of a request. Method text comes back as a raw string (see class doc).  <br /></td></tr>
+<tr class="memitem:af6c36068f95d0c1163d4250c86e72712" id="r_af6c36068f95d0c1163d4250c86e72712"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body&gt; <br />
 requires std::default_initializable&lt;Body&gt;</td></tr>
-<tr class="memitem:aebd6b7a0bec4d38490b18c7194042f08 template"><td class="memItemLeft">static exec::task&lt; std::pair&lt; <a class="el" href="namespace_thoth_1_1_http_1_1_transport.html#ab5918e19be9ef02cb383ea8972a0e5e7">RequestPair</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aebd6b7a0bec4d38490b18c7194042f08">ReadRequest</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
-<tr class="memdesc:aebd6b7a0bec4d38490b18c7194042f08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Head + body of a request. Method text comes back as a raw string (see class doc).     <br /></td></tr>
-<tr class="memitem:af0429bfeb02570be8c9320791556c3f4" id="r_af0429bfeb02570be8c9320791556c3f4"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class F&gt; <br />
+<tr class="memitem:af6c36068f95d0c1163d4250c86e72712 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="namespace_thoth_1_1_http.html#a54eb0eedd5b04485d8831dbc58c02ad8">RequestPair</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af6c36068f95d0c1163d4250c86e72712">ReadRequest</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
+<tr class="memdesc:af6c36068f95d0c1163d4250c86e72712"><td class="mdescLeft">&#160;</td><td class="mdescRight">Head + body of a request. Method text comes back as a raw string (see class doc).     <br /></td></tr>
+<tr class="memitem:aa1ea8a35136f43cfad774c14bac65daa" id="r_aa1ea8a35136f43cfad774c14bac65daa"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class F&gt; <br />
 requires BodyFactoryConcept&lt;F, Body, <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>&gt;</td></tr>
-<tr class="memitem:af0429bfeb02570be8c9320791556c3f4 template"><td class="memItemLeft">static exec::task&lt; std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af0429bfeb02570be8c9320791556c3f4">ReadResponse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, F &amp;&amp;bodyFactory)</td></tr>
-<tr class="memdesc:af0429bfeb02570be8c9320791556c3f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Head + body of a response. The client assemblies <span class="tt"><a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt;Method, Body&gt;</span> from the <span class="tt">pair&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body&gt;</span> returned.  <br /></td></tr>
-<tr class="memitem:a2774f3d23776043cc7f6f76ab341f840" id="r_a2774f3d23776043cc7f6f76ab341f840"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body&gt; <br />
+<tr class="memitem:aa1ea8a35136f43cfad774c14bac65daa template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa1ea8a35136f43cfad774c14bac65daa">ReadResponse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, F &amp;&amp;bodyFactory)</td></tr>
+<tr class="memdesc:aa1ea8a35136f43cfad774c14bac65daa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Head + body of a response. The client assemblies <span class="tt"><a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt;Method, Body&gt;</span> from the <span class="tt">pair&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body&gt;</span> returned.  <br /></td></tr>
+<tr class="memitem:a48c4fbe2a7f9e35c283db167df13f0b7" id="r_a48c4fbe2a7f9e35c283db167df13f0b7"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body&gt; <br />
 requires std::default_initializable&lt;Body&gt;</td></tr>
-<tr class="memitem:a2774f3d23776043cc7f6f76ab341f840 template"><td class="memItemLeft">static exec::task&lt; std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2774f3d23776043cc7f6f76ab341f840">ReadResponse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
-<tr class="memitem:a866e8694dbb7b6562faa6e272cb9d869" id="r_a866e8694dbb7b6562faa6e272cb9d869"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class HeadT, class F&gt; <br />
+<tr class="memitem:a48c4fbe2a7f9e35c283db167df13f0b7 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a48c4fbe2a7f9e35c283db167df13f0b7">ReadResponse</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context)</td></tr>
+<tr class="memitem:ab19fb3406eb3b5fdf3468b999663dd78" id="r_ab19fb3406eb3b5fdf3468b999663dd78"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class HeadT, class F&gt; <br />
 requires BodyFactoryConcept&lt;F, Body, HeadT&gt;</td></tr>
-<tr class="memitem:a866e8694dbb7b6562faa6e272cb9d869 template"><td class="memItemLeft">static exec::task&lt; Body &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a866e8694dbb7b6562faa6e272cb9d869">ReadBody</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, const HeadT &amp;head, F &amp;&amp;bodyFactory)</td></tr>
-<tr class="memdesc:a866e8694dbb7b6562faa6e272cb9d869"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the message body according to the framing declared by the head.  <br /></td></tr>
-<tr class="memitem:a3cdda58e304b3035c582e90df71f87c1" id="r_a3cdda58e304b3035c582e90df71f87c1"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class HeadT&gt; <br />
+<tr class="memitem:ab19fb3406eb3b5fdf3468b999663dd78 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, Body &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab19fb3406eb3b5fdf3468b999663dd78">ReadBody</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, const HeadT &amp;head, F &amp;&amp;bodyFactory)</td></tr>
+<tr class="memdesc:ab19fb3406eb3b5fdf3468b999663dd78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the message body according to the framing declared by the head.  <br /></td></tr>
+<tr class="memitem:a8108cc44d9dd1917c34544c110617841" id="r_a8108cc44d9dd1917c34544c110617841"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, IncomingBodyConcept Body, class HeadT&gt; <br />
 requires std::default_initializable&lt;Body&gt;</td></tr>
-<tr class="memitem:a3cdda58e304b3035c582e90df71f87c1 template"><td class="memItemLeft">static exec::task&lt; Body &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3cdda58e304b3035c582e90df71f87c1">ReadBody</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, const HeadT &amp;head)</td></tr>
-<tr class="memdesc:a3cdda58e304b3035c582e90df71f87c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the message body according to the framing declared by the head.     <br /></td></tr>
-<tr class="memitem:ac225b790eac7430d590455bc6c0472a0" id="r_ac225b790eac7430d590455bc6c0472a0"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, MethodConcept Method&gt; </td></tr>
-<tr class="memitem:ac225b790eac7430d590455bc6c0472a0 template"><td class="memItemLeft">static exec::task&lt; void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac225b790eac7430d590455bc6c0472a0">WriteRequestHead</a> (S &amp;socket, const <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a> &amp;head, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
-<tr class="memdesc:ac225b790eac7430d590455bc6c0472a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats request line + headers (via <span class="tt">std::formatter&lt;<a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</span>) and sends everything in a single send call.  <br /></td></tr>
-<tr class="memitem:a88ca75637fb382b113828dbfe3f9dafc" id="r_a88ca75637fb382b113828dbfe3f9dafc"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S&gt; </td></tr>
-<tr class="memitem:a88ca75637fb382b113828dbfe3f9dafc template"><td class="memItemLeft">static exec::task&lt; void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a88ca75637fb382b113828dbfe3f9dafc">WriteResponseHead</a> (S &amp;socket, const <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a> &amp;head, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
-<tr class="memdesc:a88ca75637fb382b113828dbfe3f9dafc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats status line + headers (via <span class="tt">std::formatter&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>&gt;</span>) and sends everything in a single send call.  <br /></td></tr>
-<tr class="memitem:a84e43eafedb372310f5db4e94769c7ae" id="r_a84e43eafedb372310f5db4e94769c7ae"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body&gt; </td></tr>
-<tr class="memitem:a84e43eafedb372310f5db4e94769c7ae template"><td class="memItemLeft">static exec::task&lt; void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a84e43eafedb372310f5db4e94769c7ae">WriteRequest</a> (S &amp;socket, <a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; &amp;request, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
-<tr class="memdesc:a84e43eafedb372310f5db4e94769c7ae"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ab167d0c6e6e881ec8988cf8d661ee60f" title="Sets content-length or transfer-encoding: chunked on headers depending on what BodyIo::Size reports....">PrepareBodyHeaders</a></span> + head + body, in order. Takes the message by non-const reference because the framing headers (<span class="tt">Content-Length</span> or <span class="tt">Transfer-Encoding: chunked</span>) are stamped into it. Pass a copy if the original must stay untouched. If the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> needs custom framing control, call the three pieces directly instead.  <br /></td></tr>
-<tr class="memitem:a00456497e56096ba60ecd9f923c6eb4d" id="r_a00456497e56096ba60ecd9f923c6eb4d"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body&gt; </td></tr>
-<tr class="memitem:a00456497e56096ba60ecd9f923c6eb4d template"><td class="memItemLeft">static exec::task&lt; void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a00456497e56096ba60ecd9f923c6eb4d">WriteResponse</a> (S &amp;socket, <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt; Method, Body &gt; &amp;response, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
-<tr class="memdesc:a00456497e56096ba60ecd9f923c6eb4d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ab167d0c6e6e881ec8988cf8d661ee60f" title="Sets content-length or transfer-encoding: chunked on headers depending on what BodyIo::Size reports....">PrepareBodyHeaders</a></span> + head + body, in order. Takes the message by non-const reference because the framing headers (<span class="tt">Content-Length</span> or <span class="tt">Transfer-Encoding: chunked</span>) are stamped into it. Pass a copy if the original must stay untouched. If the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> needs custom framing control, call the three pieces directly instead.  <br /></td></tr>
-<tr class="memitem:a61c8af01c69777b12e9b8eefd961d6d0" id="r_a61c8af01c69777b12e9b8eefd961d6d0"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, OutgoingBodyConcept Body&gt; </td></tr>
-<tr class="memitem:a61c8af01c69777b12e9b8eefd961d6d0 template"><td class="memItemLeft">static exec::task&lt; std::size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a61c8af01c69777b12e9b8eefd961d6d0">WriteBody</a> (S &amp;socket, Body &amp;body, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
-<tr class="memdesc:a61c8af01c69777b12e9b8eefd961d6d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the body according to its <span class="tt">Size</span> framing, pulling slices through <span class="tt">BodyIo::Read</span>. Takes the body by non-const reference because lazy bodies (input ranges) are consumed. Empty slices are skipped defensively (a zero sized chunk on the wire is the last-chunk marker).  <br /></td></tr>
+<tr class="memitem:a8108cc44d9dd1917c34544c110617841 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, Body &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8108cc44d9dd1917c34544c110617841">ReadBody</a> (<a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;context, const HeadT &amp;head)</td></tr>
+<tr class="memdesc:a8108cc44d9dd1917c34544c110617841"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the message body according to the framing declared by the head.     <br /></td></tr>
+<tr class="memitem:ab2b94c9b92b3d1d402c6168b88c7d202" id="r_ab2b94c9b92b3d1d402c6168b88c7d202"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, MethodConcept Method&gt; </td></tr>
+<tr class="memitem:ab2b94c9b92b3d1d402c6168b88c7d202 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab2b94c9b92b3d1d402c6168b88c7d202">WriteRequestHead</a> (S &amp;socket, const <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a> &amp;head, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
+<tr class="memdesc:ab2b94c9b92b3d1d402c6168b88c7d202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats request line + headers (via <span class="tt">std::formatter&lt;<a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</span>) and sends everything in a single send call.  <br /></td></tr>
+<tr class="memitem:a9b4653480c0df3f0de87b4f048de2d26" id="r_a9b4653480c0df3f0de87b4f048de2d26"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S&gt; </td></tr>
+<tr class="memitem:a9b4653480c0df3f0de87b4f048de2d26 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9b4653480c0df3f0de87b4f048de2d26">WriteResponseHead</a> (S &amp;socket, const <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a> &amp;head, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
+<tr class="memdesc:a9b4653480c0df3f0de87b4f048de2d26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats status line + headers (via <span class="tt">std::formatter&lt;<a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>&gt;</span>) and sends everything in a single send call.  <br /></td></tr>
+<tr class="memitem:a32f9459829789dfe07f7d70f3dbd8b69" id="r_a32f9459829789dfe07f7d70f3dbd8b69"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body&gt; </td></tr>
+<tr class="memitem:a32f9459829789dfe07f7d70f3dbd8b69 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a32f9459829789dfe07f7d70f3dbd8b69">WriteRequest</a> (S &amp;socket, <a class="el" href="struct_thoth_1_1_http_1_1_request.html">Request</a>&lt; Method, Body &gt; &amp;request, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
+<tr class="memdesc:a32f9459829789dfe07f7d70f3dbd8b69"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ab167d0c6e6e881ec8988cf8d661ee60f" title="Sets content-length or transfer-encoding: chunked on headers depending on what BodyIo::Size reports....">PrepareBodyHeaders</a></span> + head + body, in order. Takes the message by non-const reference because the framing headers (<span class="tt">Content-Length</span> or <span class="tt">Transfer-Encoding: chunked</span>) are stamped into it. Pass a copy if the original must stay untouched. If the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> needs custom framing control, call the three pieces directly instead.  <br /></td></tr>
+<tr class="memitem:a61287f28489e08a6c30c81912356dc77" id="r_a61287f28489e08a6c30c81912356dc77"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Body&gt; </td></tr>
+<tr class="memitem:a61287f28489e08a6c30c81912356dc77 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a61287f28489e08a6c30c81912356dc77">WriteResponse</a> (S &amp;socket, <a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a>&lt; Method, Body &gt; &amp;response, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
+<tr class="memdesc:a61287f28489e08a6c30c81912356dc77"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="#ab167d0c6e6e881ec8988cf8d661ee60f" title="Sets content-length or transfer-encoding: chunked on headers depending on what BodyIo::Size reports....">PrepareBodyHeaders</a></span> + head + body, in order. Takes the message by non-const reference because the framing headers (<span class="tt">Content-Length</span> or <span class="tt">Transfer-Encoding: chunked</span>) are stamped into it. Pass a copy if the original must stay untouched. If the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> needs custom framing control, call the three pieces directly instead.  <br /></td></tr>
+<tr class="memitem:a036ad0b0d3e03a8c02af0a45f0ec6981" id="r_a036ad0b0d3e03a8c02af0a45f0ec6981"><td class="memTemplParams" colspan="2">template&lt;CommonSocketConcept S, OutgoingBodyConcept Body&gt; </td></tr>
+<tr class="memitem:a036ad0b0d3e03a8c02af0a45f0ec6981 template"><td class="memItemLeft">static <a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a036ad0b0d3e03a8c02af0a45f0ec6981">WriteBody</a> (S &amp;socket, Body &amp;body, std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#a8753fb903ecc15190b503dedfc908ed0">ExchangeDeadline</a> &gt; deadline=std::nullopt)</td></tr>
+<tr class="memdesc:a036ad0b0d3e03a8c02af0a45f0ec6981"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the body according to its <span class="tt">Size</span> framing, pulling slices through <span class="tt">BodyIo::Read</span>. Takes the body by non-const reference because lazy bodies (input ranges) are consumed. Empty slices are skipped defensively (a zero sized chunk on the wire is the last-chunk marker).  <br /></td></tr>
 <tr class="memitem:ab167d0c6e6e881ec8988cf8d661ee60f" id="r_ab167d0c6e6e881ec8988cf8d661ee60f"><td class="memTemplParams" colspan="2">template&lt;OutgoingBodyConcept Body&gt; </td></tr>
 <tr class="memitem:ab167d0c6e6e881ec8988cf8d661ee60f template"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab167d0c6e6e881ec8988cf8d661ee60f">PrepareBodyHeaders</a> (<a class="el" href="struct_thoth_1_1_http_1_1_headers.html">Headers</a> &amp;headers, const Body &amp;body)</td></tr>
 <tr class="memdesc:ab167d0c6e6e881ec8988cf8d661ee60f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets <span class="tt">content-length</span> or <span class="tt">transfer-encoding: chunked</span> on headers depending on what <span class="tt">BodyIo::Size</span> reports. Must run before the head is rendered.  <br /></td></tr>
@@ -242,11 +242,11 @@ Writing to the wire</h2>
 //!       Content-Length or chunked frames + last-chunk)
 //! </pre><h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Sync x Async</h2>
-<p>This transport engine is designed to work with every <span class="tt">{ Sync, Async } x { <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Class that transforms requests with a given method AndParse their responses, monad friendly.">Client</a>, <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> }</span> socket with a single interface. Joining sync and async requires both paths to use corroutines because of <span class="tt">Send/Recv</span> calls, but the sync one is executed sincronously, the convergence is just to align the signature and implementation.</p>
+<p>This transport engine is designed to work with every <span class="tt">{ Sync, Async } x { <a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="A class that transforms requests with a given method AndParse their responses. Supports sync and asyn...">Client</a>, <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> }</span> socket with a single interface. Joining sync and async requires both paths to use corroutines because of <span class="tt">Send/Recv</span> calls, but the sync one is executed sincronously, the convergence is just to align the signature and implementation.</p>
 <dl class="section note"><dt>Note</dt><dd>One minute of silence to the bealty Sync HTTP parser that used <span class="tt">RecvStream()</span> (/joke).</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Error model</h2>
-<p>Becuase of how senders/async C++ works, errors are thrown, not returned. A single try/catch at the Client/Server boundary will convert them back into the <span class="tt">expected&lt;&gt;</span> world in sync sockets and given that <span class="tt">exec::task</span> maps the error channel to <span class="tt">std::exception_ptr</span>, you can remap it back to <span class="tt"><a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a></span> using <span class="tt">let_error</span>. (it's sad but is the price to pay for a single simple implementation):</p>
+<p>Becuase of how senders/async C++ works, errors are thrown, not returned. A single try/catch at the Client/Server boundary will convert them back into the <span class="tt">expected&lt;&gt;</span> world in sync sockets and given that <span class="tt">stdexec::task</span> maps the error channel to <span class="tt">std::exception_ptr</span>, you can remap it back to <span class="tt"><a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a></span> using <span class="tt">let_error</span>. (it's sad but is the price to pay for a single simple implementation):</p>
 <div class="fragment"><div class="line"><span class="keywordflow">try</span> { <span class="keyword">co_return</span> <span class="keyword">co_await</span> details_::Http1::ReadResponse(ctx, factory); }</div>
 <div class="line"><span class="keywordflow">catch</span> (<span class="keyword">const</span> Hermes::TransferError&amp; e) { <span class="keywordflow">return</span> std::unexpected{ <a class="code hl_struct" href="struct_thoth_1_1_thoth_error.html">ThothError</a>{ e.error } }; }</div>
 <div class="line"><span class="keywordflow">catch</span> (<span class="keyword">const</span> ThothError&amp; e)            { <span class="keywordflow">return</span> std::unexpected{ e }; }</div>
@@ -286,8 +286,8 @@ Framing rules</h2>
 <p>As specified by the RFC, while reading <span class="tt">Transfer-Encoding: chunked</span> have higher priority. If absent, <span class="tt">Content-Length</span> is setted with size 0 (so responses like 204 parse fine) (chunked on HTTP/1.0 is rejected). On the write side the framing comes from <span class="tt">BodyIo::Size</span> (a known size uses <span class="tt">Content-Length</span>, <span class="tt">nullopt</span> uses <span class="tt">Transfer-Encoding: chunked</span>). On HTTP/1.0 an unsized outgoing body cannot be chunked, so the caller has to handle that itself (buffer it up to a known size or refuse the exchange).</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Request and Method handling</h2>
-<p><a class="el" href="#a3a818a96df81bcef8700efbc1b5b14dc" title="ReadRequestHead">ReadRequestHead</a> returns the raw method as <span class="tt">std::string</span> because methods are typed (<span class="tt"><a class="el" href="concept_thoth_1_1_http_1_1_method_concept.html" title="The HTTP methods requirements following RFC9110.">MethodConcept</a></span>) and cannot be resolved while reading the wire. Using <span class="tt">pair&lt;string, <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</span> instead of a typed <span class="tt"><a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a></span> is a sad decision but I can live with that. Resolving the method is the Client/Server's job (the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> will forward this decision to the <span class="tt">Router</span>).</p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="Class that transforms requests with a given method AndParse their responses, monad friendly.">Thoth::Http::Client</a>. </dd>
+<p><a class="el" href="#ad4f914329a0142b0ca520cc20ddff43e" title="ReadRequestHead">ReadRequestHead</a> returns the raw method as <span class="tt">std::string</span> because methods are typed (<span class="tt"><a class="el" href="concept_thoth_1_1_http_1_1_method_concept.html" title="The HTTP methods requirements following RFC9110.">MethodConcept</a></span>) and cannot be resolved while reading the wire. Using <span class="tt">pair&lt;string, <a class="el" href="struct_thoth_1_1_http_1_1_request_head.html">RequestHead</a>&gt;</span> instead of a typed <span class="tt"><a class="el" href="struct_thoth_1_1_http_1_1_response.html">Response</a></span> is a sad decision but I can live with that. Resolving the method is the Client/Server's job (the <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Server</a> will forward this decision to the <span class="tt">Router</span>).</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="struct_thoth_1_1_http_1_1_client.html" title="A class that transforms requests with a given method AndParse their responses. Supports sync and asyn...">Thoth::Http::Client</a>. </dd>
 <dd>
 <a class="el" href="struct_thoth_1_1_http_1_1_server.html" title="The server. Owns the routing, the listener configuration (imutable, keep it right from the start),...">Thoth::Http::Server</a>. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -325,8 +325,8 @@ template&lt;OutgoingBodyConcept Body&gt; </div>
 
 </div>
 </div>
-<a id="a3cdda58e304b3035c582e90df71f87c1" name="a3cdda58e304b3035c582e90df71f87c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3cdda58e304b3035c582e90df71f87c1">&#9670;&#160;</a></span>ReadBody() <span class="overload">[1/2]</span></h2>
+<a id="a8108cc44d9dd1917c34544c110617841" name="a8108cc44d9dd1917c34544c110617841"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8108cc44d9dd1917c34544c110617841">&#9670;&#160;</a></span>ReadBody() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -338,7 +338,7 @@ requires std::default_initializable&lt;Body&gt;</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; Body &gt; Thoth::Http::Transport::Http1::ReadBody </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, Body &gt; Thoth::Http::Transport::Http1::ReadBody </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
         </tr>
@@ -360,8 +360,8 @@ requires std::default_initializable&lt;Body&gt;</div>
 
 </div>
 </div>
-<a id="a866e8694dbb7b6562faa6e272cb9d869" name="a866e8694dbb7b6562faa6e272cb9d869"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a866e8694dbb7b6562faa6e272cb9d869">&#9670;&#160;</a></span>ReadBody() <span class="overload">[2/2]</span></h2>
+<a id="ab19fb3406eb3b5fdf3468b999663dd78" name="ab19fb3406eb3b5fdf3468b999663dd78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab19fb3406eb3b5fdf3468b999663dd78">&#9670;&#160;</a></span>ReadBody() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -373,7 +373,7 @@ requires BodyFactoryConcept&lt;F, Body, HeadT&gt;</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; Body &gt; Thoth::Http::Transport::Http1::ReadBody </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, Body &gt; Thoth::Http::Transport::Http1::ReadBody </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
         </tr>
@@ -400,8 +400,8 @@ requires BodyFactoryConcept&lt;F, Body, HeadT&gt;</div>
 
 </div>
 </div>
-<a id="aebd6b7a0bec4d38490b18c7194042f08" name="aebd6b7a0bec4d38490b18c7194042f08"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aebd6b7a0bec4d38490b18c7194042f08">&#9670;&#160;</a></span>ReadRequest() <span class="overload">[1/2]</span></h2>
+<a id="af6c36068f95d0c1163d4250c86e72712" name="af6c36068f95d0c1163d4250c86e72712"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6c36068f95d0c1163d4250c86e72712">&#9670;&#160;</a></span>ReadRequest() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -413,7 +413,7 @@ requires std::default_initializable&lt;Body&gt;</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; std::pair&lt; <a class="el" href="namespace_thoth_1_1_http_1_1_transport.html#ab5918e19be9ef02cb383ea8972a0e5e7">RequestPair</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadRequest </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="namespace_thoth_1_1_http.html#a54eb0eedd5b04485d8831dbc58c02ad8">RequestPair</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadRequest </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
           <td></td>
@@ -430,8 +430,8 @@ requires std::default_initializable&lt;Body&gt;</div>
 
 </div>
 </div>
-<a id="ac7f99dd48eb14293d6ec7e44eac0aed1" name="ac7f99dd48eb14293d6ec7e44eac0aed1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac7f99dd48eb14293d6ec7e44eac0aed1">&#9670;&#160;</a></span>ReadRequest() <span class="overload">[2/2]</span></h2>
+<a id="ab5c8de56086c0ba37feba9ee53b4e15b" name="ab5c8de56086c0ba37feba9ee53b4e15b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5c8de56086c0ba37feba9ee53b4e15b">&#9670;&#160;</a></span>ReadRequest() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -443,7 +443,7 @@ requires BodyFactoryConcept&lt;F, Body, <a class="el" href="struct_thoth_1_1_htt
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; std::pair&lt; <a class="el" href="namespace_thoth_1_1_http_1_1_transport.html#ab5918e19be9ef02cb383ea8972a0e5e7">RequestPair</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadRequest </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="namespace_thoth_1_1_http.html#a54eb0eedd5b04485d8831dbc58c02ad8">RequestPair</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadRequest </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
         </tr>
@@ -464,8 +464,8 @@ requires BodyFactoryConcept&lt;F, Body, <a class="el" href="struct_thoth_1_1_htt
 
 </div>
 </div>
-<a id="a3a818a96df81bcef8700efbc1b5b14dc" name="a3a818a96df81bcef8700efbc1b5b14dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3a818a96df81bcef8700efbc1b5b14dc">&#9670;&#160;</a></span>ReadRequestHead()</h2>
+<a id="ad4f914329a0142b0ca520cc20ddff43e" name="ad4f914329a0142b0ca520cc20ddff43e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4f914329a0142b0ca520cc20ddff43e">&#9670;&#160;</a></span>ReadRequestHead()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -476,7 +476,7 @@ template&lt;CommonSocketConcept S&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; <a class="el" href="namespace_thoth_1_1_http_1_1_transport.html#ab5918e19be9ef02cb383ea8972a0e5e7">RequestPair</a> &gt; Thoth::Http::Transport::Http1::ReadRequestHead </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, <a class="el" href="namespace_thoth_1_1_http.html#a54eb0eedd5b04485d8831dbc58c02ad8">RequestPair</a> &gt; Thoth::Http::Transport::Http1::ReadRequestHead </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
           <td></td>
@@ -493,8 +493,8 @@ template&lt;CommonSocketConcept S&gt; </div>
 
 </div>
 </div>
-<a id="a2774f3d23776043cc7f6f76ab341f840" name="a2774f3d23776043cc7f6f76ab341f840"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2774f3d23776043cc7f6f76ab341f840">&#9670;&#160;</a></span>ReadResponse() <span class="overload">[1/2]</span></h2>
+<a id="a48c4fbe2a7f9e35c283db167df13f0b7" name="a48c4fbe2a7f9e35c283db167df13f0b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48c4fbe2a7f9e35c283db167df13f0b7">&#9670;&#160;</a></span>ReadResponse() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -506,7 +506,7 @@ requires std::default_initializable&lt;Body&gt;</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadResponse </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadResponse </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
           <td></td>
@@ -521,8 +521,8 @@ requires std::default_initializable&lt;Body&gt;</div>
 
 </div>
 </div>
-<a id="af0429bfeb02570be8c9320791556c3f4" name="af0429bfeb02570be8c9320791556c3f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af0429bfeb02570be8c9320791556c3f4">&#9670;&#160;</a></span>ReadResponse() <span class="overload">[2/2]</span></h2>
+<a id="aa1ea8a35136f43cfad774c14bac65daa" name="aa1ea8a35136f43cfad774c14bac65daa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1ea8a35136f43cfad774c14bac65daa">&#9670;&#160;</a></span>ReadResponse() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -534,7 +534,7 @@ requires BodyFactoryConcept&lt;F, Body, <a class="el" href="struct_thoth_1_1_htt
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadResponse </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::pair&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a>, Body &gt; &gt; Thoth::Http::Transport::Http1::ReadResponse </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
         </tr>
@@ -555,8 +555,8 @@ requires BodyFactoryConcept&lt;F, Body, <a class="el" href="struct_thoth_1_1_htt
 
 </div>
 </div>
-<a id="a0ca1793f8882b6341865143b79c1d16b" name="a0ca1793f8882b6341865143b79c1d16b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ca1793f8882b6341865143b79c1d16b">&#9670;&#160;</a></span>ReadResponseHead()</h2>
+<a id="abdbeb4121bda1c3916955e3651f15edc" name="abdbeb4121bda1c3916955e3651f15edc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdbeb4121bda1c3916955e3651f15edc">&#9670;&#160;</a></span>ReadResponseHead()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -567,7 +567,7 @@ template&lt;CommonSocketConcept S&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a> &gt; Thoth::Http::Transport::Http1::ReadResponseHead </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, <a class="el" href="struct_thoth_1_1_http_1_1_response_head.html">ResponseHead</a> &gt; Thoth::Http::Transport::Http1::ReadResponseHead </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_thoth_1_1_http_1_1_read_context.html">ReadContext</a>&lt; S &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span></td><td>)</td>
           <td></td>
@@ -609,8 +609,8 @@ template&lt;CommonSocketConcept S&gt; </div>
 
 </div>
 </div>
-<a id="a61c8af01c69777b12e9b8eefd961d6d0" name="a61c8af01c69777b12e9b8eefd961d6d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a61c8af01c69777b12e9b8eefd961d6d0">&#9670;&#160;</a></span>WriteBody()</h2>
+<a id="a036ad0b0d3e03a8c02af0a45f0ec6981" name="a036ad0b0d3e03a8c02af0a45f0ec6981"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a036ad0b0d3e03a8c02af0a45f0ec6981">&#9670;&#160;</a></span>WriteBody()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -621,7 +621,7 @@ template&lt;CommonSocketConcept S, OutgoingBodyConcept Body&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; std::size_t &gt; Thoth::Http::Transport::Http1::WriteBody </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, std::size_t &gt; Thoth::Http::Transport::Http1::WriteBody </td>
           <td>(</td>
           <td class="paramtype">S &amp;</td>          <td class="paramname"><span class="paramname"><em>socket</em></span>, </td>
         </tr>
@@ -648,8 +648,8 @@ template&lt;CommonSocketConcept S, OutgoingBodyConcept Body&gt; </div>
 
 </div>
 </div>
-<a id="a84e43eafedb372310f5db4e94769c7ae" name="a84e43eafedb372310f5db4e94769c7ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84e43eafedb372310f5db4e94769c7ae">&#9670;&#160;</a></span>WriteRequest()</h2>
+<a id="a32f9459829789dfe07f7d70f3dbd8b69" name="a32f9459829789dfe07f7d70f3dbd8b69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32f9459829789dfe07f7d70f3dbd8b69">&#9670;&#160;</a></span>WriteRequest()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -660,7 +660,7 @@ template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Bod
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; void &gt; Thoth::Http::Transport::Http1::WriteRequest </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt; Thoth::Http::Transport::Http1::WriteRequest </td>
           <td>(</td>
           <td class="paramtype">S &amp;</td>          <td class="paramname"><span class="paramname"><em>socket</em></span>, </td>
         </tr>
@@ -686,8 +686,8 @@ template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Bod
 
 </div>
 </div>
-<a id="ac225b790eac7430d590455bc6c0472a0" name="ac225b790eac7430d590455bc6c0472a0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac225b790eac7430d590455bc6c0472a0">&#9670;&#160;</a></span>WriteRequestHead()</h2>
+<a id="ab2b94c9b92b3d1d402c6168b88c7d202" name="ab2b94c9b92b3d1d402c6168b88c7d202"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2b94c9b92b3d1d402c6168b88c7d202">&#9670;&#160;</a></span>WriteRequestHead()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -698,7 +698,7 @@ template&lt;CommonSocketConcept S, MethodConcept Method&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; void &gt; Thoth::Http::Transport::Http1::WriteRequestHead </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt; Thoth::Http::Transport::Http1::WriteRequestHead </td>
           <td>(</td>
           <td class="paramtype">S &amp;</td>          <td class="paramname"><span class="paramname"><em>socket</em></span>, </td>
         </tr>
@@ -724,8 +724,8 @@ template&lt;CommonSocketConcept S, MethodConcept Method&gt; </div>
 
 </div>
 </div>
-<a id="a00456497e56096ba60ecd9f923c6eb4d" name="a00456497e56096ba60ecd9f923c6eb4d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a00456497e56096ba60ecd9f923c6eb4d">&#9670;&#160;</a></span>WriteResponse()</h2>
+<a id="a61287f28489e08a6c30c81912356dc77" name="a61287f28489e08a6c30c81912356dc77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61287f28489e08a6c30c81912356dc77">&#9670;&#160;</a></span>WriteResponse()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -736,7 +736,7 @@ template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Bod
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; void &gt; Thoth::Http::Transport::Http1::WriteResponse </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt; Thoth::Http::Transport::Http1::WriteResponse </td>
           <td>(</td>
           <td class="paramtype">S &amp;</td>          <td class="paramname"><span class="paramname"><em>socket</em></span>, </td>
         </tr>
@@ -762,8 +762,8 @@ template&lt;CommonSocketConcept S, MethodConcept Method, OutgoingBodyConcept Bod
 
 </div>
 </div>
-<a id="a88ca75637fb382b113828dbfe3f9dafc" name="a88ca75637fb382b113828dbfe3f9dafc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a88ca75637fb382b113828dbfe3f9dafc">&#9670;&#160;</a></span>WriteResponseHead()</h2>
+<a id="a9b4653480c0df3f0de87b4f048de2d26" name="a9b4653480c0df3f0de87b4f048de2d26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b4653480c0df3f0de87b4f048de2d26">&#9670;&#160;</a></span>WriteResponseHead()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -774,7 +774,7 @@ template&lt;CommonSocketConcept S&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; void &gt; Thoth::Http::Transport::Http1::WriteResponseHead </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_http.html#a3b65505a91c4990df9bf4120f38360ea">SocketTask</a>&lt; S, void &gt; Thoth::Http::Transport::Http1::WriteResponseHead </td>
           <td>(</td>
           <td class="paramtype">S &amp;</td>          <td class="paramname"><span class="paramname"><em>socket</em></span>, </td>
         </tr>

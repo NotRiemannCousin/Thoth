@@ -15,7 +15,7 @@ var concepts =
         [ "DefaultBodyConcept", "concept_thoth_1_1_http_1_1_default_body_concept.html", null ],
         [ "DefaultIncomingBodyConcept", "concept_thoth_1_1_http_1_1_default_incoming_body_concept.html", null ],
         [ "DefaultOutgoingBodyConcept", "concept_thoth_1_1_http_1_1_default_outgoing_body_concept.html", null ],
-        [ "DefaultSymetricBodyConcept", "concept_thoth_1_1_http_1_1_default_symetric_body_concept.html", null ],
+        [ "DefaultSymmetricBodyConcept", "concept_thoth_1_1_http_1_1_default_symmetric_body_concept.html", null ],
         [ "DirectValueRange", "concept_thoth_1_1_http_1_1_direct_value_range.html", null ],
         [ "HandlerConcept", "concept_thoth_1_1_http_1_1_handler_concept.html", null ],
         [ "HasBodyInfoBehaviorConcept", "concept_thoth_1_1_http_1_1_has_body_info_behavior_concept.html", null ],
@@ -34,8 +34,8 @@ var concepts =
         [ "ResponseConcept", "concept_thoth_1_1_http_1_1_response_concept.html", null ],
         [ "ResponseEntryConcept", "concept_thoth_1_1_http_1_1_response_entry_concept.html", null ],
         [ "RouterForConcept", "concept_thoth_1_1_http_1_1_router_for_concept.html", null ],
-        [ "SymetricBodyConcept", "concept_thoth_1_1_http_1_1_symetric_body_concept.html", null ],
-        [ "SymetricPayloadConcept", "concept_thoth_1_1_http_1_1_symetric_payload_concept.html", null ],
+        [ "SymmetricBodyConcept", "concept_thoth_1_1_http_1_1_symmetric_body_concept.html", null ],
+        [ "SymmetricPayloadConcept", "concept_thoth_1_1_http_1_1_symmetric_payload_concept.html", null ],
         [ "SyncSocketConcept", "concept_thoth_1_1_http_1_1_sync_socket_concept.html", null ]
       ] ],
       [ "String", "namespace_thoth_1_1_string.html", [

@@ -20,6 +20,7 @@ var searchData=
   ['try_5femplace_17',['try_emplace',['../struct_thoth_1_1_dsa_1_1_linear_map.html#ac0de9e5a1394148c47c22d2703dbecb6',1,'Thoth::Dsa::LinearMap']]],
   ['trydecode_18',['TryDecode',['../struct_thoth_1_1_http_1_1_url.html#acd4c7e663000c8cd19fe2ca8cde709c3',1,'Thoth::Http::Url']]],
   ['tryparse_19',['TryParse',['../struct_thoth_1_1_n_json_1_1_number.html#af91a6d5b78eef1da6b375775871d0c16',1,'Thoth::NJson::Number']]],
-  ['tryset_20',['TrySet',['../struct_thoth_1_1_http_1_1_n_headers_1_1_list_proxy.html#a04c8847bca0f28c2d0f22c0dd6dcb034',1,'Thoth::Http::NHeaders::ListProxy::TrySet()'],['../struct_thoth_1_1_http_1_1_n_headers_1_1_multi_value_proxy.html#aee857ca9c1f1c4a96ed2e1950ee3e9b2',1,'Thoth::Http::NHeaders::MultiValueProxy::TrySet()'],['../struct_thoth_1_1_http_1_1_n_headers_1_1_value_proxy.html#a01e185e3b350938b5a83e1aaeedbc124',1,'Thoth::Http::NHeaders::ValueProxy::TrySet()']]],
-  ['tupleorfirstfail_21',['TupleOrFirstFail',['../namespace_thoth_1_1_utils.html#a4b07b697ac0f5e681111ba6e1caff6c4',1,'Thoth::Utils']]]
+  ['tryreserve_20',['TryReserve',['../struct_thoth_1_1_http_1_1_session.html#a9ffd1f7dd2fe114d8bf518b0893c762b',1,'Thoth::Http::Session']]],
+  ['tryset_21',['TrySet',['../struct_thoth_1_1_http_1_1_n_headers_1_1_list_proxy.html#a04c8847bca0f28c2d0f22c0dd6dcb034',1,'Thoth::Http::NHeaders::ListProxy::TrySet()'],['../struct_thoth_1_1_http_1_1_n_headers_1_1_multi_value_proxy.html#aee857ca9c1f1c4a96ed2e1950ee3e9b2',1,'Thoth::Http::NHeaders::MultiValueProxy::TrySet()'],['../struct_thoth_1_1_http_1_1_n_headers_1_1_value_proxy.html#a01e185e3b350938b5a83e1aaeedbc124',1,'Thoth::Http::NHeaders::ValueProxy::TrySet()']]],
+  ['tupleorfirstfail_22',['TupleOrFirstFail',['../namespace_thoth_1_1_utils.html#a4b07b697ac0f5e681111ba6e1caff6c4',1,'Thoth::Utils']]]
 ];

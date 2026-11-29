@@ -7,5 +7,5 @@ var _http_2_server_2_definitions_8hpp =
     [ "Thoth::Http::Exchange&lt; Socket &gt;", "struct_thoth_1_1_http_1_1_exchange.html", "struct_thoth_1_1_http_1_1_exchange" ],
     [ "Thoth::Http::RequestBodyFactoryConcept", "concept_thoth_1_1_http_1_1_request_body_factory_concept.html", null ],
     [ "Thoth::Http::BodyFraming", "namespace_thoth_1_1_http.html#a3fd53ccfe9f52f26a8cf9b7b15a5b270", null ],
-    [ "Thoth::Http::ReceiveHead", "namespace_thoth_1_1_http.html#aa25edaf9e5cb133868bbae13f3e14b38", null ]
+    [ "Thoth::Http::ReceiveHead", "namespace_thoth_1_1_http.html#a98300da66329c0cf853a4e6c28f81fc6", null ]
 ];

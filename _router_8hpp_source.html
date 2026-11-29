@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_router_8hpp_s
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keyword">template</span>&lt;<span class="keyword">class</span> R, <span class="keyword">class</span> Socket&gt;</div>
 <div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="concept_thoth_1_1_http_1_1_router_for_concept.html">   17</a></span>    <span class="keyword">concept </span><a class="code hl_concept" href="concept_thoth_1_1_http_1_1_router_for_concept.html">RouterForConcept</a> = <span class="keyword">requires</span>(R router, <a class="code hl_struct" href="struct_thoth_1_1_http_1_1_exchange.html">Exchange&lt;Socket&gt;</a>&amp; exchange) {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>            { router.Resolve(exchange) } -&gt; std::same_as&lt;exec::task&lt;std::pair&lt;ResponseHead, AnyBodyOut&gt;&gt;&gt;;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>            { router.Resolve(exchange) } -&gt; std::same_as&lt;stdexec::task&lt;std::pair&lt;ResponseHead, AnyBodyOut&gt;&gt;&gt;;</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        };</div>
 </div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_router_8hpp_s
 <div class="ttc" id="a_response_head_8hpp_html"><div class="ttname"><a href="_response_head_8hpp.html">ResponseHead.hpp</a></div></div>
 <div class="ttc" id="aconcept_thoth_1_1_http_1_1_router_for_concept_html"><div class="ttname"><a href="concept_thoth_1_1_http_1_1_router_for_concept.html">Thoth::Http::RouterForConcept</a></div><div class="ttdoc">A Router decides what to do with an already-received exchange.</div><div class="ttdef"><b>Definition</b> Router.hpp:17</div></div>
 <div class="ttc" id="anamespace_thoth_1_1_http_html"><div class="ttname"><a href="namespace_thoth_1_1_http.html">Thoth::Http</a></div><div class="ttdef"><b>Definition</b> _base.hpp:8</div></div>
-<div class="ttc" id="astruct_thoth_1_1_http_1_1_exchange_html"><div class="ttname"><a href="struct_thoth_1_1_http_1_1_exchange.html">Thoth::Http::Exchange</a></div><div class="ttdoc">One live request handed to the Router, the Server side of an exchange.</div><div class="ttdef"><b>Definition</b> Definitions.hpp:43</div></div>
+<div class="ttc" id="astruct_thoth_1_1_http_1_1_exchange_html"><div class="ttname"><a href="struct_thoth_1_1_http_1_1_exchange.html">Thoth::Http::Exchange</a></div><div class="ttdoc">One live request handed to the Router, the Server side of an exchange.</div><div class="ttdef"><b>Definition</b> Definitions.hpp:41</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

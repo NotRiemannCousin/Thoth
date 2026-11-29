@@ -164,19 +164,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_thoth_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af1b14581b1c9dd895cb20209934b8a58" id="r_af1b14581b1c9dd895cb20209934b8a58"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af1b14581b1c9dd895cb20209934b8a58">AnyBody</a> () noexcept=default</td></tr>
-<tr class="memitem:a51fc59f5a0c67544e844c7cc290f620a" id="r_a51fc59f5a0c67544e844c7cc290f620a"><td class="memTemplParams" colspan="2">template&lt;BodyConcept BodyT&gt; <br />
+<tr class="memitem:ad72a8f491083823283fb41fe73ecc59f" id="r_ad72a8f491083823283fb41fe73ecc59f"><td class="memTemplParams" colspan="2">template&lt;BodyConcept BodyT&gt; <br />
 requires (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a7c147cda9e49590f6abe83d118b7353b">BodyDirection::Out</a> &amp;&amp; OutgoingBodyConcept&lt;BodyT&gt;) || (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328aefeb369cccbd560588a756610865664c">BodyDirection::In</a> &amp;&amp; IncomingBodyConcept&lt;BodyT&gt;) ||<br class="typebreak" />
- (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e">BodyDirection::Both</a> &amp;&amp; SymetricBodyConcept&lt;BodyT&gt;) &amp;&amp; (!std::same_as&lt;std::remove_cvref_t&lt;BodyT&gt;, AnyBody&gt;)</td></tr>
-<tr class="memitem:a51fc59f5a0c67544e844c7cc290f620a template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a51fc59f5a0c67544e844c7cc290f620a">AnyBody</a> (BodyT &amp;&amp;body)</td></tr>
+ (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e">BodyDirection::Both</a> &amp;&amp; SymmetricBodyConcept&lt;BodyT&gt;) &amp;&amp; (!std::same_as&lt;std::remove_cvref_t&lt;BodyT&gt;, AnyBody&gt;)</td></tr>
+<tr class="memitem:ad72a8f491083823283fb41fe73ecc59f template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad72a8f491083823283fb41fe73ecc59f">AnyBody</a> (BodyT &amp;&amp;body)</td></tr>
 <tr class="memitem:aec7e374f7de37151750dc99c817071a3" id="r_aec7e374f7de37151750dc99c817071a3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aec7e374f7de37151750dc99c817071a3">AnyBody</a> (AnyBody &amp;&amp;) noexcept=default</td></tr>
 <tr class="memitem:ab05d7af2b8c872487e0724c4d2643e36" id="r_ab05d7af2b8c872487e0724c4d2643e36"><td class="memItemLeft"><a class="el" href="#a4f1daa57b0a490165eab2bd665d9663d">AnyBody</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab05d7af2b8c872487e0724c4d2643e36">operator=</a> (<a class="el" href="#a4f1daa57b0a490165eab2bd665d9663d">AnyBody</a> &amp;&amp;) noexcept=default</td></tr>
 <tr class="memitem:aca7523c825a3a3ebc79e63aff72846ea" id="r_aca7523c825a3a3ebc79e63aff72846ea"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aca7523c825a3a3ebc79e63aff72846ea">AnyBody</a> (AnyBody&lt; <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e">BodyDirection::Both</a> &gt; &amp;&amp;other) noexcept</td></tr>
 <tr class="memitem:aa01b2867288ddfeb5cdb77048a180295" id="r_aa01b2867288ddfeb5cdb77048a180295"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa01b2867288ddfeb5cdb77048a180295">AnyBody</a> (const AnyBody &amp;)=delete</td></tr>
 <tr class="memitem:a76bf9664ec892e5e04050059056b74e1" id="r_a76bf9664ec892e5e04050059056b74e1"><td class="memItemLeft"><a class="el" href="#a4f1daa57b0a490165eab2bd665d9663d">AnyBody</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a76bf9664ec892e5e04050059056b74e1">operator=</a> (const <a class="el" href="#a4f1daa57b0a490165eab2bd665d9663d">AnyBody</a> &amp;)=delete</td></tr>
 <tr class="memitem:a572cd354971bfb1958dd4a9e5041d972" id="r_a572cd354971bfb1958dd4a9e5041d972"><td class="memItemLeft">std::optional&lt; std::uint64_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a572cd354971bfb1958dd4a9e5041d972">Size</a> () const</td></tr>
-<tr class="memitem:adab9fdbd7672b0f86d4d0d5ad0b855cd" id="r_adab9fdbd7672b0f86d4d0d5ad0b855cd"><td class="memItemLeft">exec::task&lt; std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#adda30b4bbfc98aceb62445406a854d2e">ByteView</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adab9fdbd7672b0f86d4d0d5ad0b855cd">Read</a> () const</td></tr>
-<tr class="memitem:af76ab7ab3b3550d36b60bb82eb5f1b2c" id="r_af76ab7ab3b3550d36b60bb82eb5f1b2c"><td class="memItemLeft">exec::task&lt; <a class="el" href="namespace_thoth_1_1_http.html#ade524ee56bdf0842d029bac64dd005ec">WriteResult</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af76ab7ab3b3550d36b60bb82eb5f1b2c">Write</a> (std::span&lt; std::byte &gt; window)</td></tr>
-<tr class="memitem:ae48736fa59115d17f544d28195fc10f0" id="r_ae48736fa59115d17f544d28195fc10f0"><td class="memItemLeft">exec::task&lt; void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae48736fa59115d17f544d28195fc10f0">FinishWrite</a> ()</td></tr>
+<tr class="memitem:a1810f1b27ecb19d66d1a747834eedce4" id="r_a1810f1b27ecb19d66d1a747834eedce4"><td class="memItemLeft">stdexec::task&lt; std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#adda30b4bbfc98aceb62445406a854d2e">ByteView</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1810f1b27ecb19d66d1a747834eedce4">Read</a> () const</td></tr>
+<tr class="memitem:acdeff7cf996f4a52b72b9783b76b277f" id="r_acdeff7cf996f4a52b72b9783b76b277f"><td class="memItemLeft">stdexec::task&lt; <a class="el" href="namespace_thoth_1_1_http.html#ade524ee56bdf0842d029bac64dd005ec">WriteResult</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acdeff7cf996f4a52b72b9783b76b277f">Write</a> (std::span&lt; std::byte &gt; window)</td></tr>
+<tr class="memitem:a0e6930710544d6a28e353daf9fa87e9b" id="r_a0e6930710544d6a28e353daf9fa87e9b"><td class="memItemLeft">stdexec::task&lt; void &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0e6930710544d6a28e353daf9fa87e9b">FinishWrite</a> ()</td></tr>
 <tr class="memitem:a9f70feafc4fd204cdd9af65a31f49c99" id="r_a9f70feafc4fd204cdd9af65a31f49c99"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_http.html#a3768f5f28d2880ea7a6c5bc13727c0bb">BodyIoFor</a>&lt; <a class="el" href="#a4f1daa57b0a490165eab2bd665d9663d">AnyBody</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9f70feafc4fd204cdd9af65a31f49c99">Io</a> () noexcept</td></tr>
 <tr class="memitem:aa4add67830628aab1fa42b92cb3123bd" id="r_aa4add67830628aab1fa42b92cb3123bd"><td class="memItemLeft">const <a class="el" href="namespace_thoth_1_1_http.html#a3768f5f28d2880ea7a6c5bc13727c0bb">BodyIoFor</a>&lt; <a class="el" href="#a4f1daa57b0a490165eab2bd665d9663d">AnyBody</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa4add67830628aab1fa42b92cb3123bd">Io</a> () const noexcept</td></tr>
 <tr class="memitem:a76e4efca2ec0146a983b94309192eeb0" id="r_a76e4efca2ec0146a983b94309192eeb0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a76e4efca2ec0146a983b94309192eeb0">operator bool</a> () const noexcept</td></tr>
@@ -221,8 +221,8 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 
 </div>
 </div>
-<a id="a51fc59f5a0c67544e844c7cc290f620a" name="a51fc59f5a0c67544e844c7cc290f620a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51fc59f5a0c67544e844c7cc290f620a">&#9670;&#160;</a></span>AnyBody() <span class="overload">[2/5]</span></h2>
+<a id="ad72a8f491083823283fb41fe73ecc59f" name="ad72a8f491083823283fb41fe73ecc59f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad72a8f491083823283fb41fe73ecc59f">&#9670;&#160;</a></span>AnyBody() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -231,7 +231,7 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 <div class="memtemplate">
 template&lt;BodyConcept BodyT&gt; <br />
 requires (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a7c147cda9e49590f6abe83d118b7353b">BodyDirection::Out</a> &amp;&amp; OutgoingBodyConcept&lt;BodyT&gt;) || (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328aefeb369cccbd560588a756610865664c">BodyDirection::In</a> &amp;&amp; IncomingBodyConcept&lt;BodyT&gt;) ||<br class="typebreak" />
- (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e">BodyDirection::Both</a> &amp;&amp; SymetricBodyConcept&lt;BodyT&gt;) &amp;&amp; (!std::same_as&lt;std::remove_cvref_t&lt;BodyT&gt;, AnyBody&gt;)</div>
+ (Dir == <a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e">BodyDirection::Both</a> &amp;&amp; SymmetricBodyConcept&lt;BodyT&gt;) &amp;&amp; (!std::same_as&lt;std::remove_cvref_t&lt;BodyT&gt;, AnyBody&gt;)</div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="struct_thoth_1_1_http_1_1_any_body.html">Thoth::Http::AnyBody</a>&lt; Dir &gt;::AnyBody </td>
@@ -326,8 +326,8 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ae48736fa59115d17f544d28195fc10f0" name="ae48736fa59115d17f544d28195fc10f0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae48736fa59115d17f544d28195fc10f0">&#9670;&#160;</a></span>FinishWrite()</h2>
+<a id="a0e6930710544d6a28e353daf9fa87e9b" name="a0e6930710544d6a28e353daf9fa87e9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e6930710544d6a28e353daf9fa87e9b">&#9670;&#160;</a></span>FinishWrite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -335,7 +335,7 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328">BodyDirection</a> Dir&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; void &gt; <a class="el" href="struct_thoth_1_1_http_1_1_any_body.html">Thoth::Http::AnyBody</a>&lt; Dir &gt;::FinishWrite </td>
+          <td class="memname">stdexec::task&lt; void &gt; <a class="el" href="struct_thoth_1_1_http_1_1_any_body.html">Thoth::Http::AnyBody</a>&lt; Dir &gt;::FinishWrite </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -480,8 +480,8 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 
 </div>
 </div>
-<a id="adab9fdbd7672b0f86d4d0d5ad0b855cd" name="adab9fdbd7672b0f86d4d0d5ad0b855cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adab9fdbd7672b0f86d4d0d5ad0b855cd">&#9670;&#160;</a></span>Read()</h2>
+<a id="a1810f1b27ecb19d66d1a747834eedce4" name="a1810f1b27ecb19d66d1a747834eedce4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1810f1b27ecb19d66d1a747834eedce4">&#9670;&#160;</a></span>Read()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -489,7 +489,7 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328">BodyDirection</a> Dir&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#adda30b4bbfc98aceb62445406a854d2e">ByteView</a> &gt; &gt; <a class="el" href="struct_thoth_1_1_http_1_1_any_body.html">Thoth::Http::AnyBody</a>&lt; Dir &gt;::Read </td>
+          <td class="memname">stdexec::task&lt; std::optional&lt; <a class="el" href="namespace_thoth_1_1_http.html#adda30b4bbfc98aceb62445406a854d2e">ByteView</a> &gt; &gt; <a class="el" href="struct_thoth_1_1_http_1_1_any_body.html">Thoth::Http::AnyBody</a>&lt; Dir &gt;::Read </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -526,8 +526,8 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 
 </div>
 </div>
-<a id="af76ab7ab3b3550d36b60bb82eb5f1b2c" name="af76ab7ab3b3550d36b60bb82eb5f1b2c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af76ab7ab3b3550d36b60bb82eb5f1b2c">&#9670;&#160;</a></span>Write()</h2>
+<a id="acdeff7cf996f4a52b72b9783b76b277f" name="acdeff7cf996f4a52b72b9783b76b277f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdeff7cf996f4a52b72b9783b76b277f">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -535,7 +535,7 @@ template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202
 template&lt;<a class="el" href="namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328">BodyDirection</a> Dir&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">exec::task&lt; <a class="el" href="namespace_thoth_1_1_http.html#ade524ee56bdf0842d029bac64dd005ec">WriteResult</a> &gt; <a class="el" href="struct_thoth_1_1_http_1_1_any_body.html">Thoth::Http::AnyBody</a>&lt; Dir &gt;::Write </td>
+          <td class="memname">stdexec::task&lt; <a class="el" href="namespace_thoth_1_1_http.html#ade524ee56bdf0842d029bac64dd005ec">WriteResult</a> &gt; <a class="el" href="struct_thoth_1_1_http_1_1_any_body.html">Thoth::Http::AnyBody</a>&lt; Dir &gt;::Write </td>
           <td>(</td>
           <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>window</em></span></td><td>)</td>
           <td></td>

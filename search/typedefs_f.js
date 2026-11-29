@@ -14,5 +14,6 @@ var searchData=
   ['postrequestentry_11',['PostRequestEntry',['../namespace_thoth_1_1_http.html#adfaeef9ec678bf1b6c21e03b70a97fa4',1,'Thoth::Http']]],
   ['postresponse_12',['PostResponse',['../namespace_thoth_1_1_http.html#a406725da08567057c843e7aca9772dd7',1,'Thoth::Http']]],
   ['postresponseentry_13',['PostResponseEntry',['../namespace_thoth_1_1_http.html#a675bab51e11fc925443cd9faac41a08b',1,'Thoth::Http']]],
-  ['predicatepointer_14',['PredicatePointer',['../struct_thoth_1_1_n_json_1_1_json.html#ae7eeb915ba5e7f2b445e5c3857bbfdff',1,'Thoth::NJson::Json']]]
+  ['predicatepointer_14',['PredicatePointer',['../struct_thoth_1_1_n_json_1_1_json.html#ae7eeb915ba5e7f2b445e5c3857bbfdff',1,'Thoth::NJson::Json']]],
+  ['ptr_15',['Ptr',['../struct_thoth_1_1_http_1_1_session.html#a87dd242e868b9687d39f9b9e1159e6e8',1,'Thoth::Http::Session']]]
 ];
