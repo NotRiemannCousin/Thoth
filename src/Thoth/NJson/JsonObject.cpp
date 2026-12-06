@@ -119,21 +119,11 @@ OptValWrapper JsonObject::GetCopy(JsonObjKeyRef key) const {
     return std::nullopt;
 }
 
-ValWrapper JsonObject::GetCopyOrNull(JsonObjKeyRef key) const {
-    return GetCopy(key).value_or(NullJ);
-}
-
 
 OptValWrapper JsonObject::GetAndMove(JsonObjKeyRef key) && {
     if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
         return std::move(it->second);
     return std::nullopt;
-}
-
-ValWrapper JsonObject::GetOrNullAndMove(JsonObjKeyRef key) && {
-    if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
-        return std::move(it->second);
-    return NullJ;
 }
 
 

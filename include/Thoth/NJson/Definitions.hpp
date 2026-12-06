@@ -19,8 +19,11 @@ namespace Thoth {
 }
 
 namespace Thoth::NJson {
-        struct JsonObject;
+    struct JsonObject;
     struct Json;
+
+    //! @{
+    //! @section Json Variants.
 
     using Null   = std::monostate;                 // null
     using String = Dsa::Cow<StringRef, StringOwn>; // "string"
@@ -28,6 +31,17 @@ namespace Thoth::NJson {
     using Bool   = bool;                           // bool
     using Object = std::unique_ptr<JsonObject>;    // {Object}
     using Array  = std::vector<Json>;              // [Array]
+
+    template<class T>
+    concept JsonVariantConcept =
+        std::same_as<T, Null>   ||
+        std::same_as<T, String> ||
+        std::same_as<T, Number> ||
+        std::same_as<T, Bool>   ||
+        std::same_as<T, Object> ||
+        std::same_as<T, Array>;
+
+    //! @}
 
     namespace details_ {
         struct BufferInfo {

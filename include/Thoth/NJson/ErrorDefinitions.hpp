@@ -31,25 +31,33 @@ namespace Thoth::NJson {
         constexpr bool operator==(const JsonSearchError&) const = default;
     };
 
+    template<class T>
+    static constexpr size_t IndexOf{};
+    // std::variant<Null, String, Number, Bool, Object, Array>;
+    template<> constexpr size_t IndexOf<Null  >{ 0 };
+    template<> constexpr size_t IndexOf<String>{ 1 };
+    template<> constexpr size_t IndexOf<Number>{ 2 };
+    template<> constexpr size_t IndexOf<Bool  >{ 3 };
+    template<> constexpr size_t IndexOf<Object>{ 4 };
+    template<> constexpr size_t IndexOf<Array >{ 5 };
+
+
+
     //! @see Thoth::ThothError "ThothError" is the centralized error type of this library.
     struct JsonWrongTypeError {
-        template<class T>
-        static constexpr size_t IndexOf{};
-
         size_t idxExpected{};
         size_t idxGot{};
 
         constexpr bool operator==(const JsonWrongTypeError&) const = default;
     };
 
-    // TODO: FUTURE: high obscure, change to some fancy way in the future, but that will do
-    // std::variant<Null, String, Number, Bool, Object, Array>;
-    template<> constexpr size_t JsonWrongTypeError::IndexOf<Null  >{ 0 };
-    template<> constexpr size_t JsonWrongTypeError::IndexOf<String>{ 1 };
-    template<> constexpr size_t JsonWrongTypeError::IndexOf<Number>{ 2 };
-    template<> constexpr size_t JsonWrongTypeError::IndexOf<Bool  >{ 3 };
-    template<> constexpr size_t JsonWrongTypeError::IndexOf<Object>{ 4 };
-    template<> constexpr size_t JsonWrongTypeError::IndexOf<Array >{ 5 };
+    //! @see Thoth::ThothError "ThothError" is the centralized error type of this library.
+    struct JsonConvertError {
+        size_t idxSource{};
+        std::string reason{};
+
+        constexpr bool operator==(const JsonConvertError&) const = default;
+    };
 }
 
 #include <Thoth/NJson/ErrorDefinitions.tpp>

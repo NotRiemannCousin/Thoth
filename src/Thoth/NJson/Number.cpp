@@ -35,7 +35,7 @@ std::optional<Number> Number::TryParse(const std::string_view str) noexcept {
 }
 
 
-std::optional<int64_t> Number::AsI64() const noexcept {
+std::optional<int64_t> Number::EnsureI64() const noexcept {
     // 2^63: one past INT64_MAX, exactly representable as double (power of 2)
     static constexpr double k_max{  9223372036854775808.0 };
     static constexpr double k_min{ -9223372036854775808.0 }; // == INT64_MIN exactly
@@ -56,7 +56,7 @@ std::optional<int64_t> Number::AsI64() const noexcept {
 }
 
 
-std::optional<uint64_t> Number::AsUI64() const noexcept {
+std::optional<uint64_t> Number::EnsureUI64() const noexcept {
     // 2^64: one past UINT64_MAX, exactly representable as double
     static constexpr double k_max{ 18446744073709551616.0 };
 
@@ -76,12 +76,12 @@ std::optional<uint64_t> Number::AsUI64() const noexcept {
 
 
 std::expected<int64_t, Thoth::ThothError> Number::ExpectI64() const noexcept {
-    if (const auto val{ AsI64() }) return *val;
+    if (const auto val{ EnsureI64() }) return *val;
     return std::unexpected{ GenericError{ "Number cannot be represented as int64_t" } };
 }
 
 std::expected<uint64_t, Thoth::ThothError> Number::ExpectUI64() const noexcept {
-    if (const auto val{ AsUI64() }) return *val;
+    if (const auto val{ EnsureUI64() }) return *val;
     return std::unexpected{ GenericError{ "Number cannot be represented as uint64_t" } };
 }
 

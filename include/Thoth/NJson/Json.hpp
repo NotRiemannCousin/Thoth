@@ -13,6 +13,7 @@
 #include <Thoth/NJson/Definitions.hpp>
 #include <Thoth/NJson/Range.hpp>
 #include <Thoth/NJson/Keys.hpp>
+#include <Thoth/NJson/JsonConverter/Variant/_base/_pch.hpp>
 #include <Thoth/ThothError.hpp>
 
 namespace Thoth::NJson {
@@ -120,6 +121,27 @@ namespace Thoth::NJson {
         template<class T>
         [[nodiscard]] std::expected<const T*, ThothError> EnsureRefOrError() const&;
 
+
+        //! @brief Ensures that an alternative is @c T and then try to convert it to @c Converted via @c T using a
+        //! @ref JsonVariantConverter "JsonVariantConverter<Converted, T>" specialization.
+        template<class Converted, class T>
+            requires JsonVariantConverterConcept<Converted, T>
+        [[nodiscard]] std::optional<Converted> EnsureCpyVia() const&;
+        //! @copybrief EnsureCpyVia
+        template<class Converted, class T>
+            requires JsonVariantConverterConcept<Converted, T>
+        [[nodiscard]] std::optional<Converted> EnsureMovVia() &&;
+
+
+        //! @copybrief EnsureCpyVia
+        template<class Converted, class T>
+            requires JsonVariantConverterConcept<Converted, T>
+        [[nodiscard]] std::expected<Converted, ThothError> EnsureCpyOrErrorVia() const&;
+        //! @copybrief EnsureCpyVia
+        template<class Converted, class T>
+            requires JsonVariantConverterConcept<Converted, T>
+        [[nodiscard]] std::expected<Converted, ThothError> EnsureMovOrErrorVia() &&;
+
         [[nodiscard]] bool operator==(const Json& other) const;
 
         //! @brief Tries to parse the Json from a string.
@@ -143,7 +165,7 @@ namespace Thoth::NJson {
         //! Will get the direct child of this element with a given key/index.
 
         //! @brief Return a ref of the element with this index/key if this is an Object or Array, std::nullopt otherwise.
-        OptRefValWrapper Get(KeyView key);
+        [[nodiscard]] OptRefValWrapper Get(KeyView key);
         //! @copybrief Get
         [[nodiscard]] OptCRefValWrapper Get(KeyView key) const;
         //! @brief Return a copy of the element with this index/key if this is an Object or Array, std::nullopt otherwise.
@@ -152,14 +174,8 @@ namespace Thoth::NJson {
         OptValWrapper GetAndMove(KeyView key) &&;
 
 
-        //! @brief Return a copy of the element with this index/key if this is an Object or Array, null otherwise.
-        [[nodiscard]] ValWrapper GetCopyOrNull(KeyView key) const;
-        //! @brief Move the element with this index/key if this is an Object or Array, null otherwise.
-        ValWrapper GetAndMoveOrNull(KeyView key) &&;
-
-
         //! @brief Return a ref of the element with this index/key if this is an Object or Array, ThothError otherwise.
-        ExpRefValWrapper GetOrError(KeyView key);
+        [[nodiscard]] ExpRefValWrapper GetOrError(KeyView key);
         //! @copybrief GetOrError
         [[nodiscard]] ExpCRefValWrapper GetOrError(KeyView key) const;
         //! @brief Return a copy of the element with this index/key if this is an Object or Array, ThothError otherwise.
@@ -177,7 +193,7 @@ namespace Thoth::NJson {
         //! Will find a nested child in the tree. Something like `["data"][-1]["contents"][0]["name"]`.
 
         //! @brief Same as successive calls to Get, std::nullopt at the first fail.
-        OptRefValWrapper Find(KeysView keys);
+        [[nodiscard]] OptRefValWrapper Find(KeysView keys);
         //! @copybrief Find
         [[nodiscard]] OptCRefValWrapper Find(KeysView keys) const;
         //! @brief Same as successive calls to GetCopy, std::nullopt at the first fail.
@@ -186,14 +202,8 @@ namespace Thoth::NJson {
         OptValWrapper FindAndMove(KeysView keys) &&;
 
 
-        //! @brief Same as successive calls to GetCopy. Return null at the first fail.
-        [[nodiscard]] ValWrapper FindCopyOrNull(KeysView keys) const;
-        //! @brief Same as successive calls to GetAndMove. Return null at the first fail.
-        ValWrapper FindAndMoveOrNull(KeysView keys) &&;
-
-
         //! @brief Same as successive calls to Get. Return ThothError at the first fail.
-        ExpRefValWrapper FindOrError(KeysView keys);
+        [[nodiscard]] ExpRefValWrapper FindOrError(KeysView keys);
         //! @copybrief FindOrError
         [[nodiscard]] ExpCRefValWrapper FindOrError(KeysView keys) const;
         //! @brief Same as successive calls to GetCopy. Return ThothError at the first fail.
@@ -212,7 +222,7 @@ namespace Thoth::NJson {
         //! @brief Will search the childs for the first element that matches the predicate and return it, or
         //! std::nullopt if no matches.
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        OptRefValWrapper Search(Pred&& pred);
+        [[nodiscard]] OptRefValWrapper Search(Pred&& pred);
         //! @copybrief Search
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
         [[nodiscard]] OptCRefValWrapper Search(Pred&& pred) const;
@@ -225,28 +235,19 @@ namespace Thoth::NJson {
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
         OptValWrapper SearchAndMove(Pred&& pred) &&;
 
-        //! @brief Will search the childs for the first element that matches the predicate and clone it, or ThothError
-        //! if no matches.
-        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        [[nodiscard]] ValWrapper SearchCopyOrNull(Pred&& pred) const;
-        //! @brief Will search the childs for the first element that matches the predicate and move it, or ThothError
-        //! if no matches.
-        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        ValWrapper SearchAndMoveOrNull(Pred&& pred);
-
 
         //! @brief Will search the childs for the first element that matches the predicate and return it, or
-        //! std::nullopt if no matches.
+        //! ThothError if no matches.
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        ExpRefValWrapper SearchOrError(Pred&& pred);
+        [[nodiscard]] ExpRefValWrapper SearchOrError(Pred&& pred);
         //! @copybrief SearchOrError
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
         [[nodiscard]] ExpCRefValWrapper SearchOrError(Pred&& pred) const;
-        //! @brief Will search the childs for the first element that matches the predicate and clone it, or std::nullopt
+        //! @brief Will search the childs for the first element that matches the predicate and clone it, or ThothError
         //! if no matches.
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
         [[nodiscard]] ExpValWrapper SearchCopyOrError(Pred&& pred) const;
-        //! @brief Will search the childs for the first element that matches the predicate and move it, or std::nullopt
+        //! @brief Will search the childs for the first element that matches the predicate and move it, or ThothError
         //! if no matches.
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
         ExpValWrapper SearchAndMoveOrError(Pred&& pred) &&;

@@ -528,7 +528,7 @@ int main(int argc, char** argv) {
         [](const PostRequest& request, const Account& user) -> PostResponseEntry {
             constexpr auto parseRequest{ [](const Json& json) {
                 return Thoth::Utils::TupleOrFirstFail(
-                    json.GetOrError("target").and_then(&Json::EnsureRefOrError<Number>).and_then(&Number::ExpectUI64),
+                    json.GetOrError("target").and_then(&Json::EnsureCpyOrErrorVia<uint64_t, Number>),
                     json.GetOrError("content").and_then(RequiredText<kMaxContentBytes>)
                 );
             } };

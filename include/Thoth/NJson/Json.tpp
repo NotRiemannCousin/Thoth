@@ -109,9 +109,9 @@ namespace Thoth::NJson {
 #define MOV_FROM(FROM) std::move(*this).template FROM
     // even with std::optional<T*>, will I still need to use T* because of expected? aff, hard life
 
-#define ERROR                                               \
-    ThothUnex{ JsonWrongTypeError{                          \
-        JsonWrongTypeError::IndexOf<T>, m_value.index() } } \
+#define ERROR                           \
+    ThothUnex{ JsonWrongTypeError{      \
+        IndexOf<T>, m_value.index() } } \
 
 #pragma endregion
 
@@ -157,6 +157,36 @@ namespace Thoth::NJson {
     template<class T> RET_MUT Json::EnsureMutOrError() &      { return EnsureOrError<T>();           }
     template<class T> RET_MOV Json::EnsureMovOrError() &&     { return MOV_FROM(EnsureOrError<T>()); }
     template<class T> RET_REF Json::EnsureRefOrError() const& { return EnsureOrError<T>();           }
+
+#pragma endregion
+
+#pragma region EnsureVia
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::optional<Converted> Json::EnsureCpyVia() const& {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ As<T>() }), ERROR);
+    }
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::optional<Converted> Json::EnsureMovVia() && {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ MOV_FROM(As<T>()) }), ERROR);
+    }
+
+#pragma region EnsureOrErrorVia
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::expected<Converted, ThothError> Json::EnsureCpyOrErrorVia() const& {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ As<T>() }), ERROR);
+    }
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::expected<Converted, ThothError> Json::EnsureMovOrErrorVia() && {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ MOV_FROM(As<T>()) }), ERROR);
+    }
 
 #pragma endregion
 
@@ -225,27 +255,6 @@ namespace Thoth::NJson {
 
         if (match == end())
             return std::nullopt;
-
-        return std::move(*match);
-    }
-
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    [[nodiscard]] ValWrapper Json::SearchCopyOrNull(Pred&& pred) const {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return NullJ;
-
-        return *match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    ValWrapper Json::SearchAndMoveOrNull(Pred&& pred) {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return NullJ;
 
         return std::move(*match);
     }

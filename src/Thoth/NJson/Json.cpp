@@ -309,16 +309,6 @@ OptValWrapper Json::GetAndMove(const KeyView key) && {
 }
 
 
-ValWrapper Json::GetCopyOrNull(const KeyView key) const {
-    OptCRefValWrapper curr{ this };
-    RESOLVE_KEY_AND_RETURN(**curr, NullJ);
-}
-ValWrapper Json::GetAndMoveOrNull(const KeyView key) && {
-    OptRefValWrapper curr{ this };
-    RESOLVE_KEY_AND_RETURN(std::move(**curr), NullJ);
-}
-
-
 #define KEY_NOT_FOUND ThothUnex{ JsonGetError{ Key{ key } } }
 
 ExpRefValWrapper Json::GetOrError(const KeyView key) {
@@ -362,18 +352,6 @@ OptValWrapper Json::FindAndMove(const KeysView keys) && {
     OptRefValWrapper curr{ this };
     for (const auto& key : keys)
         RESOLVE_KEY_AND_RETURN(std::move(**curr), std::nullopt);
-}
-
-
-ValWrapper Json::FindCopyOrNull(const KeysView keys) const {
-    OptCRefValWrapper curr{ this };
-    for (const auto& key : keys)
-        RESOLVE_KEY_AND_RETURN(**curr, NullJ);
-}
-ValWrapper Json::FindAndMoveOrNull(const KeysView keys) && {
-    OptRefValWrapper curr{ this };
-    for (const auto& key : keys)
-        RESOLVE_KEY_AND_RETURN(std::move(**curr), NullJ);
 }
 
 

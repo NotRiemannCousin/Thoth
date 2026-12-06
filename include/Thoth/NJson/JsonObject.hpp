@@ -96,15 +96,6 @@ namespace Thoth::NJson {
         //! @return const JsonVal* if the key exists, std::nullopt otherwise.
         OptValWrapper GetAndMove(JsonObjKeyRef key) &&;
 
-        //! @brief Copy of a value or return null if it not exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, NullV otherwise.
-        [[nodiscard]] ValWrapper GetCopyOrNull(JsonObjKeyRef key) const;
-        //! @brief Copy of a value or return null if it not exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, NullV otherwise.
-        ValWrapper GetOrNullAndMove(JsonObjKeyRef key) &&;
-
 
 
         IterType begin()                      { return m_pairs.begin(); }

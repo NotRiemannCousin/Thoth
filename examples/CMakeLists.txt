@@ -2,6 +2,7 @@ add_executable(ThothExampleRequest1 Request1.cpp)
 add_executable(ThothExampleRequest2 Request2.cpp)
 
 add_executable(ThothExampleJson1 Json1.cpp)
+add_executable(ThothExampleParseCardList ParseCardList.cpp)
 
 add_executable(ThothExampleEnv1 Env1/Env.cpp)
 add_executable(ThothExampleEnv2 Env2/Env.cpp)
@@ -23,6 +24,7 @@ target_link_libraries(ThothExampleRequest1 PUBLIC Thoth)
 target_link_libraries(ThothExampleRequest2 PUBLIC Thoth)
 
 target_link_libraries(ThothExampleJson1 PUBLIC Thoth)
+target_link_libraries(ThothExampleParseCardList PUBLIC Thoth)
 
 target_link_libraries(ThothExampleEnv1 PUBLIC Thoth)
 target_link_libraries(ThothExampleEnv2 PUBLIC Thoth)
