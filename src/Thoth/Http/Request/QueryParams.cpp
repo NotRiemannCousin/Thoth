@@ -114,7 +114,7 @@ namespace Thoth::Http {
         return true;
     }
 
-    bool QueryParams::SetIfNull(QueryKeyRef key, QueryValueRef value) {
+    bool QueryParams::SetIfAbsent(QueryKeyRef key, QueryValueRef value) {
         if (Exists(key))
             return false;
 

@@ -621,18 +621,18 @@ TEST_F(JsonObjectTest, Remove_MissingKey_ReturnsFalse) {
     EXPECT_FALSE(tmp.Remove("ghost"));
 }
  
-TEST_F(JsonObjectTest, SetIfNull_NewKey_ReturnsTrueAndSets) {
+TEST_F(JsonObjectTest, SetIfAbsent_NewKey_ReturnsTrueAndSets) {
     JsonObject tmp{ obj };
     Json v{ 77 };
-    EXPECT_TRUE(tmp.SetIfNull("newkey", v));
+    EXPECT_TRUE(tmp.SetIfAbsent("newkey", v));
     EXPECT_TRUE(tmp.Exists("newkey"));
 }
  
-TEST_F(JsonObjectTest, SetIfNull_ExistingKey_ReturnsFalseAndDoesNotChange) {
+TEST_F(JsonObjectTest, SetIfAbsent_ExistingKey_ReturnsFalseAndDoesNotChange) {
     JsonObject tmp{ obj };
     const auto original{ tmp.Get("key1") };
     Json v{ 9999 };
-    EXPECT_FALSE(tmp.SetIfNull("key1", v));
+    EXPECT_FALSE(tmp.SetIfAbsent("key1", v));
     const auto result{ tmp.Get("key1") };
     ASSERT_TRUE(result);
     EXPECT_EQ(result, original);
@@ -1193,6 +1193,97 @@ TEST(EnsureViaTest, Cpo_DualConversions_OptionalAndThothResult) {
     const Thoth::ThothResult<int64_t> typed{ std::move(conv) };
     ASSERT_TRUE(typed);
     EXPECT_EQ(*typed, 42);
+}
+
+#pragma endregion
+
+#pragma region Set / Add / Patch (Modify Functions)
+
+TEST(JsonModifyTest, SetOrError_OnObject_ReplacesAndAdds) {
+    Json j{ ParseOk(R"({"name":"Bob"})") };
+    ASSERT_TRUE(j.SetOrError("name", Json{ std::string("Alice") }));
+    ASSERT_TRUE(j.SetOrError("age", Json{ 42 }));
+
+    const auto name{ j.GetOrError(Key{ "name" }) };
+    ASSERT_TRUE(name);
+    EXPECT_EQ((*name)->As<String>().AsCopy().view(), "Alice");
+
+    const auto age{ j.GetOrError(Key{ "age" }) };
+    ASSERT_TRUE(age);
+
+    const auto ageOpt{ (*age)->As<Number>().EnsureI64() };
+    ASSERT_TRUE(ageOpt);
+    EXPECT_EQ(*ageOpt, 42);
+}
+
+TEST(JsonModifyTest, SetOrError_OnArray_ReturnsWrongTypeError) {
+    Json j{ ParseOk("[1, 2]") };
+    const auto res{ j.SetOrError("key", Json{ 1 }) };
+    ASSERT_FALSE(res);
+
+    const auto* wrong{ std::get_if<JsonWrongTypeError>(&res.error()) };
+    ASSERT_TRUE(wrong);
+    EXPECT_EQ(wrong->idxExpected, IndexOf<Object>);
+    EXPECT_EQ(wrong->idxGot, IndexOf<Array>);
+}
+
+TEST(JsonModifyTest, AddOrError_OnArray_AppendsMovedValue) {
+    Json j{ ParseOk("[1, 2]") };
+    ASSERT_TRUE(j.AddOrError(Json{ std::string("tail") }));
+    ASSERT_EQ(j.Size(), 3u);
+
+    const auto last{ j.GetOrError(Key{ -1 }) };
+    ASSERT_TRUE(last);
+    EXPECT_EQ((*last)->As<String>().AsCopy().view(), "tail");
+}
+
+TEST(JsonModifyTest, AddOrError_OnObject_ReturnsWrongTypeError) {
+    Json j{ ParseOk(R"({"a":1})") };
+    const auto res{ j.AddOrError(Json{ 1 }) };
+    ASSERT_FALSE(res);
+
+    const auto* wrong{ std::get_if<JsonWrongTypeError>(&res.error()) };
+    ASSERT_TRUE(wrong);
+    EXPECT_EQ(wrong->idxExpected, IndexOf<Array>);
+    EXPECT_EQ(wrong->idxGot, IndexOf<Object>);
+}
+
+TEST(JsonModifyTest, Patch_ObjectPatch_DeletesMergesAndReplacesArrays) {
+    Json j{ ParseOk(R"({"a":1,"b":2,"arr":[1,2]})") };
+    j.Patch(ParseOk(R"({"a":null,"b":{"c":true},"arr":[9]})"));
+    EXPECT_EQ(j, ParseOk(R"({"b":{"c":true},"arr":[9]})"));
+}
+
+TEST(JsonModifyTest, Patch_NonObjectTarget_BecomesObject) {
+    Json j{ 5 };
+    j.Patch(ParseOk(R"({"a":1})"));
+    EXPECT_EQ(j, ParseOk(R"({"a":1})"));
+}
+
+TEST(JsonModifyTest, Patch_NonObjectPatch_ReplacesEntireTarget) {
+    Json j{ ParseOk(R"({"a":1,"b":2})") };
+    j.Patch(Json{ std::string("flat") });
+    EXPECT_EQ(j, Json{ std::string("flat") });
+
+    j.Patch(Json{});
+    EXPECT_EQ(j, Json{});
+}
+
+TEST(JsonModifyTest, JsonObject_Set_RvalueOverloadMoves) {
+    JsonObject obj{{ { "k", Json{ std::string("v1") } } }};
+    obj.Set("k", Json{ std::string("v2") });
+    obj.Set("new", Json{ 7 });
+
+    const auto k{ obj.Get("k") };
+    ASSERT_TRUE(k);
+    EXPECT_EQ((*k)->As<String>().AsCopy().view(), "v2");
+
+    const auto n{ obj.Get("new") };
+    ASSERT_TRUE(n);
+
+    const auto num{ (*n)->As<Number>().EnsureI64() };
+    ASSERT_TRUE(num);
+    EXPECT_EQ(*num, 7);
 }
 
 #pragma endregion

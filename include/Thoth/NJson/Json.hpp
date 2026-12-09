@@ -256,6 +256,46 @@ namespace Thoth::NJson {
 #pragma endregion
 
 
+#pragma region Modify Functions
+        //! @{
+        //! @name Modify Functions
+        //! Insertion of children and structural combination of a Json with another one.
+
+        //! @brief Sets @p key to @p val (replacing any previous value) if this is an object and returns a pointer to
+        //! this Json. Returns @c ThothError with @ref JsonWrongTypeError otherwise.
+        //! @note There is no Add for Objects on purpose: the insert-only spelling is @ref JsonObject::SetIfAbsent.
+        ExpRefValWrapper SetOrError(JsonObjKeyRef key, Json val) &;
+        //! @brief Appends @p val if this is an Array and returns a pointer to this Json. Returns @c ThothError with
+        //! @ref JsonWrongTypeError otherwise.
+        ExpRefValWrapper AddOrError(Json val) &;
+
+        //! @brief Applies [RFC 7396 JSON Merge Patch](https://www.rfc-editor.org/info/rfc7396/) in-place.
+        //! @details As defined in the RFC, it always succeeds.
+        //! If @p patch isn't an Object, it will replace this Json entirely (including @c Null and Arrays).
+        //! If @p patch is an Object, it will ensure that this instance is an Object too (resetting it to an empty
+        //! Object if it has any other type) and then will merge it with `*this`, iterating through @p patch members:
+        //! - `{ "key": null }` removes @c "key" if present;
+        //! - `{ "key": Object }` recursively patches the target member (creating an empty @c Object if absent);
+        //! - Any other value sets or overwrites @c "key" directly.
+        //! @return A reference to `*this`.
+        Json& Patch(Json&& patch) &;
+
+        //! @copydoc Patch(Json&& patch) &
+        Json& Patch(const Json& patch) &;
+
+        //! @brief Applies [RFC 7396 JSON Merge Patch](https://www.rfc-editor.org/info/rfc7396/) and returns the merged
+        //! value.
+        //! @copydetails Patch(Json&& patch) &
+        //! @returns The merged object.
+        Json Patch(Json&& patch) &&;
+
+        //! @copydoc Patch(Json&& patch) &&
+        Json Patch(const Json& patch) &&;
+
+        //! @}
+#pragma endregion
+
+
 #pragma region Range Interface
         //! @{
         //! @name Range Interface

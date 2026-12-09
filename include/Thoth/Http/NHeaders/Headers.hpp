@@ -136,11 +136,11 @@ namespace Thoth::Http {
         //! @brief If key not exists, set it to value.
         //! @param p A pair with the key and the value to be added.
         //! @return True if the key not exists, false otherwise.
-        bool SetIfNull(HeaderPairRef p);
+        bool SetIfAbsent(HeaderPairRef p);
 
 
-        //! @brief same as @ref SetIfNull(HeaderPairRef) "SetIfNull(HeaderPairRef p)".
-        bool SetIfNull(HeaderKeyRef key, HeaderValueRef val);
+        //! @brief same as @ref SetIfAbsent(HeaderPairRef) "SetIfAbsent(HeaderPairRef p)".
+        bool SetIfAbsent(HeaderKeyRef key, HeaderValueRef val);
 
         //! @brief Get the reference of a key but don't create if it not exists.
         //! @param key The key.

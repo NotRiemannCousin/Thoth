@@ -10,7 +10,7 @@ namespace Thoth::String {
 
     //! @brief Non owning viewer that represents Unicode encodings.
     //!
-    //! It goes only forward. Invalid chars are replaced by UnknownChar.
+    //! It goes only forward. Invalid sequences are replaced by UnknownChar.
     template<UnicodeCharConcept CharT>
     struct UnicodeViewer {
         using  StringViewType = std::basic_string_view<CharT>;
@@ -31,10 +31,15 @@ namespace Thoth::String {
             constexpr Iterator& operator++();
             constexpr Iterator operator++(int);
 
+            //! @brief True if any invalid sequence was decoded so far (sticky, doesn't consider U+FFFD that were
+            //! presented in the input itself).
+            [[nodiscard]] constexpr bool HadInvalid() const { return m_hadInvalid; }
+
         private:
             StringViewType::const_iterator m_curIt{};
             StringViewType::const_iterator m_end{};
             size_t     m_accInvalid{};
+            bool       m_hadInvalid{};
             value_type m_currValue{};
         };
 
@@ -43,7 +48,7 @@ namespace Thoth::String {
         [[nodiscard]] constexpr std::default_sentinel_t end() noexcept{        return std::default_sentinel_t{}; }
         [[nodiscard]] constexpr std::default_sentinel_t cend() const noexcept{ return std::default_sentinel_t{}; }
 
-        //! @brief Check if a string does not has invalid chars.
+        //! @brief Check if a string has no invalid sequences.
         [[nodiscard]] static constexpr bool IsValid(StringViewType str);
 
         //! @brief Converts from one Unicode Encoding to another.

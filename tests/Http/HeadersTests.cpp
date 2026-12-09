@@ -215,23 +215,23 @@ TEST_F(HeadersTest, Remove_CaseInsensitiveKey_RemovesIt) {
 #pragma endregion
 
 
-#pragma region SetIfNull
+#pragma region SetIfAbsent
 
-TEST_F(HeadersTest, SetIfNull_ExistingKey_ReturnsFalse_Unchanged) {
+TEST_F(HeadersTest, SetIfAbsent_ExistingKey_ReturnsFalse_Unchanged) {
     Headers tmp{ h1 };
-    EXPECT_FALSE(tmp.SetIfNull("Content-Type", "new-value"));
+    EXPECT_FALSE(tmp.SetIfAbsent("Content-Type", "new-value"));
     EXPECT_TRUE(tmp.Exists("Content-Type", "application/json"));
 }
 
-TEST_F(HeadersTest, SetIfNull_NewKey_ReturnsTrueAndSets) {
+TEST_F(HeadersTest, SetIfAbsent_NewKey_ReturnsTrueAndSets) {
     Headers tmp{ h1 };
-    EXPECT_TRUE(tmp.SetIfNull("Fresh-Header", "fresh-value"));
+    EXPECT_TRUE(tmp.SetIfAbsent("Fresh-Header", "fresh-value"));
     EXPECT_TRUE(tmp.Exists("fresh-header", "fresh-value"));
 }
 
-TEST_F(HeadersTest, SetIfNull_CaseInsensitive_ExistingKey_ReturnsFalse) {
+TEST_F(HeadersTest, SetIfAbsent_CaseInsensitive_ExistingKey_ReturnsFalse) {
     Headers tmp{ h1 };
-    EXPECT_FALSE(tmp.SetIfNull("CONTENT-TYPE", "anything"));
+    EXPECT_FALSE(tmp.SetIfAbsent("CONTENT-TYPE", "anything"));
 }
 
 #pragma endregion

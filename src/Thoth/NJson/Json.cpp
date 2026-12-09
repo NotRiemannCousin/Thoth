@@ -391,6 +391,76 @@ ExpValWrapper Json::FindAndMoveOrError(const KeysView keys) && {
 
 
 
+#pragma region Modify Functions
+
+ExpRefValWrapper Json::SetOrError(const JsonObjKeyRef key, Json val) & {
+    if (auto obj{ EnsureMutOrError<Object>() })
+        (**obj)->Set(key, std::move(val));
+    else return std::unexpected{ std::move(obj).error() };
+    return this;
+}
+
+ExpRefValWrapper Json::AddOrError(Json val) & {
+    if (auto arr{ EnsureMutOrError<Array>() })
+        (*arr)->push_back(std::move(val));
+    else return std::unexpected{ std::move(arr).error() };
+    return this;
+}
+
+namespace {
+    template<class T>
+    Json& PatchImpl(Json& thisObj, T&& patch) {
+        if (&thisObj == &patch)
+            return thisObj;
+
+        if (!patch.template IsOf<Object>())
+            return thisObj = std::forward<T>(patch);
+
+        if (!thisObj.IsOf<Object>())
+            thisObj = JsonObject{};
+
+        const auto& dstObj{ thisObj.AsMut<Object>() };
+
+        for (auto& [key, val] : *patch.template As<Object>()) {
+            if (val.template IsOf<Null>()) {
+                dstObj->Remove(key);
+                continue;
+            }
+
+            if (const OptRefValWrapper curr{ dstObj->Get(key) }) {
+                (*curr)->Patch(std::forward_like<T>(val));
+            } else if (val.template IsOf<Object>()) {
+                Json empty{ JsonObject{} };
+                dstObj->Set(key, std::move(empty.Patch(std::forward_like<T>(val))));
+            } else {
+                dstObj->Set(key, Json{ std::forward_like<T>(val) });
+            }
+        }
+
+        return thisObj;
+    }
+}
+
+Json& Json::Patch(Json&& patch) & {
+    return PatchImpl(*this, std::move(patch));
+}
+
+Json& Json::Patch(const Json& patch) & {
+    return PatchImpl(*this, patch);
+}
+
+Json Json::Patch(Json&& patch) && {
+    return std::move(Patch(std::move(patch)));
+}
+
+Json Json::Patch(const Json& patch) && {
+    return std::move(Patch(patch));
+}
+
+
+#pragma endregion
+
+
 static_assert(std::ranges::input_range<Json>);
 static_assert(std::ranges::forward_range<Json>);
 static_assert(std::ranges::bidirectional_range<Json>);

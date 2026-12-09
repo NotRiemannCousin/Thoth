@@ -85,17 +85,27 @@ void JsonObject::Set(JsonObjKeyRef key, JsonValRef val) {
     m_pairs.insert_or_assign(key, val);
 }
 
+void JsonObject::Set(JsonObjKeyRef key, Json&& val) {
+    m_pairs.insert_or_assign(key, std::move(val));
+}
+
 bool JsonObject::Remove(JsonObjKeyRef key) {
     return m_pairs.erase(key);
 }
 
 
-bool JsonObject::SetIfNull(JsonPairRef p) {
-    return SetIfNull(p.first, p.second);
+bool JsonObject::SetIfAbsent(JsonPairRef p) {
+    return SetIfAbsent(p.first, p.second);
 }
 
-bool JsonObject::SetIfNull(JsonObjKeyRef key, JsonValRef val) {
+bool JsonObject::SetIfAbsent(JsonObjKeyRef key, JsonValRef val) {
     auto [_, tookPlace]{ m_pairs.try_emplace(key, val) };
+
+    return tookPlace;
+}
+
+bool JsonObject::SetIfAbsent(JsonObjKeyRef key, Json&& val) {
+    auto [_, tookPlace]{ m_pairs.try_emplace(key, std::move(val)) };
 
     return tookPlace;
 }

@@ -67,17 +67,25 @@ namespace Thoth::NJson {
         //! @brief same as @ref Add(JsonPairRef) "Add(JsonPairRef p)".
         void Set(JsonObjKeyRef key, JsonValRef val);
 
+        //! @brief Add a value with the specified key, moving it instead of copying. Replace if already exists.
+        //! @param key The key to be added.
+        //! @param val The value to be added, consumed by the operation.
+        void Set(JsonObjKeyRef key, Json&& val);
+
         //! @brief Removes a key.
         bool Remove(JsonObjKeyRef key);
 
         //! @brief If key not exists, set it to value.
         //! @param p A pair with the key and the value to be added.
         //! @return True if the key not exists, false otherwise.
-        bool SetIfNull(JsonPairRef p);
+        bool SetIfAbsent(JsonPairRef p);
 
 
-        //! @brief same as @ref SetIfNull(JsonPairRef) "SetIfNull(JsonPairRef p)".
-        bool SetIfNull(JsonObjKeyRef key, JsonValRef val);
+        //! @brief same as @ref SetIfAbsent(JsonPairRef) "SetIfAbsent(JsonPairRef p)".
+        bool SetIfAbsent(JsonObjKeyRef key, JsonValRef val);
+
+        //! @brief same as @ref SetIfAbsent(JsonPairRef) "SetIfAbsent(JsonPairRef p)".
+        bool SetIfAbsent(JsonObjKeyRef key, Json&& val);
 
         //! @brief Get the reference of a key but don't create if it not exists.
         //! @param key The key.
