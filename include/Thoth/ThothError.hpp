@@ -18,6 +18,7 @@ namespace Thoth {
         NJson::JsonFindError,
         NJson::JsonSearchError,
         NJson::JsonWrongTypeError,
+        NJson::JsonConvertError,
         Http::UrlParseErrorEnum,
         Http::ConnectionErrorEnum,
         Http::MessageParseErrorEnum,

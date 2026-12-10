@@ -43,7 +43,7 @@ namespace Thoth::NJson {
     }
 
     template<class T>
-    requires std::floating_point<T> || std::integral<T> && (!std::same_as<T, bool>)
+        requires std::floating_point<T> || std::integral<T> && (!std::same_as<T, bool>)
     Json& Json::operator=(T other) {
         if constexpr (std::floating_point<T>)
             m_value = Number{ static_cast<double>(other)   };
@@ -71,11 +71,6 @@ namespace Thoth::NJson {
     template<class T>
     bool Json::IsOf() const {
         return std::holds_alternative<T>(m_value);
-    }
-
-    template<class T>
-    T& Json::AsType(Json& val) {
-        return std::get<T>(val.m_value);
     }
 
 
@@ -109,13 +104,13 @@ namespace Thoth::NJson {
 #define MOV_FROM(FROM) std::move(*this).template FROM
     // even with std::optional<T*>, will I still need to use T* because of expected? aff, hard life
 
-#define ERROR                                               \
-    ThothUnex{ JsonWrongTypeError{                          \
-        JsonWrongTypeError::IndexOf<T>, m_value.index() } } \
+#define ERROR                           \
+    ThothUnex{ JsonWrongTypeError{      \
+        IndexOf<T>, m_value.index() } } \
 
 #pragma endregion
 
-#pragma region As
+#pragma region As Family
 
     template<class T, class Self>
     decltype(auto) Json::As(this Self&& self) {
@@ -129,7 +124,7 @@ namespace Thoth::NJson {
 
 #pragma endregion
 
-#pragma region Ensure
+#pragma region Ensure Family
 
     template<class T> RET_MUT Json::Ensure() &      { CHECK_TYPE(&As<T>(), std::nullopt);          }
     template<class T> RET_MOV Json::Ensure() &&     { CHECK_TYPE(MOV_FROM(As<T>()), std::nullopt); }
@@ -143,7 +138,7 @@ namespace Thoth::NJson {
 
 #pragma endregion
 
-#pragma region EnsureOrError
+#pragma region EnsureOrError Family
 
 #undef RETURN_TYPE
 #define RETURN_TYPE(RET) std::expected<RET, ThothError>
@@ -160,6 +155,35 @@ namespace Thoth::NJson {
 
 #pragma endregion
 
+#pragma region EnsureVia Family
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::optional<Converted> Json::EnsureCpyVia() const& {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ As<T>() }), std::nullopt);
+    }
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::optional<Converted> Json::EnsureMovVia() && {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ MOV_FROM(As<T>()) }), std::nullopt);
+    }
+
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::expected<Converted, ThothError> Json::EnsureCpyOrErrorVia() const& {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ As<T>() }), ERROR);
+    }
+
+    template<class Converted, class T>
+        requires JsonVariantConverterConcept<Converted, T>
+    std::expected<Converted, ThothError> Json::EnsureMovOrErrorVia() && {
+        CHECK_TYPE((JsonVariantConverter<Converted, T>{ MOV_FROM(As<T>()) }), ERROR);
+    }
+
+#pragma endregion
+
 #pragma region Macro Cleanup
 
 #pragma pop_macro("CHECK_TYPE")
@@ -170,6 +194,167 @@ namespace Thoth::NJson {
 #pragma pop_macro("RET_REF")
 #pragma pop_macro("ERROR")
 #pragma pop_macro("MOV_FROM")
+
+#pragma endregion
+
+#pragma region Search Family
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    OptRefValWrapper  Json::Search(Pred&& pred) & {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return std::nullopt;
+
+        return &*match;
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    OptValWrapper     Json::Search(Pred&& pred) && {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return std::nullopt;
+
+        return std::move(*match);
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    OptCRefValWrapper Json::Search(Pred&& pred) const& {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return std::nullopt;
+
+        return &*match;
+    }
+
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    OptValWrapper     Json::SearchByCpy(Pred&& pred) const& {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return std::nullopt;
+
+        return *match;
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    OptRefValWrapper  Json::SearchByMut(Pred&& pred) & {
+        return Search(std::forward<Pred>(pred));
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    OptValWrapper     Json::SearchByMov(Pred&& pred) && {
+        return std::move(*this).Search(std::forward<Pred>(pred));
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    OptCRefValWrapper Json::SearchByRef(Pred&& pred) const& {
+        return Search(std::forward<Pred>(pred));
+    }
+
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    ExpRefValWrapper  Json::SearchOrError(Pred&& pred) & {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return ThothUnex{{  JsonSearchError{}  }};
+
+        return &*match;
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    ExpValWrapper     Json::SearchOrError(Pred&& pred) && {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return ThothUnex{{  JsonSearchError{}  }};
+
+        return std::move(*match);
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    ExpCRefValWrapper Json::SearchOrError(Pred&& pred) const& {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return ThothUnex{{  JsonSearchError{}  }};
+
+        return &*match;
+    }
+
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    ExpValWrapper     Json::SearchByCpyOrError(Pred&& pred) const& {
+        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
+
+        if (match == end())
+            return ThothUnex{{  JsonSearchError{}  }};
+
+        return *match;
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    ExpRefValWrapper  Json::SearchByMutOrError(Pred&& pred) & {
+        return SearchOrError(std::forward<Pred>(pred));
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    ExpValWrapper     Json::SearchByMovOrError(Pred&& pred) && {
+        return std::move(*this).SearchOrError(std::forward<Pred>(pred));
+    }
+
+    template<class Pred> requires std::predicate<Pred, Json>
+    ExpCRefValWrapper Json::SearchByRefOrError(Pred&& pred) const& {
+        return SearchOrError(std::forward<Pred>(pred));
+    }
+
+#pragma endregion
+
+#pragma region HOF
+
+    constexpr auto Json::H_Get(KeyView key) {
+        return [key]<class T>(T&& self) -> decltype(auto) {
+            return std::forward<T>(self).Get(key);
+        };
+    }
+
+    constexpr auto Json::H_GetOrError(KeyView key) {
+        return [key]<class T>(T&& self) -> decltype(auto) {
+            return std::forward<T>(self).GetOrError(key);
+        };
+    }
+
+    constexpr auto Json::H_Find(KeysView keys) {
+        return [keys]<class T>(T&& self) -> decltype(auto) {
+            return std::forward<T>(self).Find(keys);
+        };
+    }
+
+    constexpr auto Json::H_FindOrError(KeysView keys) {
+        return [keys]<class T>(T&& self) -> decltype(auto) {
+            return std::forward<T>(self).FindOrError(keys);
+        };
+    }
+
+    template<class Pred>
+        requires std::predicate<Pred, Json>
+    constexpr auto Json::H_Search(Pred&& pred) {
+        return [pred = std::forward<Pred>(pred)]<class T>(T&& self) mutable -> decltype(auto) {
+            return std::forward<T>(self).Search(pred);
+        };
+    }
+
+    template<class Pred>
+        requires std::predicate<Pred, Json>
+    constexpr auto Json::H_SearchOrError(Pred&& pred) {
+        return [pred = std::forward<Pred>(pred)]<class T>(T&& self) mutable -> decltype(auto) {
+            return std::forward<T>(self).SearchOrError(pred);
+        };
+    }
 
 #pragma endregion
 
@@ -187,111 +372,6 @@ namespace Thoth::NJson {
 
 #pragma endregion
 
-#pragma region Search Functions
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    OptRefValWrapper Json::Search(Pred&& pred) {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return std::nullopt;
-
-        return &*match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    [[nodiscard]] OptCRefValWrapper Json::Search(Pred&& pred) const {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return std::nullopt;
-
-        return &*match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    [[nodiscard]] OptValWrapper Json::SearchCopy(Pred&& pred) const {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return std::nullopt;
-
-        return *match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    OptValWrapper Json::SearchAndMove(Pred&& pred) && {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return std::nullopt;
-
-        return std::move(*match);
-    }
-
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    [[nodiscard]] ValWrapper Json::SearchCopyOrNull(Pred&& pred) const {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return NullJ;
-
-        return *match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    ValWrapper Json::SearchAndMoveOrNull(Pred&& pred) {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return NullJ;
-
-        return std::move(*match);
-    }
-
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    ExpRefValWrapper Json::SearchOrError(Pred&& pred) {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return ThothUnex{{  JsonSearchError{}  }};
-
-        return &*match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    [[nodiscard]] ExpCRefValWrapper Json::SearchOrError(Pred&& pred) const {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return ThothUnex{{  JsonSearchError{}  }};
-
-        return &*match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    [[nodiscard]] ExpValWrapper Json::SearchCopyOrError(Pred&& pred) const {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return ThothUnex{{  JsonSearchError{}  }};
-
-        return *match;
-    }
-
-    template<class Pred> requires std::predicate<Pred, Json>
-    ExpValWrapper Json::SearchAndMoveOrError(Pred&& pred) && {
-        const auto match{ std::ranges::find_if(*this, std::forward<Pred>(pred)) };
-
-        if (match == end())
-            return ThothUnex{{  JsonSearchError{}  }};
-
-        return std::move(*match);
-    }
-
-#pragma endregion
 
     namespace detail {
         using OutIt =  std::format_context::iterator;
@@ -307,7 +387,6 @@ namespace Thoth::NJson {
 
 #pragma push_macro("ESCAPE_CHAR")
 #pragma push_macro("UPDATE")
-#undef ESCAPE_CHAR
 #undef ESCAPE_CHAR
 #define UPDATE(index) it = std::ranges::copy(str.substr(lastIndex, index - lastIndex), it).out;
 #define ESCAPE_CHAR(esc) UPDATE(i); lastIndex = static_cast<int>(i) + 1; *it++ = '\\'; *it++ = esc;

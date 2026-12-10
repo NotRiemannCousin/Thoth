@@ -76,6 +76,18 @@ TEST_F(Utf8ViewMultibyteTest, InvalidByte_YieldsUnknownChar) {
     EXPECT_EQ(*it, UnknownChar);
 }
 
+TEST_F(Utf8ViewMultibyteTest, GenuineReplacementChar_DecodesCorrectly) {
+    // U+FFFD (0xEF 0xBF 0xBD) is a legitimate codepoint, not an error marker.
+    Utf8View view{ u8"\uFFFD" };
+    auto it{ view.begin() };
+    EXPECT_EQ(*it, U'\uFFFD');
+    EXPECT_FALSE(it.HadInvalid());
+}
+
+TEST_F(Utf8ViewMultibyteTest, IsValid_GenuineReplacementChar_True) {
+    EXPECT_TRUE(Utf8View::IsValid(u8"Tiktok:Manzano\uFFFD"));
+}
+
 TEST_F(Utf8ViewMultibyteTest, IsValid_InvalidByte_False) {
     std::u8string s{};
     s.push_back('\xFF');
@@ -131,6 +143,10 @@ TEST_F(Utf16ViewTest, BmpChar_DecodesCorrectly) {
     Utf16View view{ s };
     auto it{ view.begin() };
     EXPECT_EQ(*it, U'\u4E2D');
+}
+
+TEST_F(Utf16ViewTest, IsValid_GenuineReplacementChar_True) {
+    EXPECT_TRUE(Utf16View::IsValid(u"\uFFFD"));
 }
 
 TEST_F(Utf16ViewTest, IsValid_AsciiU16_True) {

@@ -210,7 +210,7 @@ namespace Thoth::Http {
         return Remove({key, val});
     }
 
-    bool Headers::SetIfNull(HeaderPairRef p) {
+    bool Headers::SetIfAbsent(HeaderPairRef p) {
         if (Exists(p.first))
             return false;
 
@@ -218,8 +218,8 @@ namespace Thoth::Http {
         return true;
     }
 
-    bool Headers::SetIfNull(const HeaderKeyRef key, const HeaderValueRef val) {
-        return SetIfNull({key, val});
+    bool Headers::SetIfAbsent(const HeaderKeyRef key, const HeaderValueRef val) {
+        return SetIfAbsent({key, val});
     }
 
 

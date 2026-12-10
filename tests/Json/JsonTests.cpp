@@ -6,6 +6,9 @@
 #include <ranges>
 #include <string>
 #include <vector>
+#include <chrono>
+#include <filesystem>
+#include <variant>
  
 
 using namespace Thoth::NJson;
@@ -322,8 +325,8 @@ TEST_F(JsonGetTest, GetOrError_MissingKey_HasError) {
     EXPECT_TRUE(std::holds_alternative<Thoth::NJson::JsonGetError>(result.error()));
 }
  
-TEST_F(JsonGetTest, GetCopy_ReturnsIndependentCopy) {
-    auto copy{ obj.GetCopy(Key{ std::string("score") }) };
+TEST_F(JsonGetTest, GetCpy_ReturnsIndependentCopy) {
+    auto copy{ obj.GetCpy(Key{ std::string("score") }) };
     ASSERT_TRUE(copy);
     *copy = 0;
     // Original must be untouched
@@ -332,11 +335,46 @@ TEST_F(JsonGetTest, GetCopy_ReturnsIndependentCopy) {
     EXPECT_DOUBLE_EQ(((*original)->As<Number>().AsFloat()), 99.0);
 }
  
-TEST_F(JsonGetTest, GetCopyOrNull_Missing_ReturnsNull) {
-    auto result{ obj.GetCopyOrNull(Key{ std::string("ghost") }) };
-    EXPECT_TRUE(result.IsOf<Null>());
+TEST_F(JsonGetTest, GetRvalue_MovesValue) {
+    auto moved{ std::move(obj).Get(Key{ std::string("score") }) };
+    ASSERT_TRUE(moved);
+    EXPECT_DOUBLE_EQ((moved->As<Number>().AsFloat()), 99.0);
 }
-
+ 
+TEST_F(JsonGetTest, GetRvalue_MissingKey_ReturnsNullopt) {
+    EXPECT_FALSE(std::move(obj).Get(Key{ std::string("ghost") }));
+}
+ 
+TEST_F(JsonGetTest, GetMov_MatchesGetRvalue) {
+    Json other{ ParseOk(R"({"score":99})") };
+    auto viaAlias{ std::move(other).GetMov(Key{ std::string("score") }) };
+    auto direct{ std::move(obj).Get(Key{ std::string("score") }) };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_DOUBLE_EQ((viaAlias->As<Number>().AsFloat()), (direct->As<Number>().AsFloat()));
+}
+ 
+TEST_F(JsonGetTest, GetOrErrorRvalue_MovesValue) {
+    auto moved{ std::move(obj).GetOrError(Key{ std::string("score") }) };
+    ASSERT_TRUE(moved);
+    EXPECT_DOUBLE_EQ((moved->As<Number>().AsFloat()), 99.0);
+}
+ 
+TEST_F(JsonGetTest, GetOrErrorRvalue_MissingKey_HasError) {
+    auto result{ std::move(obj).GetOrError(Key{ std::string("ghost") }) };
+    EXPECT_FALSE(result);
+    EXPECT_TRUE(std::holds_alternative<Thoth::NJson::JsonGetError>(result.error()));
+}
+ 
+TEST_F(JsonGetTest, GetMovOrError_MatchesGetOrErrorRvalue) {
+    Json other{ ParseOk(R"({"score":99})") };
+    auto viaAlias{ std::move(other).GetMovOrError(Key{ std::string("score") }) };
+    auto direct{ std::move(obj).GetOrError(Key{ std::string("score") }) };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_DOUBLE_EQ((viaAlias->As<Number>().AsFloat()), (direct->As<Number>().AsFloat()));
+}
+ 
 #pragma endregion
 
  
@@ -380,12 +418,40 @@ TEST_F(JsonFindTest, FindOrError_InvalidPath_HasError) {
     EXPECT_FALSE(result);
 }
  
-TEST_F(JsonFindTest, FindCopyOrNull_InvalidPath_ReturnsNull) {
-    const std::array<KeyView, 2> keys{ "no", "way" };
-    auto result{ root.FindCopyOrNull(keys) };
-    EXPECT_TRUE(result.IsOf<Null>());
+TEST_F(JsonFindTest, FindRvalue_MovesValue) {
+    const std::array<KeyView, 4> keys{ "data", "users", {}, "name" };
+    auto moved{ std::move(root).Find(keys) };
+    ASSERT_TRUE(moved);
+    EXPECT_EQ(moved->As<String>().AsCopy().view(), "Alice");
 }
-
+ 
+TEST_F(JsonFindTest, FindMov_MatchesFindRvalue) {
+    const std::array<KeyView, 4> keys{ "data", "users", {}, "name" };
+    Json other{ ParseOk(R"({"data":{"users":[{"name":"Alice"},{"name":"Bob"}]}})") };
+    auto viaAlias{ std::move(other).FindMov(keys) };
+    auto direct{ std::move(root).Find(keys) };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_EQ(viaAlias->As<String>().AsCopy().view(), direct->As<String>().AsCopy().view());
+}
+ 
+TEST_F(JsonFindTest, FindOrErrorRvalue_MovesValue) {
+    const std::array<KeyView, 4> keys{ "data", "users", 1, "name" };
+    auto moved{ std::move(root).FindOrError(keys) };
+    ASSERT_TRUE(moved);
+    EXPECT_EQ(moved->As<String>().AsCopy().view(), "Bob");
+}
+ 
+TEST_F(JsonFindTest, FindMovOrError_MatchesFindOrErrorRvalue) {
+    const std::array<KeyView, 4> keys{ "data", "users", 1, "name" };
+    Json other{ ParseOk(R"({"data":{"users":[{"name":"Alice"},{"name":"Bob"}]}})") };
+    auto viaAlias{ std::move(other).FindMovOrError(keys) };
+    auto direct{ std::move(root).FindOrError(keys) };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_EQ(viaAlias->As<String>().AsCopy().view(), direct->As<String>().AsCopy().view());
+}
+ 
 #pragma endregion
 
  
@@ -397,6 +463,38 @@ struct JsonSearchTest : testing::Test {
     // {"a": 1, "b": "target", "c": false}
     Json obj{ ParseOk(R"({"a":1,"b":"target","c":false})") };
 };
+ 
+TEST_F(JsonSearchTest, SearchRvalue_MovesValue) {
+    auto moved{ std::move(arr).Search([](const Json& j) { return j.IsOf<String>(); }) };
+    ASSERT_TRUE(moved);
+    EXPECT_EQ(moved->As<String>().AsCopy().view(), "find-me");
+}
+ 
+TEST_F(JsonSearchTest, SearchByMov_MatchesSearchRvalue) {
+    auto pred{ [](const Json& j) { return j.IsOf<String>(); } };
+    Json other{ ParseOk(R"([1, "find-me", true, null])") };
+    auto viaAlias{ std::move(other).SearchByMov(pred) };
+    auto direct{ std::move(arr).Search(pred) };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_EQ(viaAlias->As<String>().AsCopy().view(), direct->As<String>().AsCopy().view());
+}
+ 
+TEST_F(JsonSearchTest, SearchOrErrorRvalue_MovesValue) {
+    auto moved{ std::move(obj).SearchOrError([](const Json& j) { return j.IsOf<Number>(); }) };
+    ASSERT_TRUE(moved);
+    EXPECT_DOUBLE_EQ((moved->As<Number>().AsFloat()), 1.0);
+}
+ 
+TEST_F(JsonSearchTest, SearchByMovOrError_MatchesSearchOrErrorRvalue) {
+    auto pred{ [](const Json& j) { return j.IsOf<Number>(); } };
+    Json other{ ParseOk(R"({"a":1,"b":"target","c":false})") };
+    auto viaAlias{ std::move(other).SearchByMovOrError(pred) };
+    auto direct{ std::move(obj).SearchOrError(pred) };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_DOUBLE_EQ((viaAlias->As<Number>().AsFloat()), (direct->As<Number>().AsFloat()));
+}
  
 TEST_F(JsonSearchTest, Search_Array_MatchFound_ReturnsPtrToElement) {
     auto pred{ [](const Json& j) { return j.IsOf<String>(); } };    auto result{ arr.Search(pred) };
@@ -415,8 +513,8 @@ TEST_F(JsonSearchTest, Search_Object_MatchFound) {
     EXPECT_EQ((*result)->As<String>().AsCopy().view(), "target");
 }
  
-TEST_F(JsonSearchTest, SearchCopy_ReturnsIndependentCopy) {
-    auto pred{ [](const Json& j) { return j.IsOf<Bool>(); } };    auto copy{ arr.SearchCopy(pred) };
+TEST_F(JsonSearchTest, SearchByCpy_ReturnsIndependentCopy) {
+    auto pred{ [](const Json& j) { return j.IsOf<Bool>(); } };    auto copy{ arr.SearchByCpy(pred) };
     ASSERT_TRUE(copy);
     EXPECT_EQ(copy->As<Bool>(), true);
 }
@@ -427,11 +525,6 @@ TEST_F(JsonSearchTest, SearchOrError_NoMatch_HasError) {
     EXPECT_TRUE(std::holds_alternative<Thoth::NJson::JsonSearchError>(result.error()));
 }
  
-TEST_F(JsonSearchTest, SearchCopyOrNull_NoMatch_ReturnsNull) {
-    auto pred{ [](const Json& j) { return j.IsOf<Object>(); } };    auto result{ arr.SearchCopyOrNull(pred) };
-    EXPECT_TRUE(result.IsOf<Null>());
-}
-
 #pragma endregion
 
  
@@ -634,18 +727,18 @@ TEST_F(JsonObjectTest, Remove_MissingKey_ReturnsFalse) {
     EXPECT_FALSE(tmp.Remove("ghost"));
 }
  
-TEST_F(JsonObjectTest, SetIfNull_NewKey_ReturnsTrueAndSets) {
+TEST_F(JsonObjectTest, SetIfAbsent_NewKey_ReturnsTrueAndSets) {
     JsonObject tmp{ obj };
     Json v{ 77 };
-    EXPECT_TRUE(tmp.SetIfNull("newkey", v));
+    EXPECT_TRUE(tmp.SetIfAbsent("newkey", v));
     EXPECT_TRUE(tmp.Exists("newkey"));
 }
  
-TEST_F(JsonObjectTest, SetIfNull_ExistingKey_ReturnsFalseAndDoesNotChange) {
+TEST_F(JsonObjectTest, SetIfAbsent_ExistingKey_ReturnsFalseAndDoesNotChange) {
     JsonObject tmp{ obj };
     const auto original{ tmp.Get("key1") };
     Json v{ 9999 };
-    EXPECT_FALSE(tmp.SetIfNull("key1", v));
+    EXPECT_FALSE(tmp.SetIfAbsent("key1", v));
     const auto result{ tmp.Get("key1") };
     ASSERT_TRUE(result);
     EXPECT_EQ(result, original);
@@ -682,17 +775,24 @@ TEST_F(JsonObjectTest, IterateKeys_AllKeysPresent) {
     EXPECT_EQ(keys.size(), 3u);
 }
  
-TEST_F(JsonObjectTest, GetCopy_ReturnsValue) {
-    const auto copy{ obj.GetCopy("key2") };
+TEST_F(JsonObjectTest, GetCpy_ReturnsValue) {
+    const auto copy{ obj.GetCpy("key2") };
     ASSERT_TRUE(copy);
     EXPECT_EQ(copy->As<String>().AsCopy().view(), "value");
 }
  
-TEST_F(JsonObjectTest, GetCopyOrNull_Missing_IsNull) {
-    const auto result{ obj.GetCopyOrNull("nope") };
-    EXPECT_TRUE(result.IsOf<Null>());
+TEST_F(JsonObjectTest, GetRvalue_MovesValue) {
+    auto moved{ std::move(obj).Get("key2") };
+    ASSERT_TRUE(moved);
+    EXPECT_EQ(moved->As<String>().AsCopy().view(), "value");
 }
-
+ 
+TEST_F(JsonObjectTest, GetMov_MatchesGetRvalue) {
+    auto viaAlias{ std::move(obj).GetMov("key2") };
+    ASSERT_TRUE(viaAlias);
+    EXPECT_EQ(viaAlias->As<String>().AsCopy().view(), "value");
+}
+ 
 #pragma endregion
 
 
@@ -733,7 +833,7 @@ TEST_F(JsonArrayRangeTest, RangesDistance_MatchesSize) {
 TEST_F(JsonArrayRangeTest, RangesForEach_TransformsAll) {
     std::vector<int64_t> values;
     rg::for_each(arr, [&](const Json& child) {
-        values.push_back(*child.As<Number>().AsI64());
+        values.push_back(*child.As<Number>().EnsureI64());
     });
     ASSERT_EQ(values.size(), 4u);
     EXPECT_EQ(values[0], 10);
@@ -742,7 +842,7 @@ TEST_F(JsonArrayRangeTest, RangesForEach_TransformsAll) {
 
 TEST_F(JsonArrayRangeTest, RangesFindIf_FindsMatchingElement) {
     const auto pred{ [](const Json& j) {
-        return j.IsOf<Number>() && *j.As<Number>().AsI64() == 30;
+        return j.IsOf<Number>() && *j.As<Number>().EnsureI64() == 30;
     } };
     const auto it{ rg::find_if(arr, pred) };
     EXPECT_NE(it, arr.end());
@@ -802,7 +902,7 @@ TEST_F(JsonObjectRangeTest, RangesDistance_MatchesSize) {
 TEST_F(JsonObjectRangeTest, RangesTransform_CollectsValues) {
     std::vector<int64_t> values;
     for (const auto& child : obj)
-        values.push_back(*child.As<Number>().AsI64());
+        values.push_back(*child.As<Number>().EnsureI64());
     EXPECT_EQ(values.size(), 3u);
 }
 
@@ -985,6 +1085,470 @@ TEST(JsonRangeConcepts, JsonModelsSizedRange) {
 
 TEST(JsonRangeConcepts, ConstJsonModelsRange) {
     static_assert(rg::range<const Json>);
+}
+
+#pragma endregion
+
+#pragma region EnsureVia
+
+TEST(EnsureViaTest, CpyVia_ConvertsStringToString) {
+    Json j{ std::string("hello") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::string, String>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, "hello");
+    EXPECT_TRUE(j.IsOf<String>());
+}
+
+TEST(EnsureViaTest, MovVia_ConvertsStringToString) {
+    Json j{ std::string("hello") };
+
+    const auto result{ std::move(j).EnsureMovOrErrorVia<std::string, String>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, "hello");
+}
+
+TEST(EnsureViaTest, MovVia_FromParse_MaterializesTheBorrowedCow) {
+    Json j{ ParseOk("\"large_string_payload\"") };
+
+    const auto result{ std::move(j).EnsureMovOrErrorVia<std::string, String>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, "large_string_payload");
+}
+
+TEST(EnsureViaTest, WrongType_ReturnsWrongTypeError) {
+    Json j{ 42 };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::string, String>() };
+
+    ASSERT_FALSE(result);
+    EXPECT_TRUE(result.error().Is<JsonWrongTypeError>());
+}
+
+TEST(EnsureViaTest, NumberToInt64_Lossless) {
+    Json j{ 42 };
+
+    const auto result{ std::move(j).EnsureMovOrErrorVia<int64_t, Number>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, 42);
+}
+
+TEST(EnsureViaTest, NumberToInt_NarrowerThan64Bits) {
+    Json j{ 42 };
+
+    const auto copied{ j.EnsureCpyOrErrorVia<int, Number>() };
+    ASSERT_TRUE(copied);
+    EXPECT_EQ(*copied, 42);
+
+    const auto moved{ std::move(j).EnsureMovOrErrorVia<short, Number>() };
+    ASSERT_TRUE(moved);
+    EXPECT_EQ(*moved, 42);
+}
+
+TEST(EnsureViaTest, NumberToInt8_OutOfRange_ReturnsConvertError) {
+    Json j{ 300 };
+
+    const auto result{ std::move(j).EnsureMovOrErrorVia<int8_t, Number>() };
+
+    ASSERT_FALSE(result);
+    EXPECT_TRUE(result.error().Is<JsonConvertError>());
+}
+
+//| Regression: float instantiation (double -> float is narrowing in braces too).
+TEST(EnsureViaTest, NumberToFloat_NarrowingInstantiates) {
+    Json j{ 3.5 };
+
+    const auto result{ std::move(j).EnsureMovOrErrorVia<float, Number>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_FLOAT_EQ(*result, 3.5f);
+}
+
+TEST(EnsureViaTest, NumberToInt64_Lossy_ReturnsConvertError) {
+    Json j{ 3.5 };
+
+    const auto result{ std::move(j).EnsureMovOrErrorVia<int64_t, Number>() };
+
+    ASSERT_FALSE(result);
+    EXPECT_TRUE(result.error().Is<JsonConvertError>());
+}
+
+TEST(EnsureViaTest, NumberToDouble_AlwaysSucceeds) {
+    Json j{ 42 };
+
+    const auto result{ std::move(j).EnsureMovOrErrorVia<double, Number>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_DOUBLE_EQ(*result, 42.0);
+}
+
+//| bool leaves the Via family: the Ensure family is the whole contract for it.
+TEST(EnsureViaTest, EnsureBool_InsteadOfViaConverter) {
+    Json truthy{ true };
+    Json numeric{ 42 };
+
+    auto hit { truthy.Ensure<bool>() };
+    auto miss{ numeric.Ensure<bool>() };
+
+    ASSERT_TRUE(hit);
+    EXPECT_TRUE(**hit);
+    EXPECT_FALSE(miss);
+}
+
+TEST(EnsureViaTest, Pipeline_WithGetCpyOrError) {
+    const auto j{ ParseOk(R"({ "tag": "arcane" })") };
+
+    const auto tag{ j.GetCpyOrError("tag").and_then(&Json::EnsureMovOrErrorVia<std::string, String>) };
+
+    ASSERT_TRUE(tag);
+    EXPECT_EQ(*tag, "arcane");
+}
+
+TEST(EnsureViaTest, Chrono_FromIsoUtc) {
+    using namespace std::chrono_literals;
+    Json j{ ParseOk("\"2024-01-15T10:30:00Z\"") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::chrono::sys_seconds, String>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, std::chrono::sys_days{ std::chrono::January / 15 / 2024 } + 10h + 30min);
+}
+
+TEST(EnsureViaTest, Chrono_FromIsoOffset) {
+    using namespace std::chrono_literals;
+    Json j{ ParseOk("\"2024-01-15T10:30:00+03:00\"") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::chrono::sys_seconds, String>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, std::chrono::sys_days{ std::chrono::January / 15 / 2024 } + 7h + 30min);
+}
+
+TEST(EnsureViaTest, Chrono_Days_FromIsoDate) {
+    Json j{ ParseOk("\"2024-01-15\"") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::chrono::sys_days, String>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, std::chrono::sys_days{ std::chrono::January / 15 / 2024 });
+}
+
+TEST(EnsureViaTest, Chrono_InvalidDate_ReturnsConvertError) {
+    Json j{ ParseOk("\"not-a-date\"") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::chrono::sys_seconds, String>() };
+
+    ASSERT_FALSE(result);
+    EXPECT_TRUE(result.error().Is<JsonConvertError>());
+}
+
+TEST(EnsureViaTest, Chrono_WrongAlternative_ReturnsWrongTypeError) {
+    Json j{ 42 };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::chrono::sys_seconds, String>() };
+
+    ASSERT_FALSE(result);
+    EXPECT_TRUE(result.error().Is<JsonWrongTypeError>());
+}
+
+TEST(EnsureViaTest, Path_FromString_NeverFails) {
+    Json j{ ParseOk("\"a/b/c.json\"") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::filesystem::path, String>() };
+
+    ASSERT_TRUE(result);
+    EXPECT_EQ(*result, std::filesystem::path{ "a/b/c.json" });
+}
+
+TEST(EnsureViaTest, Variant_TriesAlternativesInOrder) {
+    Json intJ{ 42 };
+    Json dblJ{ 3.5 };
+
+    const auto asInt{ intJ.EnsureCpyOrErrorVia<std::variant<int, double>, Number>() };
+    ASSERT_TRUE(asInt);
+    EXPECT_TRUE(std::holds_alternative<int>(*asInt));
+    EXPECT_EQ(std::get<int>(*asInt), 42);
+
+    //| 3.5 is not losslessly an int64, so the probe falls through to double.
+    const auto asDouble{ dblJ.EnsureCpyOrErrorVia<std::variant<int, double>, Number>() };
+    ASSERT_TRUE(asDouble);
+    EXPECT_TRUE(std::holds_alternative<double>(*asDouble));
+    EXPECT_DOUBLE_EQ(std::get<double>(*asDouble), 3.5);
+}
+
+TEST(EnsureViaTest, Variant_NoAlternativeMatched_ReturnsConvertError) {
+    Json j{ ParseOk("\"garbage\"") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::variant<std::chrono::sys_seconds, std::chrono::sys_days>, String>() };
+
+    ASSERT_FALSE(result);
+    EXPECT_TRUE(result.error().Is<JsonConvertError>());
+}
+
+TEST(EnsureViaTest, Variant_WrongAlternative_ReturnsWrongTypeError) {
+    Json j{ ParseOk("\"a string\"") };
+
+    const auto result{ j.EnsureCpyOrErrorVia<std::variant<int, double>, Number>() };
+
+    ASSERT_FALSE(result);
+    EXPECT_TRUE(result.error().Is<JsonWrongTypeError>());
+}
+
+
+TEST(EnsureViaTest, Cpo_DualConversions_OptionalAndThothResult) {
+    Json j{ 42 };
+    JsonVariantConverter<int64_t, Number> conv{ j.As<Number>() };
+
+    const std::optional<int64_t> silent{ static_cast<std::optional<int64_t>>(conv) };
+    ASSERT_TRUE(silent);
+    EXPECT_EQ(*silent, 42);
+    EXPECT_TRUE(j.IsOf<Number>());
+
+    const Thoth::ThothResult<int64_t> typed{ std::move(conv) };
+    ASSERT_TRUE(typed);
+    EXPECT_EQ(*typed, 42);
+}
+
+#pragma endregion
+
+#pragma region Set / Add / Patch (Modify Functions)
+
+TEST(JsonModifyTest, SetOrError_OnObject_ReplacesAndAdds) {
+    Json j{ ParseOk(R"({"name":"Bob"})") };
+    ASSERT_TRUE(j.SetOrError("name", Json{ std::string("Alice") }));
+    ASSERT_TRUE(j.SetOrError("age", Json{ 42 }));
+
+    const auto name{ j.GetOrError(Key{ "name" }) };
+    ASSERT_TRUE(name);
+    EXPECT_EQ((*name)->As<String>().AsCopy().view(), "Alice");
+
+    const auto age{ j.GetOrError(Key{ "age" }) };
+    ASSERT_TRUE(age);
+
+    const auto ageOpt{ (*age)->As<Number>().EnsureI64() };
+    ASSERT_TRUE(ageOpt);
+    EXPECT_EQ(*ageOpt, 42);
+}
+
+TEST(JsonModifyTest, SetOrError_OnArray_ReturnsWrongTypeError) {
+    Json j{ ParseOk("[1, 2]") };
+    const auto res{ j.SetOrError("key", Json{ 1 }) };
+    ASSERT_FALSE(res);
+
+    const auto* wrong{ std::get_if<JsonWrongTypeError>(&res.error()) };
+    ASSERT_TRUE(wrong);
+    EXPECT_EQ(wrong->idxExpected, IndexOf<Object>);
+    EXPECT_EQ(wrong->idxGot, IndexOf<Array>);
+}
+
+TEST(JsonModifyTest, AddOrError_OnArray_AppendsMovedValue) {
+    Json j{ ParseOk("[1, 2]") };
+    ASSERT_TRUE(j.AddOrError(Json{ std::string("tail") }));
+    ASSERT_EQ(j.Size(), 3u);
+
+    const auto last{ j.GetOrError(Key{ -1 }) };
+    ASSERT_TRUE(last);
+    EXPECT_EQ((*last)->As<String>().AsCopy().view(), "tail");
+}
+
+TEST(JsonModifyTest, AddOrError_OnObject_ReturnsWrongTypeError) {
+    Json j{ ParseOk(R"({"a":1})") };
+    const auto res{ j.AddOrError(Json{ 1 }) };
+    ASSERT_FALSE(res);
+
+    const auto* wrong{ std::get_if<JsonWrongTypeError>(&res.error()) };
+    ASSERT_TRUE(wrong);
+    EXPECT_EQ(wrong->idxExpected, IndexOf<Array>);
+    EXPECT_EQ(wrong->idxGot, IndexOf<Object>);
+}
+
+TEST(JsonModifyTest, Patch_ObjectPatch_DeletesMergesAndReplacesArrays) {
+    Json j{ ParseOk(R"({"a":1,"b":2,"arr":[1,2]})") };
+    j.Patch(ParseOk(R"({"a":null,"b":{"c":true},"arr":[9]})"));
+    EXPECT_EQ(j, ParseOk(R"({"b":{"c":true},"arr":[9]})"));
+}
+
+TEST(JsonModifyTest, Patch_NonObjectTarget_BecomesObject) {
+    Json j{ 5 };
+    j.Patch(ParseOk(R"({"a":1})"));
+    EXPECT_EQ(j, ParseOk(R"({"a":1})"));
+}
+
+TEST(JsonModifyTest, Patch_NonObjectPatch_ReplacesEntireTarget) {
+    Json j{ ParseOk(R"({"a":1,"b":2})") };
+    j.Patch(Json{ std::string("flat") });
+    EXPECT_EQ(j, Json{ std::string("flat") });
+
+    j.Patch(Json{});
+    EXPECT_EQ(j, Json{});
+}
+
+TEST(JsonModifyTest, JsonObject_Set_RvalueOverloadMoves) {
+    JsonObject obj{{ { "k", Json{ std::string("v1") } } }};
+    obj.Set("k", Json{ std::string("v2") });
+    obj.Set("new", Json{ 7 });
+
+    const auto k{ obj.Get("k") };
+    ASSERT_TRUE(k);
+    EXPECT_EQ((*k)->As<String>().AsCopy().view(), "v2");
+
+    const auto n{ obj.Get("new") };
+    ASSERT_TRUE(n);
+
+    const auto num{ (*n)->As<Number>().EnsureI64() };
+    ASSERT_TRUE(num);
+    EXPECT_EQ(*num, 7);
+}
+
+#pragma endregion
+
+
+#pragma region Qualifier aliases Mut/Ref
+
+struct JsonMutRefAliasTest : testing::Test {
+    // {"a": "1", "b": "2"}
+    Json root{ ParseOk(R"({"a":"1","b":"2"})") };
+};
+
+TEST_F(JsonMutRefAliasTest, GetMut_AliasResolvesToTheSameElement) {
+    const auto viaAlias{ root.GetMut("a") };
+    const auto direct{ root.Get("a") };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_EQ(&(**viaAlias), &(**direct));
+    EXPECT_FALSE(std::is_const_v<std::remove_reference_t<decltype(**viaAlias)>>);
+}
+
+TEST_F(JsonMutRefAliasTest, GetRef_OnConstJson_AliasResolvesToTheSameElement) {
+    const Json& croot{ root };
+    const auto viaAlias{ croot.GetRef("b") };
+    const auto direct{ croot.Get("b") };
+    ASSERT_TRUE(viaAlias);
+    ASSERT_TRUE(direct);
+    EXPECT_EQ(&(**viaAlias), &(**direct));
+}
+
+TEST_F(JsonMutRefAliasTest, GetMutOrError_And_GetRefOrError_MatchTheirOverloads) {
+    const Json& croot{ root };
+    const auto mut{ root.GetMutOrError("a") };
+    const auto ref{ croot.GetRefOrError("b") };
+    ASSERT_TRUE(mut);
+    ASSERT_TRUE(ref);
+    EXPECT_EQ(&(**mut), &(**root.GetOrError("a")));
+    EXPECT_EQ(&(**ref), &(**croot.GetOrError("b")));
+}
+
+TEST_F(JsonMutRefAliasTest, FindMut_FindRef_AndOrError_MatchTheirOverloads) {
+    const std::array keys{ KeyView{ "a" } };
+    const Json& croot{ root };
+    const auto mut{ root.FindMut(keys) };
+    const auto ref{ croot.FindRef(keys) };
+    ASSERT_TRUE(mut);
+    ASSERT_TRUE(ref);
+    EXPECT_EQ(&(**mut), &(**root.Find(keys)));
+    EXPECT_EQ(&(**ref), &(**croot.Find(keys)));
+
+    const auto mutE{ root.FindMutOrError(keys) };
+    const auto refE{ croot.FindRefOrError(keys) };
+    ASSERT_TRUE(mutE);
+    ASSERT_TRUE(refE);
+    EXPECT_EQ(&(**mutE), &(**root.FindOrError(keys)));
+    EXPECT_EQ(&(**refE), &(**croot.FindOrError(keys)));
+}
+
+TEST_F(JsonMutRefAliasTest, SearchByMut_SearchByRef_AndOrError_MatchTheirOverloads) {
+    auto pred{ [](const Json& j) { return j.IsOf<String>(); } };
+    const Json& croot{ root };
+    const auto mut{ root.SearchByMut(pred) };
+    const auto ref{ croot.SearchByRef(pred) };
+    ASSERT_TRUE(mut);
+    ASSERT_TRUE(ref);
+    EXPECT_EQ(&(**mut), &(**root.Search(pred)));
+    EXPECT_EQ(&(**ref), &(**croot.Search(pred)));
+
+    const auto mutE{ root.SearchByMutOrError(pred) };
+    const auto refE{ croot.SearchByRefOrError(pred) };
+    ASSERT_TRUE(mutE);
+    ASSERT_TRUE(refE);
+    EXPECT_EQ(&(**mutE), &(**root.SearchOrError(pred)));
+    EXPECT_EQ(&(**refE), &(**croot.SearchOrError(pred)));
+}
+
+TEST_F(JsonMutRefAliasTest, JsonObject_GetMut_GetRef_MatchTheirOverloads) {
+    JsonObject obj{{ { "a", Json{ "1" } }, { "b", Json{ "2" } } }};
+    const JsonObject& cobj{ obj };
+    const auto mut{ obj.GetMut("a") };
+    const auto ref{ cobj.GetRef("b") };
+    ASSERT_TRUE(mut);
+    ASSERT_TRUE(ref);
+    EXPECT_EQ(&(**mut), &(**obj.Get("a")));
+    EXPECT_EQ(&(**ref), &(**cobj.Get("b")));
+}
+
+#pragma endregion
+
+
+#pragma region HOF methods
+
+TEST(JsonHofTest, H_Get_DispatchesQualifierFromTheChain) {
+    const auto h{ Json::H_Get("a") };
+
+    Json lvalue{ ParseOk(R"({"a":"1"})") };
+    const auto asLvalue{ h(lvalue) };
+    ASSERT_TRUE(asLvalue);
+    EXPECT_EQ(&(**asLvalue), &(**lvalue.Get("a")));
+
+    Json rvalue{ ParseOk(R"({"a":"1"})") };
+    const auto asRvalue{ h(std::move(rvalue)) };
+    ASSERT_TRUE(asRvalue);
+    EXPECT_EQ(asRvalue->As<String>().AsCopy().view(), "1");
+
+    const Json cvalue{ ParseOk(R"({"a":"1"})") };
+    const auto asConst{ h(cvalue) };
+    ASSERT_TRUE(asConst);
+    EXPECT_EQ(&(**asConst), &(**cvalue.Get("a")));
+}
+
+TEST(JsonHofTest, H_GetOrError_DropsIntoAnExpectedChain) {
+    std::expected<Json, Thoth::ThothError> step{ ParseOk(R"({"a":"1"})") };
+    const auto result{ std::move(step).and_then(Json::H_GetOrError("a")) };
+    ASSERT_TRUE(result);
+    EXPECT_EQ(result->As<String>().AsCopy().view(), "1");
+
+    std::expected<Json, Thoth::ThothError> bad{ ParseOk(R"({"a":"1"})") };
+    const auto miss{ std::move(bad).and_then(Json::H_GetOrError("ghost")) };
+    EXPECT_FALSE(miss);
+}
+
+TEST(JsonHofTest, H_Find_DispatchesQualifierFromTheChain) {
+    const std::array<KeyView, 2> keys{ "a", "b" };
+    const auto h{ Json::H_Find(keys) };
+
+    Json lvalue{ ParseOk(R"({"a":{"b":"deep"}})") };
+    const auto asLvalue{ h(lvalue) };
+    ASSERT_TRUE(asLvalue);
+    EXPECT_EQ(&(**asLvalue), &(**lvalue.Find(keys)));
+
+    Json rvalue{ ParseOk(R"({"a":{"b":"deep"}})") };
+    const auto asRvalue{ h(std::move(rvalue)) };
+    ASSERT_TRUE(asRvalue);
+    EXPECT_EQ(asRvalue->As<String>().AsCopy().view(), "deep");
+}
+
+TEST(JsonHofTest, H_FindOrError_DropsIntoAnExpectedChain) {
+    const std::array<KeyView, 2> keys{ "a", "b" };
+    std::expected<Json, Thoth::ThothError> step{ ParseOk(R"({"a":{"b":"deep"}})") };
+    const auto result{ std::move(step).and_then(Json::H_FindOrError(keys)) };
+    ASSERT_TRUE(result);
+    EXPECT_EQ(result->As<String>().AsCopy().view(), "deep");
+
+    std::expected<Json, Thoth::ThothError> bad{ ParseOk(R"({"a":{"b":"deep"}})") };
+    const auto miss{ std::move(bad).and_then(Json::H_FindOrError(std::array<KeyView, 1>{ "ghost" })) };
+    EXPECT_FALSE(miss);
 }
 
 #pragma endregion

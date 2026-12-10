@@ -30,8 +30,8 @@ namespace Thoth::Http {
     using IntoResponsePayload = std::pair<ResponseHead, TargetBody>;
 
     //! @brief CPO detailed in @ref RequestEntry and @ref ResponseEntry.
-    //! @details You need to implement a constructor passing Source and a conversion to @ref IntoRequestPayload or
-    //! @ref IntoResponsePayload (templates allowed).
+    //! @details You need to implement a constructor passing Source and a conversion to @ref IntoRequestPayload *OR*
+    //! @ref IntoResponsePayload.
     template<BodyConcept TargetBody, class Source>
     struct IntoPayload;
 

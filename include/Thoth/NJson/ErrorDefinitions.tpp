@@ -85,3 +85,22 @@ struct std::formatter<Thoth::NJson::JsonWrongTypeError> {
         return std::format_to(ctx.out(), "Json has the wrong type, expecting '{}' but got '{}'", types[err.idxExpected], types[err.idxGot]);
     }
 };
+
+
+template<>
+struct std::formatter<Thoth::NJson::JsonConvertError> {
+    static constexpr auto parse(auto& ctx) { return ctx.begin(); }
+
+    auto format(const Thoth::NJson::JsonConvertError err, auto& ctx) const {
+        constexpr const char* types[] {
+            "null",
+            "string",
+            "number",
+            "bool",
+            "object",
+            "array"
+        };
+
+        return std::format_to(ctx.out(), "Can't convert the '{}' json value: {}", types[err.idxSource], err.reason);
+    }
+};

@@ -87,15 +87,15 @@ TEST_F(QueryParamsTest, RemoveKey_MissingKey_ReturnsFalse) {
     EXPECT_FALSE(tmp.RemoveKey("ghost"));
 }
 
-TEST_F(QueryParamsTest, SetIfNull_ExistingKey_ReturnsFalseNoChange) {
+TEST_F(QueryParamsTest, SetIfAbsent_ExistingKey_ReturnsFalseNoChange) {
     QueryParams tmp{ params };
-    EXPECT_FALSE(tmp.SetIfNull("page", "99"));
+    EXPECT_FALSE(tmp.SetIfAbsent("page", "99"));
     EXPECT_TRUE(tmp.ValExists("page", "1"));
 }
 
-TEST_F(QueryParamsTest, SetIfNull_NewKey_ReturnsTrueAndSets) {
+TEST_F(QueryParamsTest, SetIfAbsent_NewKey_ReturnsTrueAndSets) {
     QueryParams tmp{ params };
-    EXPECT_TRUE(tmp.SetIfNull("newkey", "newval"));
+    EXPECT_TRUE(tmp.SetIfAbsent("newkey", "newval"));
     EXPECT_TRUE(tmp.ValExists("newkey", "newval"));
 }
 

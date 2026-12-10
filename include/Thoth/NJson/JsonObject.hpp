@@ -67,43 +67,42 @@ namespace Thoth::NJson {
         //! @brief same as @ref Add(JsonPairRef) "Add(JsonPairRef p)".
         void Set(JsonObjKeyRef key, JsonValRef val);
 
+        //! @brief Add a value with the specified key, moving it instead of copying. Replace if already exists.
+        //! @param key The key to be added.
+        //! @param val The value to be added, consumed by the operation.
+        void Set(JsonObjKeyRef key, Json&& val);
+
         //! @brief Removes a key.
         bool Remove(JsonObjKeyRef key);
 
         //! @brief If key not exists, set it to value.
         //! @param p A pair with the key and the value to be added.
         //! @return True if the key not exists, false otherwise.
-        bool SetIfNull(JsonPairRef p);
+        bool SetIfAbsent(JsonPairRef p);
 
 
-        //! @brief same as @ref SetIfNull(JsonPairRef) "SetIfNull(JsonPairRef p)".
-        bool SetIfNull(JsonObjKeyRef key, JsonValRef val);
+        //! @brief same as @ref SetIfAbsent(JsonPairRef) "SetIfAbsent(JsonPairRef p)".
+        bool SetIfAbsent(JsonObjKeyRef key, JsonValRef val);
 
-        //! @brief Get the reference of a key but don't create if it not exists.
-        //! @param key The key.
-        //! @return JsonVal* if the key exists, std::nullopt otherwise.
-        OptRefValWrapper Get(JsonObjKeyRef key);
-        //! @brief Get the reference of a key but don't create if it not exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, std::nullopt otherwise.
-        [[nodiscard]] OptCRefValWrapper Get(JsonObjKeyRef key) const;
-        //! @brief Copy of a value if it exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, std::nullopt otherwise.
-        [[nodiscard]] OptValWrapper GetCopy(JsonObjKeyRef key) const;
-        //! @brief Copy of a value if it exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, std::nullopt otherwise.
-        OptValWrapper GetAndMove(JsonObjKeyRef key) &&;
+        //! @brief same as @ref SetIfAbsent(JsonPairRef) "SetIfAbsent(JsonPairRef p)".
+        bool SetIfAbsent(JsonObjKeyRef key, Json&& val);
 
-        //! @brief Copy of a value or return null if it not exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, NullV otherwise.
-        [[nodiscard]] ValWrapper GetCopyOrNull(JsonObjKeyRef key) const;
-        //! @brief Copy of a value or return null if it not exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, NullV otherwise.
-        ValWrapper GetOrNullAndMove(JsonObjKeyRef key) &&;
+        //! @brief Get the mutable reference of a key but don't create if it don't exists.
+        [[nodiscard]] OptRefValWrapper  Get(JsonObjKeyRef key) &;
+        //! @brief Get the value of a key but don't create if it don't exists.
+        [[nodiscard]] OptValWrapper     Get(JsonObjKeyRef key) &&;
+        //! @brief Get the reference of a key but don't create if it don't exists.
+        [[nodiscard]] OptCRefValWrapper Get(JsonObjKeyRef key) const&;
+
+
+        //! @copydoc Get(JsonObjKeyRef) const&.
+        [[nodiscard]] OptValWrapper     GetCpy(JsonObjKeyRef key) const&;
+        //! @copydoc Get(JsonObjKeyRef) &.
+        [[nodiscard]] OptRefValWrapper  GetMut(JsonObjKeyRef key) &;
+        //! @copydoc Get(JsonObjKeyRef) &&.
+        [[nodiscard]] OptValWrapper     GetMov(JsonObjKeyRef key) &&;
+        //! @copydoc Get(JsonObjKeyRef) const&.
+        [[nodiscard]] OptCRefValWrapper GetRef(JsonObjKeyRef key) const&;
 
 
 

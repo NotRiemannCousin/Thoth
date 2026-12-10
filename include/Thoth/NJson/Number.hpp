@@ -34,13 +34,13 @@ namespace Thoth::NJson {
         //!
         //! Succeeds for @c int64_t (exact), @c uint64_t ≤ @c INT64_MAX, and finite
         //! @c double values that equal their own @c floor() within @c int64_t range.
-        [[nodiscard]] std::optional<int64_t>  AsI64()  const noexcept;
+        [[nodiscard]] std::optional<int64_t>  EnsureI64()  const noexcept;
 
         //! @brief Returns the value as @c uint64_t if losslessly representable.
         //!
         //! Succeeds for @c uint64_t (exact), non-negative @c int64_t, and finite
         //! non-negative @c double values that equal their own @c floor() within @c uint64_t range.
-        [[nodiscard]] std::optional<uint64_t> AsUI64() const noexcept;
+        [[nodiscard]] std::optional<uint64_t> EnsureUI64() const noexcept;
 
         //! @brief Returns the value as @c int64_t if losslessly representable.
         //!

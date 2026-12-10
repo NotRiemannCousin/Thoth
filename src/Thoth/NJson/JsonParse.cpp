@@ -269,10 +269,11 @@ bool details_::ReadString(std::string_view& input, auto& val, const BufferInfo& 
     }
 
     const std::string_view raw{ start, static_cast<size_t>(p - start) };
-    input.remove_prefix(static_cast<size_t>(p - input.data()) + 1);
 
     if ((seen & kSwarHigh) && !Thoth::String::Utf8View::IsValid(std::bit_cast<std::u8string_view>(raw)))
         return false;
+
+    input.remove_prefix(static_cast<size_t>(p - input.data()) + 1);
 
     if (!hasEscape) {
         if constexpr (std::same_as<std::remove_cvref_t<decltype(val)>, std::string>)

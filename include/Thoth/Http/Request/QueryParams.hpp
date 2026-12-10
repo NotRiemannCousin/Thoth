@@ -64,7 +64,7 @@ namespace Thoth::Http{
         //! @param key The key.
         //! @param value The value to be added.
         //! @return True if the key not exists, false otherwise.
-        bool SetIfNull(QueryKeyRef key, QueryValueRef value);
+        bool SetIfAbsent(QueryKeyRef key, QueryValueRef value);
 
 #pragma region Getters
 

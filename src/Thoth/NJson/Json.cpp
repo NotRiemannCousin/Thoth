@@ -252,7 +252,6 @@ constexpr auto resolveKeys{ Hermes::Utils::Overloaded{
         if (!Json::IsOfType<Array>(**curr))
             return false;
 
-        // auto& arr{ Json::AsType<Array>(*curr) };
         auto& arr{ curr.value()->template As<Array>() };
 
         const int finalIndex{
@@ -261,7 +260,7 @@ constexpr auto resolveKeys{ Hermes::Utils::Overloaded{
                 : static_cast<int>(arr.size() + index)
         };
 
-        if (abs(finalIndex) >= arr.size())
+        if (finalIndex < 0 || static_cast<size_t>(finalIndex) >= arr.size())
             return false;
 
 
@@ -291,51 +290,63 @@ constexpr auto resolveKeys{ Hermes::Utils::Overloaded{
 
 #pragma region Get Functions
 
-OptRefValWrapper Json::Get(const KeyView key) {
+OptRefValWrapper  Json::Get(const KeyView key) & {
     OptRefValWrapper curr{ this };
     RESOLVE_KEY_AND_RETURN(curr, std::nullopt);
 }
-OptCRefValWrapper Json::Get(const KeyView key) const {
-    OptCRefValWrapper curr{ this };
-    RESOLVE_KEY_AND_RETURN(curr, std::nullopt);
-}
-OptValWrapper Json::GetCopy(const KeyView key) const {
-    OptCRefValWrapper curr{ this };
-    RESOLVE_KEY_AND_RETURN(**curr, std::nullopt);
-}
-OptValWrapper Json::GetAndMove(const KeyView key) && {
+OptValWrapper     Json::Get(const KeyView key) && {
     OptRefValWrapper curr{ this };
     RESOLVE_KEY_AND_RETURN(std::move(**curr), std::nullopt);
 }
-
-
-ValWrapper Json::GetCopyOrNull(const KeyView key) const {
+OptCRefValWrapper Json::Get(const KeyView key) const& {
     OptCRefValWrapper curr{ this };
-    RESOLVE_KEY_AND_RETURN(**curr, NullJ);
+    RESOLVE_KEY_AND_RETURN(curr, std::nullopt);
 }
-ValWrapper Json::GetAndMoveOrNull(const KeyView key) && {
-    OptRefValWrapper curr{ this };
-    RESOLVE_KEY_AND_RETURN(std::move(**curr), NullJ);
+
+
+OptValWrapper     Json::GetCpy(const KeyView key) const& {
+    OptCRefValWrapper curr{ this };
+    RESOLVE_KEY_AND_RETURN(**curr, std::nullopt);
+}
+OptRefValWrapper  Json::GetMut(const KeyView key) & {
+    return Get(key);
+}
+OptValWrapper     Json::GetMov(const KeyView key) && {
+    return std::move(*this).Get(key);
+}
+OptCRefValWrapper Json::GetRef(const KeyView key) const& {
+    return Get(key);
 }
 
 
 #define KEY_NOT_FOUND ThothUnex{ JsonGetError{ Key{ key } } }
 
-ExpRefValWrapper Json::GetOrError(const KeyView key) {
+ExpRefValWrapper  Json::GetOrError(const KeyView key) & {
     OptRefValWrapper curr{ this };
     RESOLVE_KEY_AND_RETURN(*curr, KEY_NOT_FOUND);
 }
-ExpCRefValWrapper Json::GetOrError(const KeyView key) const {
+ExpValWrapper     Json::GetOrError(const KeyView key) && {
+    OptRefValWrapper curr{ this };
+    RESOLVE_KEY_AND_RETURN(std::move(**curr), KEY_NOT_FOUND);
+}
+ExpCRefValWrapper Json::GetOrError(const KeyView key) const& {
     OptCRefValWrapper curr{ this };
     RESOLVE_KEY_AND_RETURN(*curr, KEY_NOT_FOUND);
 }
-ExpValWrapper Json::GetCopyOrError(const KeyView key) const {
+
+
+ExpValWrapper     Json::GetCpyOrError(const KeyView key) const& {
     OptCRefValWrapper curr{ this };
     RESOLVE_KEY_AND_RETURN(**curr, KEY_NOT_FOUND);
 }
-ExpValWrapper Json::GetAndMoveOrError(const KeyView key) && {
-    OptRefValWrapper curr{ this };
-    RESOLVE_KEY_AND_RETURN(std::move(**curr), KEY_NOT_FOUND);
+ExpRefValWrapper  Json::GetMutOrError(const KeyView key) & {
+    return GetOrError(key);
+}
+ExpValWrapper     Json::GetMovOrError(const KeyView key) && {
+    return std::move(*this).GetOrError(key);
+}
+ExpCRefValWrapper Json::GetRefOrError(const KeyView key) const& {
+    return GetOrError(key);
 }
 
 #undef KEY_NOT_FOUND
@@ -343,37 +354,36 @@ ExpValWrapper Json::GetAndMoveOrError(const KeyView key) && {
 
 #pragma region Find Functions
 
-OptRefValWrapper Json::Find(const KeysView keys) {
+OptRefValWrapper  Json::Find(const KeysView keys) & {
     OptRefValWrapper curr{ this };
     for (const auto& key : keys)
         RESOLVE_KEY_AND_RETURN(curr, std::nullopt);
 }
-OptCRefValWrapper Json::Find(const KeysView keys) const {
-    OptCRefValWrapper curr{ this };
-    for (const auto& key : keys)
-        RESOLVE_KEY_AND_RETURN(curr, std::nullopt);
-}
-OptValWrapper Json::FindCopy(const KeysView keys) const {
-    OptCRefValWrapper curr{ this };
-    for (const auto& key : keys)
-        RESOLVE_KEY_AND_RETURN(**curr, std::nullopt);
-}
-OptValWrapper Json::FindAndMove(const KeysView keys) && {
+OptValWrapper     Json::Find(const KeysView keys) && {
     OptRefValWrapper curr{ this };
     for (const auto& key : keys)
         RESOLVE_KEY_AND_RETURN(std::move(**curr), std::nullopt);
 }
-
-
-ValWrapper Json::FindCopyOrNull(const KeysView keys) const {
+OptCRefValWrapper Json::Find(const KeysView keys) const& {
     OptCRefValWrapper curr{ this };
     for (const auto& key : keys)
-        RESOLVE_KEY_AND_RETURN(**curr, NullJ);
+        RESOLVE_KEY_AND_RETURN(curr, std::nullopt);
 }
-ValWrapper Json::FindAndMoveOrNull(const KeysView keys) && {
-    OptRefValWrapper curr{ this };
+
+
+OptValWrapper     Json::FindCpy(const KeysView keys) const& {
+    OptCRefValWrapper curr{ this };
     for (const auto& key : keys)
-        RESOLVE_KEY_AND_RETURN(std::move(**curr), NullJ);
+        RESOLVE_KEY_AND_RETURN(**curr, std::nullopt);
+}
+OptRefValWrapper  Json::FindMut(const KeysView keys) & {
+    return Find(keys);
+}
+OptValWrapper     Json::FindMov(const KeysView keys) && {
+    return std::move(*this).Find(keys);
+}
+OptCRefValWrapper Json::FindRef(const KeysView keys) const& {
+    return Find(keys);
 }
 
 
@@ -382,35 +392,109 @@ ValWrapper Json::FindAndMoveOrNull(const KeysView keys) && {
     keys | std::views::transform([](const auto& k) { return Key{ k }; }) | std::ranges::to<std::vector>() \
 } }
 
-ExpRefValWrapper Json::FindOrError(const KeysView keys) {
+ExpRefValWrapper  Json::FindOrError(const KeysView keys) & {
     OptRefValWrapper curr{ this };
-    auto sla{ keys | std::ranges::to<std::vector>() };
     for (const auto& key : keys)
         RESOLVE_KEY_AND_RETURN(*curr, KEY_NOT_FOUND);
 }
-
-ExpCRefValWrapper Json::FindOrError(const KeysView keys) const {
+ExpValWrapper     Json::FindOrError(const KeysView keys) && {
+    OptRefValWrapper curr{ this };
+    for (const auto& key : keys)
+        RESOLVE_KEY_AND_RETURN(std::move(**curr), KEY_NOT_FOUND);
+}
+ExpCRefValWrapper Json::FindOrError(const KeysView keys) const& {
     OptCRefValWrapper curr{ this };
     for (const auto& key : keys)
         RESOLVE_KEY_AND_RETURN(*curr, KEY_NOT_FOUND);
 }
 
-ExpValWrapper Json::FindCopyOrError(const KeysView keys) const {
+
+ExpValWrapper     Json::FindCpyOrError(const KeysView keys) const& {
     OptCRefValWrapper curr{ this };
     for (const auto& key : keys)
         RESOLVE_KEY_AND_RETURN(**curr, KEY_NOT_FOUND);
 }
-
-ExpValWrapper Json::FindAndMoveOrError(const KeysView keys) && {
-    OptRefValWrapper curr{ this };
-    for (const auto& key : keys)
-        RESOLVE_KEY_AND_RETURN(std::move(**curr), KEY_NOT_FOUND);
+ExpRefValWrapper  Json::FindMutOrError(const KeysView keys) & {
+    return FindOrError(keys);
+}
+ExpValWrapper     Json::FindMovOrError(const KeysView keys) && {
+    return std::move(*this).FindOrError(keys);
+}
+ExpCRefValWrapper Json::FindRefOrError(const KeysView keys) const& {
+    return FindOrError(keys);
 }
 
 
 #pragma endregion
 
+#pragma region Modify Functions
 
+ExpRefValWrapper Json::SetOrError(const JsonObjKeyRef key, Json val) & {
+    if (auto obj{ EnsureMutOrError<Object>() })
+        (**obj)->Set(key, std::move(val));
+    else return std::unexpected{ std::move(obj).error() };
+    return this;
+}
+
+ExpRefValWrapper Json::AddOrError(Json val) & {
+    if (auto arr{ EnsureMutOrError<Array>() })
+        (*arr)->push_back(std::move(val));
+    else return std::unexpected{ std::move(arr).error() };
+    return this;
+}
+
+namespace {
+    template<class T>
+    Json& PatchImpl(Json& thisObj, T&& patch) {
+        if (&thisObj == &patch)
+            return thisObj;
+
+        if (!patch.template IsOf<Object>())
+            return thisObj = std::forward<T>(patch);
+
+        if (!thisObj.IsOf<Object>())
+            thisObj = JsonObject{};
+
+        const auto& dstObj{ thisObj.AsMut<Object>() };
+
+        for (auto& [key, val] : *patch.template As<Object>()) {
+            if (val.template IsOf<Null>()) {
+                dstObj->Remove(key);
+                continue;
+            }
+
+            if (const OptRefValWrapper curr{ dstObj->Get(key) }) {
+                (*curr)->Patch(std::forward_like<T>(val));
+            } else if (val.template IsOf<Object>()) {
+                Json empty{ JsonObject{} };
+                dstObj->Set(key, std::move(empty.Patch(std::forward_like<T>(val))));
+            } else {
+                dstObj->Set(key, Json{ std::forward_like<T>(val) });
+            }
+        }
+
+        return thisObj;
+    }
+}
+
+Json& Json::Patch(Json&& patch) & {
+    return PatchImpl(*this, std::move(patch));
+}
+
+Json& Json::Patch(const Json& patch) & {
+    return PatchImpl(*this, patch);
+}
+
+Json Json::Patch(Json&& patch) && {
+    return std::move(Patch(std::move(patch)));
+}
+
+Json Json::Patch(const Json& patch) && {
+    return std::move(Patch(patch));
+}
+
+
+#pragma endregion
 
 
 static_assert(std::ranges::input_range<Json>);

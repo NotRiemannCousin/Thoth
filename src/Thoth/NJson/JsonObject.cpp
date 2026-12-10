@@ -85,55 +85,61 @@ void JsonObject::Set(JsonObjKeyRef key, JsonValRef val) {
     m_pairs.insert_or_assign(key, val);
 }
 
+void JsonObject::Set(JsonObjKeyRef key, Json&& val) {
+    m_pairs.insert_or_assign(key, std::move(val));
+}
+
 bool JsonObject::Remove(JsonObjKeyRef key) {
     return m_pairs.erase(key);
 }
 
 
-bool JsonObject::SetIfNull(JsonPairRef p) {
-    return SetIfNull(p.first, p.second);
+bool JsonObject::SetIfAbsent(JsonPairRef p) {
+    return SetIfAbsent(p.first, p.second);
 }
 
-bool JsonObject::SetIfNull(JsonObjKeyRef key, JsonValRef val) {
+bool JsonObject::SetIfAbsent(JsonObjKeyRef key, JsonValRef val) {
     auto [_, tookPlace]{ m_pairs.try_emplace(key, val) };
 
     return tookPlace;
 }
 
+bool JsonObject::SetIfAbsent(JsonObjKeyRef key, Json&& val) {
+    auto [_, tookPlace]{ m_pairs.try_emplace(key, std::move(val)) };
 
-OptRefValWrapper JsonObject::Get(JsonObjKeyRef key) {
+    return tookPlace;
+}
+
+
+OptRefValWrapper  JsonObject::Get(const JsonObjKeyRef key) & {
+    if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
+        return &it->second;
+    return std::nullopt;
+}
+OptValWrapper     JsonObject::Get(const JsonObjKeyRef key) && {
+    if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
+        return std::move(it->second);
+    return std::nullopt;
+}
+OptCRefValWrapper JsonObject::Get(const JsonObjKeyRef key) const& {
     if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
         return &it->second;
     return std::nullopt;
 }
 
-OptCRefValWrapper JsonObject::Get(JsonObjKeyRef key) const {
-    if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
-        return &it->second;
-    return std::nullopt;
-}
-
-OptValWrapper JsonObject::GetCopy(JsonObjKeyRef key) const {
+OptValWrapper     JsonObject::GetCpy(const JsonObjKeyRef key) const& {
     if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
         return it->second;
     return std::nullopt;
 }
-
-ValWrapper JsonObject::GetCopyOrNull(JsonObjKeyRef key) const {
-    return GetCopy(key).value_or(NullJ);
+OptRefValWrapper  JsonObject::GetMut(const JsonObjKeyRef key) & {
+    return Get(key);
 }
-
-
-OptValWrapper JsonObject::GetAndMove(JsonObjKeyRef key) && {
-    if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
-        return std::move(it->second);
-    return std::nullopt;
+OptValWrapper     JsonObject::GetMov(const JsonObjKeyRef key) && {
+    return std::move(*this).Get(key);
 }
-
-ValWrapper JsonObject::GetOrNullAndMove(JsonObjKeyRef key) && {
-    if (const auto it{ m_pairs.find(key) }; it != m_pairs.end())
-        return std::move(it->second);
-    return NullJ;
+OptCRefValWrapper JsonObject::GetRef(const JsonObjKeyRef key) const& {
+    return Get(key);
 }
 
 

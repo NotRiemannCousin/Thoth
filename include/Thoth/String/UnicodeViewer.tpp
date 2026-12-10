@@ -60,7 +60,7 @@ namespace Thoth::String {
             || (m_currValue >= 0xFDD0 && m_currValue <= 0xFDEF)  // reserved noncharacters
             || (m_currValue & 0xFFFF) == 0xFFFE
             || (m_currValue & 0xFFFF) == 0xFFFF)
-            error_with_count: m_accInvalid = count;
+            error_with_count: m_hadInvalid = true, m_accInvalid = count;
     }
 
     template<UnicodeCharConcept CharT>
@@ -135,7 +135,7 @@ namespace Thoth::String {
             || (m_currValue >= 0xFDD0 && m_currValue <= 0xFDEF)  // reserved noncharacters
             || (m_currValue & 0xFFFF) == 0xFFFE
             || (m_currValue & 0xFFFF) == 0xFFFF)
-            error_with_count: m_accInvalid = count;
+            error_with_count: m_hadInvalid = true, m_accInvalid = count;
 
         return *this;
     }
@@ -150,8 +150,8 @@ namespace Thoth::String {
 
     template<UnicodeCharConcept CharT>
     constexpr bool UnicodeViewer<CharT>::IsValid(StringViewType str) {
-        for (const auto& rune : UnicodeViewer{ str })
-            if (rune == UnknownChar)
+        for (Iterator it{ str.begin(), str.end() }; it != std::default_sentinel; ++it)
+            if (it.HadInvalid())
                 return false;
         return true;
     }
