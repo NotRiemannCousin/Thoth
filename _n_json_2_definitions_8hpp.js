@@ -1,5 +1,6 @@
 var _n_json_2_definitions_8hpp =
 [
+    [ "Thoth::NJson::JsonVariantConcept", "concept_thoth_1_1_n_json_1_1_json_variant_concept.html", null ],
     [ "Thoth::NJson::Array", "namespace_thoth_1_1_n_json.html#aeb59b7b82b690b536fbffa02762111bc", null ],
     [ "Thoth::NJson::Bool", "namespace_thoth_1_1_n_json.html#a6c8928fb6fad08b675a0986f1963e3be", null ],
     [ "Thoth::NJson::CRefValWrapper", "namespace_thoth_1_1_n_json.html#aeef9b8b707b08438a70ed85b014a9679", null ],

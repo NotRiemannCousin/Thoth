@@ -185,8 +185,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad4f86682263d59a4127b748a7bd14e3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a value with the specified key.  <br /></td></tr>
 <tr class="memitem:a1daf8f0654d25feceaf2e0b87031f0d0" id="r_a1daf8f0654d25feceaf2e0b87031f0d0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1daf8f0654d25feceaf2e0b87031f0d0">RemoveKey</a> (<a class="el" href="#ae9e5d1fafaa9eeeafb0d8bde3b7eb29e">QueryKeyRef</a> key)</td></tr>
 <tr class="memdesc:a1daf8f0654d25feceaf2e0b87031f0d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a key and all values associated.  <br /></td></tr>
-<tr class="memitem:af695f15213008b4a1a5f59e7e4d9b72b" id="r_af695f15213008b4a1a5f59e7e4d9b72b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af695f15213008b4a1a5f59e7e4d9b72b">SetIfNull</a> (<a class="el" href="#ae9e5d1fafaa9eeeafb0d8bde3b7eb29e">QueryKeyRef</a> key, <a class="el" href="#a1e6e106cc156b28586c3f22877105e15">QueryValueRef</a> value)</td></tr>
-<tr class="memdesc:af695f15213008b4a1a5f59e7e4d9b72b"><td class="mdescLeft">&#160;</td><td class="mdescRight">If key not exists, set it to value.  <br /></td></tr>
+<tr class="memitem:adcf3941233e020993afc6a76f765284c" id="r_adcf3941233e020993afc6a76f765284c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adcf3941233e020993afc6a76f765284c">SetIfAbsent</a> (<a class="el" href="#ae9e5d1fafaa9eeeafb0d8bde3b7eb29e">QueryKeyRef</a> key, <a class="el" href="#a1e6e106cc156b28586c3f22877105e15">QueryValueRef</a> value)</td></tr>
+<tr class="memdesc:adcf3941233e020993afc6a76f765284c"><td class="mdescLeft">&#160;</td><td class="mdescRight">If key not exists, set it to value.  <br /></td></tr>
 <tr class="memitem:af99eb86020224614c691058d87ff8cd1" id="r_af99eb86020224614c691058d87ff8cd1"><td class="memItemLeft">std::optional&lt; <a class="el" href="#a84daad9b3d157918711c0d70003c473f">QueryValues</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af99eb86020224614c691058d87ff8cd1">Get</a> (<a class="el" href="#ae9e5d1fafaa9eeeafb0d8bde3b7eb29e">QueryKeyRef</a> key)</td></tr>
 <tr class="memdesc:af99eb86020224614c691058d87ff8cd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every value of a key.  <br /></td></tr>
 <tr class="memitem:a932b352f8e3ea729f6de80aa6dbf668d" id="r_a932b352f8e3ea729f6de80aa6dbf668d"><td class="memItemLeft">std::optional&lt; const <a class="el" href="#a84daad9b3d157918711c0d70003c473f">QueryValues</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a932b352f8e3ea729f6de80aa6dbf668d">Get</a> (<a class="el" href="#ae9e5d1fafaa9eeeafb0d8bde3b7eb29e">QueryKeyRef</a> key) const</td></tr>
@@ -1012,14 +1012,14 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="af695f15213008b4a1a5f59e7e4d9b72b" name="af695f15213008b4a1a5f59e7e4d9b72b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af695f15213008b4a1a5f59e7e4d9b72b">&#9670;&#160;</a></span>SetIfNull()</h2>
+<a id="adcf3941233e020993afc6a76f765284c" name="adcf3941233e020993afc6a76f765284c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcf3941233e020993afc6a76f765284c">&#9670;&#160;</a></span>SetIfAbsent()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool Thoth::Http::QueryParams::SetIfNull </td>
+          <td class="memname">bool Thoth::Http::QueryParams::SetIfAbsent </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#ae9e5d1fafaa9eeeafb0d8bde3b7eb29e">QueryKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>

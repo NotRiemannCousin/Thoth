@@ -2,7 +2,7 @@ var searchData=
 [
   ['taskfor_0',['TaskFor',['../namespace_thoth_1_1_http.html#af7d32f959421d3c394f28a2b8a90d2d7',1,'Thoth::Http']]],
   ['te_1',['Te',['../namespace_thoth_1_1_http_1_1_n_headers.html#a2f2dde4af2a211fe9f3f3a530d10cbf5',1,'Thoth::Http::NHeaders']]],
-  ['thotherrorbase_2',['ThothErrorBase',['../namespace_thoth.html#a0b89af893d2f3ee1ccf698709b3f7f71',1,'Thoth']]],
+  ['thotherrorbase_2',['ThothErrorBase',['../namespace_thoth.html#aed22795121c3022ead43ae859897c6e1',1,'Thoth']]],
   ['thothresult_3',['ThothResult',['../namespace_thoth.html#a4c132a13d16342b33acb2e52b38ebc8d',1,'Thoth']]],
   ['thothresultoper_4',['ThothResultOper',['../namespace_thoth.html#ac7b6f36412f832a8ac0a8fad687ae7df',1,'Thoth']]],
   ['thothunex_5',['ThothUnex',['../namespace_thoth.html#ad884980932a442517ed1f3d0ccbc941f',1,'Thoth']]],

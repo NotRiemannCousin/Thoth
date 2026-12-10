@@ -250,7 +250,7 @@ Error model</h2>
 <div class="fragment"><div class="line"><span class="keywordflow">try</span> { <span class="keyword">co_return</span> <span class="keyword">co_await</span> details_::Http1::ReadResponse(ctx, factory); }</div>
 <div class="line"><span class="keywordflow">catch</span> (<span class="keyword">const</span> Hermes::TransferError&amp; e) { <span class="keywordflow">return</span> std::unexpected{ <a class="code hl_struct" href="struct_thoth_1_1_thoth_error.html">ThothError</a>{ e.error } }; }</div>
 <div class="line"><span class="keywordflow">catch</span> (<span class="keyword">const</span> ThothError&amp; e)            { <span class="keywordflow">return</span> std::unexpected{ e }; }</div>
-<div class="ttc" id="astruct_thoth_1_1_thoth_error_html"><div class="ttname"><a href="struct_thoth_1_1_thoth_error.html">Thoth::ThothError</a></div><div class="ttdef"><b>Definition</b> ThothError.hpp:29</div></div>
+<div class="ttc" id="astruct_thoth_1_1_thoth_error_html"><div class="ttname"><a href="struct_thoth_1_1_thoth_error.html">Thoth::ThothError</a></div><div class="ttdef"><b>Definition</b> ThothError.hpp:30</div></div>
 </div><!-- fragment --><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Failure  </th><th class="markdownTableHeadNone">Thrown as  </th></tr>

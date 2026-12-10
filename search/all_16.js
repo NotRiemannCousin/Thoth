@@ -24,7 +24,7 @@ var searchData=
   ['url_2ehpp_21',['Url.hpp',['../__base_2_payload_2__base_2_url_8hpp.html',1,'(Global Namespace)'],['../_url_2_url_8hpp.html',1,'(Global Namespace)']]],
   ['urlbuilder_22',['UrlBuilder',['../struct_thoth_1_1_http_1_1_url.html#a5685b39bea8e81ec7c915f7b4f155b2d',1,'Thoth::Http::Url']]],
   ['urlparseerrorenum_23',['UrlParseErrorEnum',['../namespace_thoth_1_1_http.html#a2bf11744ec8f13e9d75fe88e28f7326c',1,'Thoth::Http']]],
-  ['usage_24',['Usage',['../md_docs_2doxygen_2docs_2extensions.html#autotoc_md38',1,'Usage'],['../md_docs_2doxygen_2docs_2extensions.html#autotoc_md40',1,'Usage']]],
+  ['usage_24',['Usage',['../md_docs_2doxygen_2docs_2extensions.html#autotoc_md22',1,'Usage'],['../md_docs_2doxygen_2docs_2extensions.html#autotoc_md24',1,'Usage']]],
   ['use_25',['Use',['../namespace_thoth_1_1_http.html#a7550281b3370448a0074975050e2d617',1,'Thoth::Http']]],
   ['useproxydeprecated_26',['UseProxyDeprecated',['../namespace_thoth_1_1_http.html#abe0a39d144f57bf42563f8b605077e80af5405ebf52b9b3ac8f24acc2edda2bc9',1,'Thoth::Http']]],
   ['userinfo_27',['userinfo',['../struct_thoth_1_1_http_1_1_authority.html#aa33e6522ec0c5312b87918c2c1c5df77',1,'Thoth::Http::Authority::userinfo'],['../struct_thoth_1_1_http_1_1_authority_view.html#a0a0d4dcdbfc772a9ab6c0feb36ba7ed3',1,'Thoth::Http::AuthorityView::userinfo']]],

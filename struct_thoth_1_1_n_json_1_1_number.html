@@ -168,10 +168,10 @@ Inheritance diagram for Thoth::NJson::Number:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a1e5ea807d8ce03497af8fd1f89f8662f" id="r_a1e5ea807d8ce03497af8fd1f89f8662f"><td class="memItemLeft">std::optional&lt; int64_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1e5ea807d8ce03497af8fd1f89f8662f">AsI64</a> () const noexcept</td></tr>
-<tr class="memdesc:a1e5ea807d8ce03497af8fd1f89f8662f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value as <code>int64_t</code> if losslessly representable.  <br /></td></tr>
-<tr class="memitem:a244b1896270670069469b73749e439d3" id="r_a244b1896270670069469b73749e439d3"><td class="memItemLeft">std::optional&lt; uint64_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a244b1896270670069469b73749e439d3">AsUI64</a> () const noexcept</td></tr>
-<tr class="memdesc:a244b1896270670069469b73749e439d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value as <code>uint64_t</code> if losslessly representable.  <br /></td></tr>
+<tr class="memitem:ab043b315e8958d999c11425ee8165dad" id="r_ab043b315e8958d999c11425ee8165dad"><td class="memItemLeft">std::optional&lt; int64_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab043b315e8958d999c11425ee8165dad">EnsureI64</a> () const noexcept</td></tr>
+<tr class="memdesc:ab043b315e8958d999c11425ee8165dad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value as <code>int64_t</code> if losslessly representable.  <br /></td></tr>
+<tr class="memitem:aff033301b3c0ba7884f0ee7c6a84b6d5" id="r_aff033301b3c0ba7884f0ee7c6a84b6d5"><td class="memItemLeft">std::optional&lt; uint64_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aff033301b3c0ba7884f0ee7c6a84b6d5">EnsureUI64</a> () const noexcept</td></tr>
+<tr class="memdesc:aff033301b3c0ba7884f0ee7c6a84b6d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value as <code>uint64_t</code> if losslessly representable.  <br /></td></tr>
 <tr class="memitem:aa89a18bb055ac561bf7ef55b85f1f10b" id="r_aa89a18bb055ac561bf7ef55b85f1f10b"><td class="memItemLeft">std::expected&lt; int64_t, <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa89a18bb055ac561bf7ef55b85f1f10b">ExpectI64</a> () const noexcept</td></tr>
 <tr class="memdesc:aa89a18bb055ac561bf7ef55b85f1f10b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the value as <code>int64_t</code> if losslessly representable.  <br /></td></tr>
 <tr class="memitem:a20f08c785a721777b68689f06ad02cd7" id="r_a20f08c785a721777b68689f06ad02cd7"><td class="memItemLeft">std::expected&lt; uint64_t, <a class="el" href="struct_thoth_1_1_thoth_error.html">ThothError</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a20f08c785a721777b68689f06ad02cd7">ExpectUI64</a> () const noexcept</td></tr>
@@ -229,8 +229,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a1e5ea807d8ce03497af8fd1f89f8662f" name="a1e5ea807d8ce03497af8fd1f89f8662f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e5ea807d8ce03497af8fd1f89f8662f">&#9670;&#160;</a></span>AsI64()</h2>
+<a id="ab043b315e8958d999c11425ee8165dad" name="ab043b315e8958d999c11425ee8165dad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab043b315e8958d999c11425ee8165dad">&#9670;&#160;</a></span>EnsureI64()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -239,7 +239,7 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::optional&lt; int64_t &gt; Thoth::NJson::Number::AsI64 </td>
+          <td class="memname">std::optional&lt; int64_t &gt; Thoth::NJson::Number::EnsureI64 </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -257,8 +257,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a244b1896270670069469b73749e439d3" name="a244b1896270670069469b73749e439d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a244b1896270670069469b73749e439d3">&#9670;&#160;</a></span>AsUI64()</h2>
+<a id="aff033301b3c0ba7884f0ee7c6a84b6d5" name="aff033301b3c0ba7884f0ee7c6a84b6d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff033301b3c0ba7884f0ee7c6a84b6d5">&#9670;&#160;</a></span>EnsureUI64()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -267,7 +267,7 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::optional&lt; uint64_t &gt; Thoth::NJson::Number::AsUI64 </td>
+          <td class="memname">std::optional&lt; uint64_t &gt; Thoth::NJson::Number::EnsureUI64 </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>

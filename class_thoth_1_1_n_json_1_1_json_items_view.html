@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_thoth_1_
 </div><!--header-->
 <div class="contents">
 
-<p>A <code>std::ranges</code> view yielding <span class="tt">(<a class="el" href="struct_thoth_1_1_n_json_1_1_key_view.html" title="A non-owning variant representing a JSON object key (string_view) or an array index (int).">KeyView</a>, <a class="el" href="struct_thoth_1_1_n_json_1_1_json.html">Json</a>&amp;)</span> pairs over the children of a <a class="el" href="struct_thoth_1_1_n_json_1_1_json.html" title="Json">Json</a>.  
+<p>A <code>std::ranges</code> view yielding <span class="tt">(<a class="el" href="struct_thoth_1_1_n_json_1_1_key_view.html" title="A non-owning variant representing a JSON object key (string_view) or an array index (int).">KeyView</a>, <a class="el" href="struct_thoth_1_1_n_json_1_1_json.html">Json</a>&amp;)</span> pairs over the children of a <a class="el" href="namespace_thoth_1_1_n_json.html#Json" title="Variants.">Variants.</a>.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="_n_json_2_range_8hpp_source.html">Range.hpp</a>&gt;</code></p>
@@ -199,7 +199,7 @@ Friends</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;bool IsConst&gt;<br />
-class Thoth::NJson::JsonItemsView&lt; IsConst &gt;</div><p>A <code>std::ranges</code> view yielding <span class="tt">(<a class="el" href="struct_thoth_1_1_n_json_1_1_key_view.html" title="A non-owning variant representing a JSON object key (string_view) or an array index (int).">KeyView</a>, <a class="el" href="struct_thoth_1_1_n_json_1_1_json.html">Json</a>&amp;)</span> pairs over the children of a <a class="el" href="struct_thoth_1_1_n_json_1_1_json.html" title="Json">Json</a>. </p>
+class Thoth::NJson::JsonItemsView&lt; IsConst &gt;</div><p>A <code>std::ranges</code> view yielding <span class="tt">(<a class="el" href="struct_thoth_1_1_n_json_1_1_key_view.html" title="A non-owning variant representing a JSON object key (string_view) or an array index (int).">KeyView</a>, <a class="el" href="struct_thoth_1_1_n_json_1_1_json.html">Json</a>&amp;)</span> pairs over the children of a <a class="el" href="namespace_thoth_1_1_n_json.html#Json" title="Variants.">Variants.</a>. </p>
 <p>Pairs each child with its array index or object key. Scalars and null yield an empty view. It models <code>std::ranges::view_interface</code>. <a class="el" href="namespace_thoth_1_1_string.html">String</a> keys are <code>string_view</code> objects tied to the parent's lifetime.</p>
 <dl class="section note"><dt>Note</dt><dd>This view holds a non-owning reference to its parent. The parent must outlive the view. </dd></dl>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>

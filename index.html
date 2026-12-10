@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__r_e_a_d_m_e"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 A functional, expressive, C++26 webdev library</h1>
 <p><img src="Thoth-logo.webp" alt="" title="Thoth, the Egyptian god of writing and wisdom" class="inline"/></p>
 <p><a class="el" href="namespace_thoth.html">Thoth</a> is a modern C++26 lib and webdev library for building both web servers and clients. Powered by the <a href="https://github.com/NotRiemannCousin/Hermes">Hermes</a> library, <a class="el" href="namespace_thoth.html">Thoth</a> is designed to harness the latest C++ features for creating robust, high-performance web applications. Inspired by the egyptian god of knowledge, magic and the moon, <a class="el" href="namespace_thoth.html">Thoth</a> embraces a philosophy of strong type safety and compile-time checks without sacrificing usability or elegance.</p>
@@ -164,9 +164,9 @@ A functional, expressive, C++26 webdev library</h1>
 <blockquote class="doxtable">
 <p>CMake says C++23 but is because MSVC is lazy, the target is C++26. </p>
 </blockquote>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Installation</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Manual (CMake)</h2>
 <div class="fragment"><div class="line">include(CPM.cmake)</div>
 <div class="line"> </div>
@@ -177,17 +177,17 @@ Manual (CMake)</h2>
 <div class="line">)</div>
 <div class="line"> </div>
 <div class="line">target_link_libraries(your_target PRIVATE Thoth)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 pixi</h2>
 <blockquote class="doxtable">
 <p><em>Coming soon.</em> </p>
 </blockquote>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 vcpkg</h2>
 <blockquote class="doxtable">
 <p><em>Maybe, someday, who knows.</em> </p>
 </blockquote>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Server</h1>
 <p>A <a class="el" href="namespace_thoth.html">Thoth</a> server is a <span class="tt">Server&lt;Router, Hermes::AsyncListenerSocket&gt;</span>. The class itself manages the connection lifetime, the accepted hosts, the communication limits. The socket gives you things like execution context + endpoint management, while the Router gives you the route registration, middlewares, fallbacks, etc.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;print&gt;</span></div>
@@ -252,7 +252,7 @@ Server</h1>
 <div class="ttc" id="astruct_thoth_1_1_http_1_1_server_html_a2c595b743c2bb709df57b5a989ebb555"><div class="ttname"><a href="struct_thoth_1_1_http_1_1_server.html#a2c595b743c2bb709df57b5a989ebb555">Thoth::Http::Server::hosts</a></div><div class="ttdeci">HostPolicy hosts</div><div class="ttdef"><b>Definition</b> Server.hpp:68</div></div>
 <div class="ttc" id="astruct_thoth_1_1_http_1_1_server_html_a3a581e169066a13a6202b9aef3d273a9"><div class="ttname"><a href="struct_thoth_1_1_http_1_1_server.html#a3a581e169066a13a6202b9aef3d273a9">Thoth::Http::Server::Stop</a></div><div class="ttdeci">void Stop(bool graceful=true, std::chrono::milliseconds deadline=std::chrono::seconds{ 30 }) const</div><div class="ttdoc">Request a graceful stop (idempotent). Does not block.</div></div>
 <div class="ttc" id="astruct_thoth_1_1_http_1_1_server_html_a78ee64b87864d268fd55df8d1fc8cf44"><div class="ttname"><a href="struct_thoth_1_1_http_1_1_server.html#a78ee64b87864d268fd55df8d1fc8cf44">Thoth::Http::Server::Run</a></div><div class="ttdeci">auto Run() const -&gt; stdexec::sender auto</div><div class="ttdoc">Start the accept loop. Returns a sender that completes when the server stops, it doesn&#39;t block.</div></div>
-<div class="ttc" id="astruct_thoth_1_1_n_json_1_1_json_html"><div class="ttname"><a href="struct_thoth_1_1_n_json_1_1_json.html">Thoth::NJson::Json</a></div><div class="ttdef"><b>Definition</b> Json.hpp:19</div></div>
+<div class="ttc" id="astruct_thoth_1_1_n_json_1_1_json_html"><div class="ttname"><a href="struct_thoth_1_1_n_json_1_1_json.html">Thoth::NJson::Json</a></div><div class="ttdef"><b>Definition</b> Json.hpp:20</div></div>
 </div><!-- fragment --><p>With <span class="tt">BasicRouter</span>, routes can carry middlewares through <span class="tt">Use(...)</span>. A middleware call must return <span class="tt">std::optional&lt;T&gt;</span> or <span class="tt">std::expected&lt;T, IntoResponsePayload&gt;</span>. If a route declares a parameter <span class="tt">T</span> it will see the middleware as required and will fail the request if it fails (<span class="tt">std::expected</span> with the given response from the payload, <span class="tt">std::optional</span> with <span class="tt">400 BAD REQUEST</span>). If it declares <span class="tt">std::optional&lt;T&gt;</span> the middleware can fail because it will be passed as <span class="tt">std::nullopt</span>, The server is also exception safe, handlers can throw a <span class="tt">StatusCodeEnum</span> to answer it directly.</p>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>Session { std::string user; };</div>
 <div class="line"> </div>
@@ -264,7 +264,7 @@ Server</h1>
 <div class="line">        <span class="keywordflow">return</span> std::format(<span class="stringliteral">&quot;user:{}&quot;</span>, who.user);</div>
 <div class="line">    });</div>
 <div class="ttc" id="anamespace_thoth_1_1_http_html_a7550281b3370448a0074975050e2d617"><div class="ttname"><a href="namespace_thoth_1_1_http.html#a7550281b3370448a0074975050e2d617">Thoth::Http::Use</a></div><div class="ttdeci">auto Use(Mws &amp;&amp;... mws)</div><div class="ttdef"><b>Definition</b> BasicRouter.hpp:49</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 Client</h1>
 <p>The client has a very straightforward functional API:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;print&gt;</span></div>
@@ -285,7 +285,7 @@ Client</h1>
 <div class="line">            .and_then(&amp;NHttp::Response&lt;&gt;::AsJson&lt;&gt;)</div>
 <div class="line"> </div>
 <div class="line">            <span class="comment">// selecting &quot;members&quot; in the first object</span></div>
-<div class="line">            .and_then(std::bind_back(&amp;Json::GetAndMoveOrError, <span class="stringliteral">&quot;members&quot;</span>))</div>
+<div class="line">            .and_then(Json::H_GetMovOrError(<span class="stringliteral">&quot;members&quot;</span>))</div>
 <div class="line"> </div>
 <div class="line">            <span class="comment">// making sure that it&#39;s an array</span></div>
 <div class="line">            .and_then(&amp;Json::EnsureMovOrError&lt;NJson::Array&gt;);</div>
@@ -310,7 +310,7 @@ Client</h1>
 <div class="line">        <span class="keyword">auto</span> response{ <span class="keyword">co_await</span> NHttp::Client::AsyncSend(std::move(request), { .ioLoop = &amp;loop }) };</div>
 <div class="line">        Json json{ <span class="keyword">co_await</span> <a class="code hl_function" href="namespace_thoth_1_1_utils.html#a7662c883c3d27291dc4a7ef8b6127f8d">Await</a>(response.AsJson()) };</div>
 <div class="line"> </div>
-<div class="line">        <span class="keyword">auto</span> members{ <span class="keyword">co_await</span> <a class="code hl_function" href="namespace_thoth_1_1_utils.html#a7662c883c3d27291dc4a7ef8b6127f8d">Await</a>(std::move(json).GetAndMoveOrError(<span class="stringliteral">&quot;members&quot;</span>)) };</div>
+<div class="line">        <span class="keyword">auto</span> members{ <span class="keyword">co_await</span> <a class="code hl_function" href="namespace_thoth_1_1_utils.html#a7662c883c3d27291dc4a7ef8b6127f8d">Await</a>(std::move(json).GetMovOrError(<span class="stringliteral">&quot;members&quot;</span>)) };</div>
 <div class="line"> </div>
 <div class="line">        <span class="keyword">co_return</span> <span class="keyword">co_await</span> <a class="code hl_function" href="namespace_thoth_1_1_utils.html#a7662c883c3d27291dc4a7ef8b6127f8d">Await</a>(std::move(members).EnsureMovOrError&lt;NJson::Array&gt;());</div>
 <div class="line">    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> <a class="code hl_struct" href="struct_thoth_1_1_thoth_error.html">Thoth::ThothError</a>&amp; err) {</div>
@@ -357,16 +357,16 @@ Client</h1>
 <div class="ttc" id="anamespace_thoth_1_1_http_html"><div class="ttname"><a href="namespace_thoth_1_1_http.html">Thoth::Http</a></div><div class="ttdef"><b>Definition</b> _base.hpp:8</div></div>
 <div class="ttc" id="anamespace_thoth_1_1_n_json_html"><div class="ttname"><a href="namespace_thoth_1_1_n_json.html">Thoth::NJson</a></div><div class="ttdef"><b>Definition</b> Definitions.hpp:21</div></div>
 <div class="ttc" id="anamespace_thoth_1_1_utils_html_a7662c883c3d27291dc4a7ef8b6127f8d"><div class="ttname"><a href="namespace_thoth_1_1_utils.html#a7662c883c3d27291dc4a7ef8b6127f8d">Thoth::Utils::Await</a></div><div class="ttdeci">auto Await(T &amp;&amp;value)</div><div class="ttdoc">Normalizes &quot;value or awaitable&quot; into something a coroutine can co_await (converges sync and async)....</div></div>
-<div class="ttc" id="astruct_thoth_1_1_thoth_error_html"><div class="ttname"><a href="struct_thoth_1_1_thoth_error.html">Thoth::ThothError</a></div><div class="ttdef"><b>Definition</b> ThothError.hpp:29</div></div>
+<div class="ttc" id="astruct_thoth_1_1_thoth_error_html"><div class="ttname"><a href="struct_thoth_1_1_thoth_error.html">Thoth::ThothError</a></div><div class="ttdef"><b>Definition</b> ThothError.hpp:30</div></div>
 <div class="ttc" id="astruct_thoth_1_1_utils_1_1_sync_task_html"><div class="ttname"><a href="struct_thoth_1_1_utils_1_1_sync_task.html">Thoth::Utils::SyncTask</a></div><div class="ttdoc">A wrapper to sync code in the C++ coroutines pipeline.</div><div class="ttdef"><b>Definition</b> SyncTask.hpp:32</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 Middlewares</h1>
 <p>Client requests can be wrapped with composable middlewares. Each one takes a handler (<span class="tt">Request&lt;Method, Body&gt; -&gt; ExpResponse&lt;Method, Body&gt;</span>, the same shape as <span class="tt">Client::H_Send()</span>) and returns a new handler, so they nest around the base send call:</p>
 <div class="fragment"><div class="line">NHttp::GetRequest::FromUrl(url)</div>
 <div class="line">    .and_then(NHttp::FollowRedirects(NHttp::Retry(3, NHttp::Decompress(NHttp::Client::H_Send()))))</div>
 </div><!-- fragment --><p>Available today: <span class="tt">FollowRedirects</span> (307/308), <span class="tt">FollowSeeOther</span> (303), <span class="tt">Retry</span> (idempotent methods only, exponential backoff with configurable support to <span class="tt">Retry-After</span> header), and <span class="tt">Decompress</span> (gzip/deflate). You can define your ownmiddlewares too.</p>
 <p>Server middlewares needs to be supported by the Router specified. <span class="tt">BasicRouter</span> middlewares were discoused in the Server topic.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
 Examples</h1>
 <p>Ready examples in the <span class="tt">examples/</span> directory:</p>
 <ul>
@@ -375,7 +375,7 @@ Examples</h1>
 <li><span class="tt">Localhost</span>, <span class="tt">BodyToFile1/2</span>, <span class="tt">Request1/2</span> and the JSON ones: client-side usage.</li>
 <li><span class="tt">Comparison</span>: comparison against other libraries (needs <span class="tt">-DTHOTH_BUILD_COMP_EXAMPLE=ON</span>).</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Requirements</h1>
 <ul>
 <li>Windows 10 or newer / Linux</li>

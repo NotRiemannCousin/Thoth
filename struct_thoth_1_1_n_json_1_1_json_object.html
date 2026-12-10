@@ -189,24 +189,30 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a02385f96a549ae010b4912f2d53ae9bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a value with the specified key. Replace if already exists.  <br /></td></tr>
 <tr class="memitem:a45de56ee88aaa0499d5370d8f7669058" id="r_a45de56ee88aaa0499d5370d8f7669058"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a45de56ee88aaa0499d5370d8f7669058">Set</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key, <a class="el" href="#a022d2c69a39cdf0f356e4b1834193017">JsonValRef</a> val)</td></tr>
 <tr class="memdesc:a45de56ee88aaa0499d5370d8f7669058"><td class="mdescLeft">&#160;</td><td class="mdescRight">same as Add(JsonPairRef p).  <br /></td></tr>
+<tr class="memitem:a033a47349f90ba859a15152be266f04b" id="r_a033a47349f90ba859a15152be266f04b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a033a47349f90ba859a15152be266f04b">Set</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key, <a class="el" href="#a0203945ddf877d034636db2c3a268e4d">Json</a> &amp;&amp;val)</td></tr>
+<tr class="memdesc:a033a47349f90ba859a15152be266f04b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a value with the specified key, moving it instead of copying. Replace if already exists.  <br /></td></tr>
 <tr class="memitem:aeadf0af88c8d81fb994bd5ca76410dec" id="r_aeadf0af88c8d81fb994bd5ca76410dec"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aeadf0af88c8d81fb994bd5ca76410dec">Remove</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key)</td></tr>
 <tr class="memdesc:aeadf0af88c8d81fb994bd5ca76410dec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a key.  <br /></td></tr>
-<tr class="memitem:a07046fe5fe480419ea866d6de865bd58" id="r_a07046fe5fe480419ea866d6de865bd58"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a07046fe5fe480419ea866d6de865bd58">SetIfNull</a> (<a class="el" href="#aa3fc2742c9a5bf2f6d319d4e777af1d3">JsonPairRef</a> p)</td></tr>
-<tr class="memdesc:a07046fe5fe480419ea866d6de865bd58"><td class="mdescLeft">&#160;</td><td class="mdescRight">If key not exists, set it to value.  <br /></td></tr>
-<tr class="memitem:a2626de933fbf2f85d4820304c6789d4c" id="r_a2626de933fbf2f85d4820304c6789d4c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2626de933fbf2f85d4820304c6789d4c">SetIfNull</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key, <a class="el" href="#a022d2c69a39cdf0f356e4b1834193017">JsonValRef</a> val)</td></tr>
-<tr class="memdesc:a2626de933fbf2f85d4820304c6789d4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">same as <a class="el" href="#a07046fe5fe480419ea866d6de865bd58" title="SetIfNull(JsonPairRef)">SetIfNull(JsonPairRef p)</a>.  <br /></td></tr>
-<tr class="memitem:a7cdc846ddebd95a379700858f0327e59" id="r_a7cdc846ddebd95a379700858f0327e59"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a31bb38f76dcd25d0b1daae548cc69cc8">OptRefValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7cdc846ddebd95a379700858f0327e59">Get</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key)</td></tr>
-<tr class="memdesc:a7cdc846ddebd95a379700858f0327e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the reference of a key but don't create if it not exists.  <br /></td></tr>
-<tr class="memitem:a7ff0759006360263ccb772021bfabe67" id="r_a7ff0759006360263ccb772021bfabe67"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a46af4abf9de16f61293a99604c452afb">OptCRefValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7ff0759006360263ccb772021bfabe67">Get</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) const</td></tr>
-<tr class="memdesc:a7ff0759006360263ccb772021bfabe67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the reference of a key but don't create if it not exists.  <br /></td></tr>
-<tr class="memitem:a3f9e8ccd1fb57af3e345f9458710312b" id="r_a3f9e8ccd1fb57af3e345f9458710312b"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3f9e8ccd1fb57af3e345f9458710312b">GetCopy</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) const</td></tr>
-<tr class="memdesc:a3f9e8ccd1fb57af3e345f9458710312b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy of a value if it exists.  <br /></td></tr>
-<tr class="memitem:ae9ef9cfa65022bcf74def3034529896d" id="r_ae9ef9cfa65022bcf74def3034529896d"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae9ef9cfa65022bcf74def3034529896d">GetAndMove</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) &amp;&amp;</td></tr>
-<tr class="memdesc:ae9ef9cfa65022bcf74def3034529896d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy of a value if it exists.  <br /></td></tr>
-<tr class="memitem:a295e0d6475e1e8e07efa76a64dd04da3" id="r_a295e0d6475e1e8e07efa76a64dd04da3"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#ac15505580aa03906767a0c723a345ece">ValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a295e0d6475e1e8e07efa76a64dd04da3">GetCopyOrNull</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) const</td></tr>
-<tr class="memdesc:a295e0d6475e1e8e07efa76a64dd04da3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy of a value or return null if it not exists.  <br /></td></tr>
-<tr class="memitem:a72537cd54c5cabbaada0e0cd71a8fdd8" id="r_a72537cd54c5cabbaada0e0cd71a8fdd8"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#ac15505580aa03906767a0c723a345ece">ValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a72537cd54c5cabbaada0e0cd71a8fdd8">GetOrNullAndMove</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) &amp;&amp;</td></tr>
-<tr class="memdesc:a72537cd54c5cabbaada0e0cd71a8fdd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy of a value or return null if it not exists.  <br /></td></tr>
+<tr class="memitem:a29b6b84ed0bf4c9bd1335667572e3d8a" id="r_a29b6b84ed0bf4c9bd1335667572e3d8a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a29b6b84ed0bf4c9bd1335667572e3d8a">SetIfAbsent</a> (<a class="el" href="#aa3fc2742c9a5bf2f6d319d4e777af1d3">JsonPairRef</a> p)</td></tr>
+<tr class="memdesc:a29b6b84ed0bf4c9bd1335667572e3d8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">If key not exists, set it to value.  <br /></td></tr>
+<tr class="memitem:ae10c51dae7294b40a7f682d55615f6ee" id="r_ae10c51dae7294b40a7f682d55615f6ee"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae10c51dae7294b40a7f682d55615f6ee">SetIfAbsent</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key, <a class="el" href="#a022d2c69a39cdf0f356e4b1834193017">JsonValRef</a> val)</td></tr>
+<tr class="memdesc:ae10c51dae7294b40a7f682d55615f6ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">same as <a class="el" href="#a29b6b84ed0bf4c9bd1335667572e3d8a" title="SetIfAbsent(JsonPairRef)">SetIfAbsent(JsonPairRef p)</a>.  <br /></td></tr>
+<tr class="memitem:a311c80acd9dc011bb92b3a6987dcfb57" id="r_a311c80acd9dc011bb92b3a6987dcfb57"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a311c80acd9dc011bb92b3a6987dcfb57">SetIfAbsent</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key, <a class="el" href="#a0203945ddf877d034636db2c3a268e4d">Json</a> &amp;&amp;val)</td></tr>
+<tr class="memdesc:a311c80acd9dc011bb92b3a6987dcfb57"><td class="mdescLeft">&#160;</td><td class="mdescRight">same as <a class="el" href="#a29b6b84ed0bf4c9bd1335667572e3d8a" title="SetIfAbsent(JsonPairRef)">SetIfAbsent(JsonPairRef p)</a>.  <br /></td></tr>
+<tr class="memitem:a893baeb134c11a9f988e882de458c62f" id="r_a893baeb134c11a9f988e882de458c62f"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a31bb38f76dcd25d0b1daae548cc69cc8">OptRefValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a893baeb134c11a9f988e882de458c62f">Get</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) &amp;</td></tr>
+<tr class="memdesc:a893baeb134c11a9f988e882de458c62f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the mutable reference of a key but don't create if it don't exists.  <br /></td></tr>
+<tr class="memitem:ae45b44574d66ec3486c448e0987c9fbd" id="r_ae45b44574d66ec3486c448e0987c9fbd"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae45b44574d66ec3486c448e0987c9fbd">Get</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) &amp;&amp;</td></tr>
+<tr class="memdesc:ae45b44574d66ec3486c448e0987c9fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the value of a key but don't create if it don't exists.  <br /></td></tr>
+<tr class="memitem:a1e6b17add720d1bc9edc37c01d246f77" id="r_a1e6b17add720d1bc9edc37c01d246f77"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a46af4abf9de16f61293a99604c452afb">OptCRefValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1e6b17add720d1bc9edc37c01d246f77">Get</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) const &amp;</td></tr>
+<tr class="memdesc:a1e6b17add720d1bc9edc37c01d246f77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the reference of a key but don't create if it don't exists.  <br /></td></tr>
+<tr class="memitem:a1f1fd0f21ebf606952901e0ce1a9cdaa" id="r_a1f1fd0f21ebf606952901e0ce1a9cdaa"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1f1fd0f21ebf606952901e0ce1a9cdaa">GetCpy</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) const &amp;</td></tr>
+<tr class="memdesc:a1f1fd0f21ebf606952901e0ce1a9cdaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the reference of a key but don't create if it don't exists.   .  <br /></td></tr>
+<tr class="memitem:a23e28c64b6c10c67483db27a073d017c" id="r_a23e28c64b6c10c67483db27a073d017c"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a31bb38f76dcd25d0b1daae548cc69cc8">OptRefValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a23e28c64b6c10c67483db27a073d017c">GetMut</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) &amp;</td></tr>
+<tr class="memdesc:a23e28c64b6c10c67483db27a073d017c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the mutable reference of a key but don't create if it don't exists.   .  <br /></td></tr>
+<tr class="memitem:a784fef074978e8dbd4f35b5a5612100e" id="r_a784fef074978e8dbd4f35b5a5612100e"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a784fef074978e8dbd4f35b5a5612100e">GetMov</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) &amp;&amp;</td></tr>
+<tr class="memdesc:a784fef074978e8dbd4f35b5a5612100e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the value of a key but don't create if it don't exists.   .  <br /></td></tr>
+<tr class="memitem:a89d1be5130429da8cbd23f72fc17fa12" id="r_a89d1be5130429da8cbd23f72fc17fa12"><td class="memItemLeft"><a class="el" href="namespace_thoth_1_1_n_json.html#a46af4abf9de16f61293a99604c452afb">OptCRefValWrapper</a>&#160;</td><td class="memItemRight"><a class="el" href="#a89d1be5130429da8cbd23f72fc17fa12">GetRef</a> (<a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a> key) const &amp;</td></tr>
+<tr class="memdesc:a89d1be5130429da8cbd23f72fc17fa12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the reference of a key but don't create if it don't exists.   .  <br /></td></tr>
 <tr class="memitem:af64ae92c90e45b43b3c854ab8c21c248" id="r_af64ae92c90e45b43b3c854ab8c21c248"><td class="memItemLeft"><a class="el" href="#af98b2755c406bc52bfb503392b3907b6">IterType</a>&#160;</td><td class="memItemRight"><a class="el" href="#af64ae92c90e45b43b3c854ab8c21c248">begin</a> ()</td></tr>
 <tr class="memitem:ae4c55a6951dd9c9e180a379180ef4847" id="r_ae4c55a6951dd9c9e180a379180ef4847"><td class="memItemLeft"><a class="el" href="#af98b2755c406bc52bfb503392b3907b6">IterType</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae4c55a6951dd9c9e180a379180ef4847">end</a> ()</td></tr>
 <tr class="memitem:a6f10eb2c35212443c45e5c0907b06659" id="r_a6f10eb2c35212443c45e5c0907b06659"><td class="memItemLeft"><a class="el" href="#aa950006c25e1a9a6051ed7cbdf28a542">CIterType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6f10eb2c35212443c45e5c0907b06659">begin</a> () const</td></tr>
@@ -694,34 +700,62 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a7cdc846ddebd95a379700858f0327e59" name="a7cdc846ddebd95a379700858f0327e59"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7cdc846ddebd95a379700858f0327e59">&#9670;&#160;</a></span>Get() <span class="overload">[1/2]</span></h2>
+<a id="a893baeb134c11a9f988e882de458c62f" name="a893baeb134c11a9f988e882de458c62f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a893baeb134c11a9f988e882de458c62f">&#9670;&#160;</a></span>Get() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a31bb38f76dcd25d0b1daae548cc69cc8">OptRefValWrapper</a> Thoth::NJson::JsonObject::Get </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td></td>
+          <td> &amp;</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Get the reference of a key but don't create if it not exists. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The key. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>JsonVal* if the key exists, std::nullopt otherwise. </dd></dl>
+<p>Get the mutable reference of a key but don't create if it don't exists. </p>
 
 </div>
 </div>
-<a id="a7ff0759006360263ccb772021bfabe67" name="a7ff0759006360263ccb772021bfabe67"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7ff0759006360263ccb772021bfabe67">&#9670;&#160;</a></span>Get() <span class="overload">[2/2]</span></h2>
+<a id="ae45b44574d66ec3486c448e0987c9fbd" name="ae45b44574d66ec3486c448e0987c9fbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae45b44574d66ec3486c448e0987c9fbd">&#9670;&#160;</a></span>Get() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a> Thoth::NJson::JsonObject::Get </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the value of a key but don't create if it don't exists. </p>
+
+</div>
+</div>
+<a id="a1e6b17add720d1bc9edc37c01d246f77" name="a1e6b17add720d1bc9edc37c01d246f77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e6b17add720d1bc9edc37c01d246f77">&#9670;&#160;</a></span>Get() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -733,7 +767,7 @@ Friends</h2></td></tr>
           <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a46af4abf9de16f61293a99604c452afb">OptCRefValWrapper</a> Thoth::NJson::JsonObject::Get </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td> const</td>
+          <td> const &amp;</td>
         </tr>
       </table>
   </td>
@@ -743,45 +777,12 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Get the reference of a key but don't create if it not exists. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The key. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>const JsonVal* if the key exists, std::nullopt otherwise. </dd></dl>
+<p>Get the reference of a key but don't create if it don't exists. </p>
 
 </div>
 </div>
-<a id="ae9ef9cfa65022bcf74def3034529896d" name="ae9ef9cfa65022bcf74def3034529896d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9ef9cfa65022bcf74def3034529896d">&#9670;&#160;</a></span>GetAndMove()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a> Thoth::NJson::JsonObject::GetAndMove </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td> &amp;&amp;</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Copy of a value if it exists. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The key. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>const JsonVal* if the key exists, std::nullopt otherwise. </dd></dl>
-
-</div>
-</div>
-<a id="a3f9e8ccd1fb57af3e345f9458710312b" name="a3f9e8ccd1fb57af3e345f9458710312b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3f9e8ccd1fb57af3e345f9458710312b">&#9670;&#160;</a></span>GetCopy()</h2>
+<a id="a1f1fd0f21ebf606952901e0ce1a9cdaa" name="a1f1fd0f21ebf606952901e0ce1a9cdaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f1fd0f21ebf606952901e0ce1a9cdaa">&#9670;&#160;</a></span>GetCpy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -790,10 +791,10 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a> Thoth::NJson::JsonObject::GetCopy </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a> Thoth::NJson::JsonObject::GetCpy </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td> const</td>
+          <td> const &amp;</td>
         </tr>
       </table>
   </td>
@@ -803,19 +804,13 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Copy of a value if it exists. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The key. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>const JsonVal* if the key exists, std::nullopt otherwise. </dd></dl>
+<p>Get the reference of a key but don't create if it don't exists.   . </p>
+<p>. </p>
 
 </div>
 </div>
-<a id="a295e0d6475e1e8e07efa76a64dd04da3" name="a295e0d6475e1e8e07efa76a64dd04da3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a295e0d6475e1e8e07efa76a64dd04da3">&#9670;&#160;</a></span>GetCopyOrNull()</h2>
+<a id="a784fef074978e8dbd4f35b5a5612100e" name="a784fef074978e8dbd4f35b5a5612100e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a784fef074978e8dbd4f35b5a5612100e">&#9670;&#160;</a></span>GetMov()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -824,10 +819,10 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#ac15505580aa03906767a0c723a345ece">ValWrapper</a> Thoth::NJson::JsonObject::GetCopyOrNull </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a7890352fd8d847b4dca9a633f05e47c8">OptValWrapper</a> Thoth::NJson::JsonObject::GetMov </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td> const</td>
+          <td> &amp;&amp;</td>
         </tr>
       </table>
   </td>
@@ -837,40 +832,64 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Copy of a value or return null if it not exists. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The key. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>const JsonVal* if the key exists, NullV otherwise. </dd></dl>
+<p>Get the value of a key but don't create if it don't exists.   . </p>
+<p>. </p>
 
 </div>
 </div>
-<a id="a72537cd54c5cabbaada0e0cd71a8fdd8" name="a72537cd54c5cabbaada0e0cd71a8fdd8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a72537cd54c5cabbaada0e0cd71a8fdd8">&#9670;&#160;</a></span>GetOrNullAndMove()</h2>
+<a id="a23e28c64b6c10c67483db27a073d017c" name="a23e28c64b6c10c67483db27a073d017c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23e28c64b6c10c67483db27a073d017c">&#9670;&#160;</a></span>GetMut()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#ac15505580aa03906767a0c723a345ece">ValWrapper</a> Thoth::NJson::JsonObject::GetOrNullAndMove </td>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a31bb38f76dcd25d0b1daae548cc69cc8">OptRefValWrapper</a> Thoth::NJson::JsonObject::GetMut </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td> &amp;&amp;</td>
+          <td> &amp;</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Copy of a value or return null if it not exists. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">key</td><td>The key. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>const JsonVal* if the key exists, NullV otherwise. </dd></dl>
+<p>Get the mutable reference of a key but don't create if it don't exists.   . </p>
+<p>. </p>
+
+</div>
+</div>
+<a id="a89d1be5130429da8cbd23f72fc17fa12" name="a89d1be5130429da8cbd23f72fc17fa12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89d1be5130429da8cbd23f72fc17fa12">&#9670;&#160;</a></span>GetRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_thoth_1_1_n_json.html#a46af4abf9de16f61293a99604c452afb">OptCRefValWrapper</a> Thoth::NJson::JsonObject::GetRef </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the reference of a key but don't create if it don't exists.   . </p>
+<p>. </p>
 
 </div>
 </div>
@@ -1006,8 +1025,38 @@ Friends</h2></td></tr>
 
 </div>
 </div>
+<a id="a033a47349f90ba859a15152be266f04b" name="a033a47349f90ba859a15152be266f04b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a033a47349f90ba859a15152be266f04b">&#9670;&#160;</a></span>Set() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Thoth::NJson::JsonObject::Set </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a0203945ddf877d034636db2c3a268e4d">Json</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>val</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add a value with the specified key, moving it instead of copying. Replace if already exists. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>The key to be added. </td></tr>
+    <tr><td class="paramname">val</td><td>The value to be added, consumed by the operation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a45de56ee88aaa0499d5370d8f7669058" name="a45de56ee88aaa0499d5370d8f7669058"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a45de56ee88aaa0499d5370d8f7669058">&#9670;&#160;</a></span>Set() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a45de56ee88aaa0499d5370d8f7669058">&#9670;&#160;</a></span>Set() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1030,7 +1079,7 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a id="a02385f96a549ae010b4912f2d53ae9bf" name="a02385f96a549ae010b4912f2d53ae9bf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02385f96a549ae010b4912f2d53ae9bf">&#9670;&#160;</a></span>Set() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a02385f96a549ae010b4912f2d53ae9bf">&#9670;&#160;</a></span>Set() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1054,14 +1103,37 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a2626de933fbf2f85d4820304c6789d4c" name="a2626de933fbf2f85d4820304c6789d4c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2626de933fbf2f85d4820304c6789d4c">&#9670;&#160;</a></span>SetIfNull() <span class="overload">[1/2]</span></h2>
+<a id="a311c80acd9dc011bb92b3a6987dcfb57" name="a311c80acd9dc011bb92b3a6987dcfb57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a311c80acd9dc011bb92b3a6987dcfb57">&#9670;&#160;</a></span>SetIfAbsent() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool Thoth::NJson::JsonObject::SetIfNull </td>
+          <td class="memname">bool Thoth::NJson::JsonObject::SetIfAbsent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a0203945ddf877d034636db2c3a268e4d">Json</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>val</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>same as <a class="el" href="#a29b6b84ed0bf4c9bd1335667572e3d8a" title="SetIfAbsent(JsonPairRef)">SetIfAbsent(JsonPairRef p)</a>. </p>
+
+</div>
+</div>
+<a id="ae10c51dae7294b40a7f682d55615f6ee" name="ae10c51dae7294b40a7f682d55615f6ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae10c51dae7294b40a7f682d55615f6ee">&#9670;&#160;</a></span>SetIfAbsent() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Thoth::NJson::JsonObject::SetIfAbsent </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespace_thoth_1_1_n_json.html#a4c2f6be770513bd17a5941df621b70d5">JsonObjKeyRef</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
@@ -1073,18 +1145,18 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>same as <a class="el" href="#a07046fe5fe480419ea866d6de865bd58" title="SetIfNull(JsonPairRef)">SetIfNull(JsonPairRef p)</a>. </p>
+<p>same as <a class="el" href="#a29b6b84ed0bf4c9bd1335667572e3d8a" title="SetIfAbsent(JsonPairRef)">SetIfAbsent(JsonPairRef p)</a>. </p>
 
 </div>
 </div>
-<a id="a07046fe5fe480419ea866d6de865bd58" name="a07046fe5fe480419ea866d6de865bd58"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a07046fe5fe480419ea866d6de865bd58">&#9670;&#160;</a></span>SetIfNull() <span class="overload">[2/2]</span></h2>
+<a id="a29b6b84ed0bf4c9bd1335667572e3d8a" name="a29b6b84ed0bf4c9bd1335667572e3d8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29b6b84ed0bf4c9bd1335667572e3d8a">&#9670;&#160;</a></span>SetIfAbsent() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool Thoth::NJson::JsonObject::SetIfNull </td>
+          <td class="memname">bool Thoth::NJson::JsonObject::SetIfAbsent </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#aa3fc2742c9a5bf2f6d319d4e777af1d3">JsonPairRef</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
           <td></td>

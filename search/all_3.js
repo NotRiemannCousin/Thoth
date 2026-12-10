@@ -36,12 +36,12 @@ var searchData=
   ['bodytimeout_33',['bodyTimeout',['../struct_thoth_1_1_http_1_1_http_limits.html#a1cc7a2bdcbf4813d5b236509da49c7fc',1,'Thoth::Http::HttpLimits']]],
   ['bodytype_34',['BodyType',['../struct_thoth_1_1_http_1_1_file_body.html#ad1d7e59c989f92d09c756a152f606e02',1,'Thoth::Http::FileBody::BodyType'],['../struct_thoth_1_1_http_1_1_request_entry.html#a2fa97eeb0be8ca1108cd3c2b64ba15d9',1,'Thoth::Http::RequestEntry::BodyType'],['../struct_thoth_1_1_http_1_1_response_entry.html#aa8799c42df478285016cd4d15f9c6f0c',1,'Thoth::Http::ResponseEntry::BodyType']]],
   ['bool_35',['Bool',['../namespace_thoth_1_1_n_json.html#a6c8928fb6fad08b675a0986f1963e3be',1,'Thoth::NJson']]],
-  ['bordered_20images_36',['Bordered Images',['../md_docs_2doxygen_2docs_2tricks.html#autotoc_md25',1,'']]],
+  ['bordered_20images_36',['Bordered Images',['../md_docs_2doxygen_2docs_2tricks.html#autotoc_md29',1,'']]],
   ['both_37',['Both',['../namespace_thoth_1_1_http.html#ab9c4f059d915ec202397d13552f97328a130c5b3473c57faa76e2a1c54e26f88e',1,'Thoth::Http']]],
   ['br_38',['Br',['../namespace_thoth_1_1_http_1_1_n_headers.html#ad07c331becfced10cf81884b39bcc99da8d37869ebc7af08a31df14fe3f48bee2',1,'Thoth::Http::NHeaders::Br'],['../namespace_thoth_1_1_http_1_1_n_headers.html#a44a91116d18b9c648a9a23c33e2271cca8d37869ebc7af08a31df14fe3f48bee2',1,'Thoth::Http::NHeaders::Br']]],
   ['buffer_39',['buffer',['../struct_thoth_1_1_http_1_1_exchange_buffer.html#a1c07c8b3ebeb035734dea6afd742cd1c',1,'Thoth::Http::ExchangeBuffer::buffer'],['../struct_thoth_1_1_http_1_1_read_context.html#abc1ca09492f61072bea2693d30b0a6f3',1,'Thoth::Http::ReadContext::buffer']]],
   ['button_40',['Fragment Copy Button',['../md_docs_2doxygen_2docs_2extensions.html#extension-copy-button',1,'']]],
-  ['buttons_41',['Buttons',['../md_docs_2doxygen_2docs_2tricks.html#autotoc_md23',1,'']]],
+  ['buttons_41',['Buttons',['../md_docs_2doxygen_2docs_2tricks.html#autotoc_md28',1,'']]],
   ['bytes_2ehpp_42',['Bytes.hpp',['../_body_io_2__base_2_bytes_8hpp.html',1,'(Global Namespace)'],['../_payload_2__base_2_bytes_8hpp.html',1,'(Global Namespace)']]],
   ['byteview_43',['ByteView',['../namespace_thoth_1_1_http.html#adda30b4bbfc98aceb62445406a854d2e',1,'Thoth::Http']]]
 ];

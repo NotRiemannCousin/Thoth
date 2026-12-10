@@ -35,7 +35,7 @@ var struct_thoth_1_1_http_1_1_query_params =
     [ "operator[]", "struct_thoth_1_1_http_1_1_query_params.html#a2e3c9cf932badca31324f5070ce1a1e9", null ],
     [ "Remove", "struct_thoth_1_1_http_1_1_query_params.html#ad4f86682263d59a4127b748a7bd14e3f", null ],
     [ "RemoveKey", "struct_thoth_1_1_http_1_1_query_params.html#a1daf8f0654d25feceaf2e0b87031f0d0", null ],
-    [ "SetIfNull", "struct_thoth_1_1_http_1_1_query_params.html#af695f15213008b4a1a5f59e7e4d9b72b", null ],
+    [ "SetIfAbsent", "struct_thoth_1_1_http_1_1_query_params.html#adcf3941233e020993afc6a76f765284c", null ],
     [ "Size", "struct_thoth_1_1_http_1_1_query_params.html#a48d64053a9d49eab98d5713b16fe04d6", null ],
     [ "ValExists", "struct_thoth_1_1_http_1_1_query_params.html#ae6fd003da1efd22639409a8559d10086", null ],
     [ "std::formatter< QueryParams >", "struct_thoth_1_1_http_1_1_query_params.html#a78362c85a5964077ad8cf63a27e521c0", null ],

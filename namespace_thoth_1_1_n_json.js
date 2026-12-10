@@ -1,6 +1,7 @@
 var namespace_thoth_1_1_n_json =
 [
     [ "Json", "struct_thoth_1_1_n_json_1_1_json.html", "struct_thoth_1_1_n_json_1_1_json" ],
+    [ "JsonConvertError", "struct_thoth_1_1_n_json_1_1_json_convert_error.html", "struct_thoth_1_1_n_json_1_1_json_convert_error" ],
     [ "JsonFindError", "struct_thoth_1_1_n_json_1_1_json_find_error.html", "struct_thoth_1_1_n_json_1_1_json_find_error" ],
     [ "JsonGetError", "struct_thoth_1_1_n_json_1_1_json_get_error.html", "struct_thoth_1_1_n_json_1_1_json_get_error" ],
     [ "JsonItemsView", "class_thoth_1_1_n_json_1_1_json_items_view.html", "class_thoth_1_1_n_json_1_1_json_items_view" ],
@@ -9,12 +10,22 @@ var namespace_thoth_1_1_n_json =
     [ "JsonObject", "struct_thoth_1_1_n_json_1_1_json_object.html", "struct_thoth_1_1_n_json_1_1_json_object" ],
     [ "JsonParseError", "struct_thoth_1_1_n_json_1_1_json_parse_error.html", "struct_thoth_1_1_n_json_1_1_json_parse_error" ],
     [ "JsonSearchError", "struct_thoth_1_1_n_json_1_1_json_search_error.html", "struct_thoth_1_1_n_json_1_1_json_search_error" ],
+    [ "JsonVariantConverter", "struct_thoth_1_1_n_json_1_1_json_variant_converter.html", null ],
+    [ "JsonVariantConverter&lt; FloatingPoint, Number &gt;", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01_floating_point_00_01_number_01_4.html", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01_floating_point_00_01_number_01_4" ],
+    [ "JsonVariantConverter&lt; Integer, Number &gt;", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01_integer_00_01_number_01_4.html", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01_integer_00_01_number_01_4" ],
+    [ "JsonVariantConverter&lt; std::chrono::sys_time&lt; Duration &gt;, Number &gt;", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1chrono_1_1sys__time_3_01_duration_01_4_00_01_number_01_4.html", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1chrono_1_1sys__time_3_01_duration_01_4_00_01_number_01_4" ],
+    [ "JsonVariantConverter&lt; std::chrono::sys_time&lt; Duration &gt;, String &gt;", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1chrono_1_1sys__time_3_01_duration_01_4_00_01_string_01_4.html", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1chrono_1_1sys__time_3_01_duration_01_4_00_01_string_01_4" ],
+    [ "JsonVariantConverter&lt; std::filesystem::path, String &gt;", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1filesystem_1_1path_00_01_string_01_4.html", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1filesystem_1_1path_00_01_string_01_4" ],
+    [ "JsonVariantConverter&lt; std::string, String &gt;", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1string_00_01_string_01_4.html", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1string_00_01_string_01_4" ],
+    [ "JsonVariantConverter&lt; std::variant&lt; Ts... &gt;, VariantType &gt;", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1variant_3_01_ts_8_8_8_01_4_00_01_variant_type_01_4.html", "struct_thoth_1_1_n_json_1_1_json_variant_converter_3_01std_1_1variant_3_01_ts_8_8_8_01_4_00_01_variant_type_01_4" ],
     [ "JsonWrongTypeError", "struct_thoth_1_1_n_json_1_1_json_wrong_type_error.html", "struct_thoth_1_1_n_json_1_1_json_wrong_type_error" ],
     [ "Key", "struct_thoth_1_1_n_json_1_1_key.html", "struct_thoth_1_1_n_json_1_1_key" ],
     [ "KeyView", "struct_thoth_1_1_n_json_1_1_key_view.html", "struct_thoth_1_1_n_json_1_1_key_view" ],
     [ "Number", "struct_thoth_1_1_n_json_1_1_number.html", "struct_thoth_1_1_n_json_1_1_number" ],
     [ "StringOwn", "struct_thoth_1_1_n_json_1_1_string_own.html", "struct_thoth_1_1_n_json_1_1_string_own" ],
     [ "StringRef", "struct_thoth_1_1_n_json_1_1_string_ref.html", "struct_thoth_1_1_n_json_1_1_string_ref" ],
+    [ "JsonVariantConcept", "concept_thoth_1_1_n_json_1_1_json_variant_concept.html", null ],
+    [ "JsonVariantConverterConcept", "concept_thoth_1_1_n_json_1_1_json_variant_converter_concept.html", null ],
     [ "Array", "namespace_thoth_1_1_n_json.html#aeb59b7b82b690b536fbffa02762111bc", null ],
     [ "Bool", "namespace_thoth_1_1_n_json.html#a6c8928fb6fad08b675a0986f1963e3be", null ],
     [ "CRefValWrapper", "namespace_thoth_1_1_n_json.html#aeef9b8b707b08438a70ed85b014a9679", null ],
@@ -38,5 +49,11 @@ var namespace_thoth_1_1_n_json =
     [ "String", "namespace_thoth_1_1_n_json.html#aece0af53e2312d16ad5c6b0a0f263be1", null ],
     [ "ValWrapper", "namespace_thoth_1_1_n_json.html#ac15505580aa03906767a0c723a345ece", null ],
     [ "MakeArray", "namespace_thoth_1_1_n_json.html#a2ee79c9b3917b8642394d68c4b3e9576", null ],
-    [ "MakeObject", "namespace_thoth_1_1_n_json.html#ae7bf13278dcf9aa87d3d3fa3497be9dd", null ]
+    [ "MakeObject", "namespace_thoth_1_1_n_json.html#ae7bf13278dcf9aa87d3d3fa3497be9dd", null ],
+    [ "IndexOf< Array >", "namespace_thoth_1_1_n_json.html#acfdcf351365ae67ee8348ae078346879", null ],
+    [ "IndexOf< Bool >", "namespace_thoth_1_1_n_json.html#a7da4cd638aad630fee1843c7e83f0a52", null ],
+    [ "IndexOf< Null >", "namespace_thoth_1_1_n_json.html#a295f3cccba8b5face3fa6f971f2e8de4", null ],
+    [ "IndexOf< Number >", "namespace_thoth_1_1_n_json.html#af852cd72379d93acb3a66f6664f5c64b", null ],
+    [ "IndexOf< Object >", "namespace_thoth_1_1_n_json.html#a47f66bc2b79b96265fba4ce0ff157dd0", null ],
+    [ "IndexOf< String >", "namespace_thoth_1_1_n_json.html#a76cf5c172c5b50bb7644808a5e9362f3", null ]
 ];

@@ -25,7 +25,7 @@ var searchData=
   ['thoth_3a_3autils_22',['Utils',['../namespace_thoth_1_1_utils.html',1,'Thoth']]],
   ['thotherror_23',['ThothError',['../struct_thoth_1_1_thoth_error.html',1,'Thoth']]],
   ['thotherror_2ehpp_24',['ThothError.hpp',['../_http_2__base_2_payload_2__base_2_thoth_error_8hpp.html',1,'(Global Namespace)'],['../_thoth_error_8hpp.html',1,'(Global Namespace)']]],
-  ['thotherrorbase_25',['ThothErrorBase',['../namespace_thoth.html#a0b89af893d2f3ee1ccf698709b3f7f71',1,'Thoth']]],
+  ['thotherrorbase_25',['ThothErrorBase',['../namespace_thoth.html#aed22795121c3022ead43ae859897c6e1',1,'Thoth']]],
   ['thothresult_26',['ThothResult',['../namespace_thoth.html#a4c132a13d16342b33acb2e52b38ebc8d',1,'Thoth']]],
   ['thothresultoper_27',['ThothResultOper',['../namespace_thoth.html#ac7b6f36412f832a8ac0a8fad687ae7df',1,'Thoth']]],
   ['thothunex_28',['ThothUnex',['../namespace_thoth.html#ad884980932a442517ed1f3d0ccbc941f',1,'Thoth']]],

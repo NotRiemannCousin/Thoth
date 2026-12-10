@@ -172,6 +172,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2e4cea826b88cc75a77b61ca0b7202dd" id="r_a2e4cea826b88cc75a77b61ca0b7202dd"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a2e4cea826b88cc75a77b61ca0b7202dd">operator==</a> (std::default_sentinel_t) const</td></tr>
 <tr class="memitem:a87444499f76e6905ef63db026d83137b" id="r_a87444499f76e6905ef63db026d83137b"><td class="memItemLeft">constexpr <a class="el" href="#ab65336babcae0a890a04a5fd9190f7b5">Iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a87444499f76e6905ef63db026d83137b">operator++</a> ()</td></tr>
 <tr class="memitem:aed5b9f1a55cf846210dda5f9cfd8898c" id="r_aed5b9f1a55cf846210dda5f9cfd8898c"><td class="memItemLeft">constexpr <a class="el" href="#ab65336babcae0a890a04a5fd9190f7b5">Iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#aed5b9f1a55cf846210dda5f9cfd8898c">operator++</a> (int)</td></tr>
+<tr class="memitem:a7eefc572592da12fa0f66f00fded02d3" id="r_a7eefc572592da12fa0f66f00fded02d3"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a7eefc572592da12fa0f66f00fded02d3">HadInvalid</a> () const</td></tr>
+<tr class="memdesc:a7eefc572592da12fa0f66f00fded02d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if any invalid sequence was decoded so far (sticky, doesn't consider U+FFFD that were presented in the input itself).  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a54bd54412e92dc9ab9dce6ef2f3f0593" name="a54bd54412e92dc9ab9dce6ef2f3f0593"></a>
@@ -282,6 +284,35 @@ template&lt;UnicodeCharConcept CharT&gt; </div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a7eefc572592da12fa0f66f00fded02d3" name="a7eefc572592da12fa0f66f00fded02d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7eefc572592da12fa0f66f00fded02d3">&#9670;&#160;</a></span>HadInvalid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;UnicodeCharConcept CharT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="struct_thoth_1_1_string_1_1_unicode_viewer.html">Thoth::String::UnicodeViewer</a>&lt; CharT &gt;::Iterator::HadInvalid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True if any invalid sequence was decoded so far (sticky, doesn't consider U+FFFD that were presented in the input itself). </p>
+
+</div>
+</div>
 <a id="a29ece981ca9da102207da481cfbe3736" name="a29ece981ca9da102207da481cfbe3736"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a29ece981ca9da102207da481cfbe3736">&#9670;&#160;</a></span>operator*()</h2>
 

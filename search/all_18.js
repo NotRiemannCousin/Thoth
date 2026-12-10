@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['webdev_20library_0',['A functional, expressive, C++26 webdev library',['../index.html#autotoc_md7',1,'']]],
+  ['webdev_20library_0',['A functional, expressive, C++26 webdev library',['../index.html#autotoc_md31',1,'']]],
   ['webresult_1',['WebResult',['../namespace_thoth_1_1_http.html#ab310f97c18cb1f367e7fa8137beebc1f',1,'Thoth::Http']]],
   ['webresultoper_2',['WebResultOper',['../namespace_thoth_1_1_http.html#a4060dc2e21c0dea1ca9e4ee9ef04cc97',1,'Thoth::Http']]],
   ['weighted_3',['Weighted',['../struct_thoth_1_1_http_1_1_n_headers_1_1_weighted.html',1,'Thoth::Http::NHeaders']]],
@@ -8,7 +8,7 @@ var searchData=
   ['weighted_3c_20acceptencodingenum_20_3e_5',['Weighted&lt; AcceptEncodingEnum &gt;',['../struct_thoth_1_1_http_1_1_n_headers_1_1_weighted.html',1,'Thoth::Http::NHeaders']]],
   ['weighted_3c_20std_3a_3astring_20_3e_6',['Weighted&lt; std::string &gt;',['../struct_thoth_1_1_http_1_1_n_headers_1_1_weighted.html',1,'Thoth::Http::NHeaders']]],
   ['weighted_3c_20teenum_20_3e_7',['Weighted&lt; TeEnum &gt;',['../struct_thoth_1_1_http_1_1_n_headers_1_1_weighted.html',1,'Thoth::Http::NHeaders']]],
-  ['width_8',['Width',['../md_docs_2doxygen_2docs_2tricks.html#tricks-sidebar',1,'Choosing Sidebar Width'],['../md_docs_2doxygen_2docs_2tricks.html#autotoc_md21',1,'Full Width']]],
+  ['width_8',['Width',['../md_docs_2doxygen_2docs_2tricks.html#tricks-sidebar',1,'Choosing Sidebar Width'],['../md_docs_2doxygen_2docs_2tricks.html#autotoc_md27',1,'Full Width']]],
   ['wildcard_9',['Wildcard',['../namespace_thoth_1_1_http_1_1_n_headers.html#ad07c331becfced10cf81884b39bcc99dac4a0dbaac3bd0f3bf581ad822f5fb4b4',1,'Thoth::Http::NHeaders']]],
   ['wire_10',['wire',['../struct_thoth_1_1_http_1_1_transport_1_1_http1.html#autotoc_md0',1,'Reading from the wire'],['../struct_thoth_1_1_http_1_1_transport_1_1_http1.html#autotoc_md1',1,'Writing to the wire']]],
   ['with_20graphviz_11',['Diagrams with Graphviz',['../md_docs_2doxygen_2docs_2tricks.html#tricks-graphviz',1,'']]],

@@ -180,7 +180,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a99aac7852acff0cf5ae3a283426cd7e0" id="r_a99aac7852acff0cf5ae3a283426cd7e0"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a99aac7852acff0cf5ae3a283426cd7e0">IsValid</a> (<a class="el" href="#a54e54e7f07e82fd962b47836d3c09265">StringViewType</a> str)</td></tr>
-<tr class="memdesc:a99aac7852acff0cf5ae3a283426cd7e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if a string does not has invalid chars.  <br /></td></tr>
+<tr class="memdesc:a99aac7852acff0cf5ae3a283426cd7e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if a string has no invalid sequences.  <br /></td></tr>
 <tr class="memitem:ac3b725f90a64a6a879236f7797b987d8" id="r_ac3b725f90a64a6a879236f7797b987d8"><td class="memTemplParams" colspan="2">template&lt;UnicodeCharConcept NewCharT&gt; </td></tr>
 <tr class="memitem:ac3b725f90a64a6a879236f7797b987d8 template"><td class="memItemLeft">static constexpr std::basic_string&lt; NewCharT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac3b725f90a64a6a879236f7797b987d8">ConvertTo</a> (<a class="el" href="#a54e54e7f07e82fd962b47836d3c09265">StringViewType</a> str)</td></tr>
 <tr class="memdesc:ac3b725f90a64a6a879236f7797b987d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts from one Unicode Encoding to another.  <br /></td></tr>
@@ -188,7 +188,7 @@ Static Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;UnicodeCharConcept CharT&gt;<br />
 struct Thoth::String::UnicodeViewer&lt; CharT &gt;</div><p>Non owning viewer that represents Unicode encodings. </p>
-<p>It goes only forward. Invalid chars are replaced by UnknownChar. </p>
+<p>It goes only forward. Invalid sequences are replaced by UnknownChar. </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a54e54e7f07e82fd962b47836d3c09265" name="a54e54e7f07e82fd962b47836d3c09265"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a54e54e7f07e82fd962b47836d3c09265">&#9670;&#160;</a></span>StringViewType</h2>
@@ -399,7 +399,7 @@ template&lt;UnicodeCharConcept CharT&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Check if a string does not has invalid chars. </p>
+<p>Check if a string has no invalid sequences. </p>
 
 </div>
 </div>

@@ -1,5 +1,6 @@
 var dir_0548d2bb7dd208758f91f985569944be =
 [
+    [ "JsonConverter", "dir_5c79e418d91e9bab41e35e908113b2dc.html", "dir_5c79e418d91e9bab41e35e908113b2dc" ],
     [ "Definitions.hpp", "_n_json_2_definitions_8hpp.html", "_n_json_2_definitions_8hpp" ],
     [ "ErrorDefinitions.hpp", "_n_json_2_error_definitions_8hpp.html", "_n_json_2_error_definitions_8hpp" ],
     [ "Json.hpp", "_n_json_2_json_8hpp.html", "_n_json_2_json_8hpp" ],

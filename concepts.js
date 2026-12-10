@@ -38,6 +38,10 @@ var concepts =
         [ "SymmetricPayloadConcept", "concept_thoth_1_1_http_1_1_symmetric_payload_concept.html", null ],
         [ "SyncSocketConcept", "concept_thoth_1_1_http_1_1_sync_socket_concept.html", null ]
       ] ],
+      [ "NJson", "namespace_thoth_1_1_n_json.html", [
+        [ "JsonVariantConcept", "concept_thoth_1_1_n_json_1_1_json_variant_concept.html", null ],
+        [ "JsonVariantConverterConcept", "concept_thoth_1_1_n_json_1_1_json_variant_converter_concept.html", null ]
+      ] ],
       [ "String", "namespace_thoth_1_1_string.html", [
         [ "UnicodeCharConcept", "concept_thoth_1_1_string_1_1_unicode_char_concept.html", null ]
       ] ],

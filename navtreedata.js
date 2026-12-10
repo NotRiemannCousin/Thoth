@@ -63,18 +63,18 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "@ref getting-started",
-"class_thoth_1_1_http_1_1_session_handle.html#a1fd3f3c2aeb3a19b3708806950834e88",
-"namespace_thoth_1_1_http.html#a4b7c7522ae8f3528dd121519079f4f38",
-"namespace_thoth_1_1_utils.html#a002d313c188f335ad825d6256639a6ba",
-"struct_thoth_1_1_dsa_1_1_linear_map.html#ab85781ae38efe0928a16c3b5040849ea",
-"struct_thoth_1_1_http_1_1_exchange.html#a9082e405da9d001d5620c9f7ee6fd5ab",
-"struct_thoth_1_1_http_1_1_http_limits.html#a1cc7a2bdcbf4813d5b236509da49c7fc",
-"struct_thoth_1_1_http_1_1_n_headers_1_1_upgrade.html#a0096c01c77b7b794674deecfa1ac7e9e",
-"struct_thoth_1_1_http_1_1_request_headers.html#ad416ee3cc8ccd96e2e4b3856b0ccc529",
-"struct_thoth_1_1_n_json_1_1_json.html#a17873c20af9201a7114aaa4b2412271b",
-"struct_thoth_1_1_n_json_1_1_json_object.html#a07046fe5fe480419ea866d6de865bd58",
-"struct_thoth_1_1_n_json_1_1_string_ref.html",
-"struct_thoth_1_1_utils_1_1_sync_task_1_1promise__type.html#a11477d9a380fa9f4dd63584e533ff8f8"
+"_utils_2_monostate_8hpp.html",
+"namespace_thoth_1_1_http.html#a132e6e6fa751738d31cd2557e28b88c6",
+"namespace_thoth_1_1_n_json.html#acfdcf351365ae67ee8348ae078346879",
+"struct_thoth_1_1_dsa_1_1_linear_map.html#a6c00c4c9e9022e703fabb0f726351c91",
+"struct_thoth_1_1_http_1_1_connection_pool.html#a470637189fb9e0e44a73342a7de2a8e0",
+"struct_thoth_1_1_http_1_1_host_policy.html#a77b8d5daaeb2d85af534431c51271dd9",
+"struct_thoth_1_1_http_1_1_n_headers_1_1_multi_value_proxy.html#a6c1060a55dd4bffcc17e493ea9815853",
+"struct_thoth_1_1_http_1_1_request_headers.html#a51a14ece0dc16ab77ac3b1becd82c5ed",
+"struct_thoth_1_1_http_1_1_url.html#ab5c59439221c2311b82574fb52205767",
+"struct_thoth_1_1_n_json_1_1_json_convert_error.html#a9e140156087a5e47a28ffc8ab602494d",
+"struct_thoth_1_1_n_json_1_1_key.html#aee077ac095b25a21160d5c7f612ed377",
+"struct_thoth_1_1_string_1_1_unicode_viewer_1_1_iterator.html#a54bd54412e92dc9ab9dce6ef2f3f0593"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
