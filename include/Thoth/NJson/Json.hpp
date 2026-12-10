@@ -21,6 +21,7 @@ namespace Thoth::NJson {
         using Value = std::variant<Null, String, Number, Bool, Object, Array>;
         using PredicatePointer = bool(*)(const Json&);
 
+#pragma region Basic
         // NOLINTBEGIN(*)
         Json();
         Json(const JsonObject& child);
@@ -64,63 +65,113 @@ namespace Thoth::NJson {
             requires std::constructible_from<std::string, T>
         Json& operator=(T&& other);
 
+        bool operator==(const Json& other) const;
+
 
         operator Value&();
         [[nodiscard]] operator const Value&() const;
         // NOLINTEND(*)
+
+#pragma endregion
 
         template<class T>
         static bool IsOfType(const Json& val);
         template<class T>
         [[nodiscard]] bool IsOf() const;
 
-        template<class T>
-        static T& AsType(Json& val);
 
+#pragma region As Family
+        //! @{
+        //! @name As Family
+        //! @brief Converts the Json into one of the json variant types.
+
+
+        //! @brief Converts the Json into one of the json variant types.
         template<class T, class Self>
         [[nodiscard]] decltype(auto) As(this Self&& self);
 
+        //! @copydoc As
         template<class T>
-        [[nodiscard]] T AsCpy() const&;
+        [[nodiscard]] T        AsCpy() const&;
+        //! @copydoc As
         template<class T>
-        [[nodiscard]] T& AsMut() &;
+        [[nodiscard]] T&       AsMut() &;
+        //! @copydoc As
         template<class T>
-        [[nodiscard]] T&& AsMov() &&;
+        [[nodiscard]] T&&      AsMov() &&;
+        //! @copydoc As
         template<class T>
         [[nodiscard]] const T& AsRef() const&;
 
+        //! @}
+#pragma endregion
+
+#pragma region Ensure Family
+        //! @{
+        //! @name Ensure Family
+        //! @brief Check if this instance is of a given Json variant type.
+
+        //! @brief Check if this instance is of a given Json variant type and returns a mutable reference to it (or
+        //! `std::nullopt`).
         template<class T>
-        [[nodiscard]] std::optional<T*> Ensure() &;
+        [[nodiscard]] std::optional<T*>       Ensure() &;
+        //! @brief Check if this instance is of a given Json variant type and returns the value moved (or
+        //! `std::nullopt`).
         template<class T>
-        [[nodiscard]] std::optional<T> Ensure() &&;
+        [[nodiscard]] std::optional<T>        Ensure() &&;
+        //! @brief Check if this instance is of a given Json variant type and returns a reference to it (or
+        //! `std::nullopt`).
         template<class T>
         [[nodiscard]] std::optional<const T*> Ensure() const&;
 
+        //! @copydoc Ensure() const&
         template<class T>
-        [[nodiscard]] std::optional<T> EnsureCpy() const&;
+        [[nodiscard]] std::optional<T>        EnsureCpy() const&;
+        //! @copydoc Ensure() &
         template<class T>
-        [[nodiscard]] std::optional<T*> EnsureMut() &;
+        [[nodiscard]] std::optional<T*>       EnsureMut() &;
+        //! @copydoc Ensure() &&
         template<class T>
-        [[nodiscard]] std::optional<T> EnsureMov() &&;
+        [[nodiscard]] std::optional<T>        EnsureMov() &&;
+        //! @copydoc Ensure() const&
         template<class T>
         [[nodiscard]] std::optional<const T*> EnsureRef() const&;
 
+
+        //! @brief Check if this instance is of a given Json variant type and returns a mutable reference to it (or
+        //! ThothError).
         template<class T>
-        [[nodiscard]] std::expected<T*, ThothError> EnsureOrError() &;
+        [[nodiscard]] std::expected<T*, ThothError>       EnsureOrError() &;
+        //! @brief Check if this instance is of a given Json variant type and returns the value moved (or
+        //! ThothError).
         template<class T>
-        [[nodiscard]] std::expected<T, ThothError> EnsureOrError() &&;
+        [[nodiscard]] std::expected<T, ThothError>        EnsureOrError() &&;
+        //! @brief Check if this instance is of a given Json variant type and returns a reference to it (or
+        //! ThothError).
         template<class T>
         [[nodiscard]] std::expected<const T*, ThothError> EnsureOrError() const&;
 
+        //! @copydoc EnsureOrError() const&
         template<class T>
-        [[nodiscard]] std::expected<T, ThothError> EnsureCpyOrError() const&;
+        [[nodiscard]] std::expected<T, ThothError>        EnsureCpyOrError() const&;
+        //! @copydoc EnsureOrError() &
         template<class T>
-        [[nodiscard]] std::expected<T*, ThothError> EnsureMutOrError() &;
+        [[nodiscard]] std::expected<T*, ThothError>       EnsureMutOrError() &;
+        //! @copydoc EnsureOrError() &&
         template<class T>
-        [[nodiscard]] std::expected<T, ThothError> EnsureMovOrError() &&;
+        [[nodiscard]] std::expected<T, ThothError>        EnsureMovOrError() &&;
+        //! @copydoc EnsureOrError() const&
         template<class T>
         [[nodiscard]] std::expected<const T*, ThothError> EnsureRefOrError() const&;
 
+        //! @}
+#pragma endregion
+
+#pragma region EnsureVia Family
+        //! @{
+        //! @name EnsureVia Family
+        //! Will ensure that this instance is from a given type and then apply a conversion from the given Json variant
+        //! type to some new one.
 
         //! @brief Ensures that an alternative is @c T and then try to convert it to @c Converted via @c T using a
         //! @ref JsonVariantConverter "JsonVariantConverter<Converted, T>" specialization.
@@ -142,119 +193,204 @@ namespace Thoth::NJson {
             requires JsonVariantConverterConcept<Converted, T>
         [[nodiscard]] std::expected<Converted, ThothError> EnsureMovOrErrorVia() &&;
 
-        [[nodiscard]] bool operator==(const Json& other) const;
+        //! @}
 
-        //! @brief Tries to parse the Json from a string.
-        //! @details Requires only one parameter so it's convenient to monads. Calls ParseText with default parameters.
-        //! @param input the text to parse.
-        //! @return A Json if the parse success, std::nullopt otherwise.
-        static std::expected<Json, ThothError> Parse(std::string_view input);
+#pragma endregion
 
 
-        //! @copybrief Parse
-        //! @param input the text to parse.
-        //! @param copyData copy the input to an internal buffer if true, keeps a reference otherwise.
-        //! @param checkFinal ensure that there is only space chars after the end of the json.
-        //! @return A Json if the parse success, std::nullopt otherwise.
-        static std::expected<Json, ThothError> ParseText(std::string_view input, bool copyData = true, bool checkFinal = true);
-
-
-#pragma region Get Functions
+#pragma region Get Family
         //! @{
-        //! @name Get Functions
+        //! @name Get Family
         //! Will get the direct child of this element with a given key/index.
 
-        //! @brief Return a ref of the element with this index/key if this is an Object or Array, std::nullopt otherwise.
-        [[nodiscard]] OptRefValWrapper Get(KeyView key);
-        //! @copybrief Get
-        [[nodiscard]] OptCRefValWrapper Get(KeyView key) const;
-        //! @brief Return a copy of the element with this index/key if this is an Object or Array, std::nullopt otherwise.
-        [[nodiscard]] OptValWrapper GetCopy(KeyView key) const;
-        //! @brief Return (with move) the element with this index/key if this is an Object or Array, std::nullopt otherwise.
-        OptValWrapper GetAndMove(KeyView key) &&;
+        //! @brief Return a mutable reference to the element with this index/key if this is an Object or Array (or
+        //! `std::nullopt` if it isn't an Object/Array or if the key doesn't exist).
+        [[nodiscard]] OptRefValWrapper  Get(KeyView key) &;
+        //! @brief Return a reference to the element with this index/key if this is an Object or Array (or `std::nullopt`
+        //! if it isn't an Object/Array or if the key doesn't exist).
+        [[nodiscard]] OptValWrapper     Get(KeyView key) &&;
+        //! @brief Return the value of the element with this index/key if this is an Object or Array (or `std::nullopt`
+        //! if it isn't an Object/Array or if the key doesn't exist).
+        [[nodiscard]] OptCRefValWrapper Get(KeyView key) const&;
 
 
-        //! @brief Return a ref of the element with this index/key if this is an Object or Array, ThothError otherwise.
-        [[nodiscard]] ExpRefValWrapper GetOrError(KeyView key);
-        //! @copybrief GetOrError
-        [[nodiscard]] ExpCRefValWrapper GetOrError(KeyView key) const;
-        //! @brief Return a copy of the element with this index/key if this is an Object or Array, ThothError otherwise.
-        [[nodiscard]] ExpValWrapper GetCopyOrError(KeyView key) const;
-        //! @brief Move the element with this index/key if this is an Object or Array. Return ThothError otherwise.
-        ExpValWrapper GetAndMoveOrError(KeyView key) &&;
+        //! @copydoc Get(KeyView) const&
+        [[nodiscard]] OptValWrapper     GetCpy(KeyView key) const&;
+        //! @copydoc Get(KeyView) &
+        [[nodiscard]] OptRefValWrapper  GetMut(KeyView key) &;
+        //! @copydoc Get(KeyView) &&
+        [[nodiscard]] OptValWrapper     GetMov(KeyView key) &&;
+        //! @copydoc Get(KeyView) const&
+        [[nodiscard]] OptCRefValWrapper GetRef(KeyView key) const&;
+
+
+        //! @brief Return a mutable reference to the element with the given index/key if this is an Object or Array (or
+        //! ThothError if it isn't an Object/Array or if the key doesn't exist).
+        [[nodiscard]] ExpRefValWrapper  GetOrError(KeyView key) &;
+        //! @brief Return the moved value of the element with the given index/key if this is an Object or Array (or
+        //! ThothError if it isn't an Object/Array or if the key doesn't exist).
+        [[nodiscard]] ExpValWrapper     GetOrError(KeyView key) &&;
+        //! @brief Return a const reference to the element with the given index/key if this is an Object or Array (or
+        //! ThothError if it isn't an Object/Array or if the key doesn't exist).
+        [[nodiscard]] ExpCRefValWrapper GetOrError(KeyView key) const&;
+
+        //! @copydoc GetOrError(KeyView) const&
+        [[nodiscard]] ExpValWrapper     GetCpyOrError(KeyView key) const&;
+        //! @copydoc GetOrError(KeyView) &
+        [[nodiscard]] ExpRefValWrapper  GetMutOrError(KeyView key) &;
+        //! @copydoc GetOrError(KeyView) &&
+        [[nodiscard]] ExpValWrapper     GetMovOrError(KeyView key) &&;
+        //! @copydoc GetOrError(KeyView) const&
+        [[nodiscard]] ExpCRefValWrapper GetRefOrError(KeyView key) const&;
 
         //! @}
 
 #pragma endregion
 
-#pragma region Find Functions
+#pragma region Find Family
         //! @{
-        //! @name Find Functions
+        //! @name Find Family
         //! Will find a nested child in the tree. Something like `["data"][-1]["contents"][0]["name"]`.
 
-        //! @brief Same as successive calls to Get, std::nullopt at the first fail.
-        [[nodiscard]] OptRefValWrapper Find(KeysView keys);
-        //! @copybrief Find
-        [[nodiscard]] OptCRefValWrapper Find(KeysView keys) const;
-        //! @brief Same as successive calls to GetCopy, std::nullopt at the first fail.
-        [[nodiscard]] OptValWrapper FindCopy(KeysView keys) const;
-        //! @brief Same as successive calls to GetAndMove, std::nullopt at the first fail.
-        OptValWrapper FindAndMove(KeysView keys) &&;
+        //! @brief Same as successive calls to Get, returning a mutable reference to the nested child (or `std::nullopt`
+        //! at the first fail).
+        [[nodiscard]] OptRefValWrapper  Find(KeysView keys) &;
+        //! @brief Same as successive calls to Get, returning the moved value of the nested child (or `std::nullopt` at
+        //! the first fail).
+        [[nodiscard]] OptValWrapper     Find(KeysView keys) &&;
+        //! @brief Same as successive calls to Get, returning a const reference to the nested child (or `std::nullopt` at
+        //! the first fail).
+        [[nodiscard]] OptCRefValWrapper Find(KeysView keys) const&;
 
 
-        //! @brief Same as successive calls to Get. Return ThothError at the first fail.
-        [[nodiscard]] ExpRefValWrapper FindOrError(KeysView keys);
-        //! @copybrief FindOrError
-        [[nodiscard]] ExpCRefValWrapper FindOrError(KeysView keys) const;
-        //! @brief Same as successive calls to GetCopy. Return ThothError at the first fail.
-        [[nodiscard]] ExpValWrapper FindCopyOrError(KeysView keys) const;
-        //! @brief Same as successive calls to Find. Return ThothError at the first fail.
-        ExpValWrapper FindAndMoveOrError(KeysView keys) &&;
+        //! @copydoc Find(KeysView) const&
+        [[nodiscard]] OptValWrapper     FindCpy(KeysView keys) const&;
+        //! @copydoc Find(KeysView) &
+        [[nodiscard]] OptRefValWrapper  FindMut(KeysView keys) &;
+        //! @copydoc Find(KeysView) &&
+        [[nodiscard]] OptValWrapper     FindMov(KeysView keys) &&;
+        //! @copydoc Find(KeysView) const&
+        [[nodiscard]] OptCRefValWrapper FindRef(KeysView keys) const&;
+
+
+        //! @brief Same as successive calls to GetOrError, returning a mutable reference to the nested child (or
+        //! ThothError at the first fail).
+        [[nodiscard]] ExpRefValWrapper FindOrError(KeysView keys) &;
+        //! @brief Same as successive calls to GetOrError, returning the moved value of the nested child (or ThothError
+        //! at the first fail).
+        [[nodiscard]] ExpValWrapper     FindOrError(KeysView keys) &&;
+        //! @brief Same as successive calls to GetOrError, returning a const reference to the nested child (or ThothError
+        //! at the first fail).
+        [[nodiscard]] ExpCRefValWrapper FindOrError(KeysView keys) const&;
+
+
+        //! @copydoc FindOrError(KeysView) const&
+        [[nodiscard]] ExpValWrapper     FindCpyOrError(KeysView keys) const&;
+        //! @copydoc FindOrError(KeysView) &
+        [[nodiscard]] ExpRefValWrapper  FindMutOrError(KeysView keys) &;
+        //! @copydoc FindOrError(KeysView) &&
+        [[nodiscard]] ExpValWrapper     FindMovOrError(KeysView keys) &&;
+        //! @copydoc FindOrError(KeysView) const&
+        [[nodiscard]] ExpCRefValWrapper FindRefOrError(KeysView keys) const&;
 
         //! @}
 #pragma endregion
 
-#pragma region Search Functions
+#pragma region Search Family
         //! @{
-        //! @name Search Functions
-        //! Will pick the fist element that satisfies the given predicate.
+        //! @name Search Family
+        //! Will pick the first element that satisfies the given predicate.
 
-        //! @brief Will search the childs for the first element that matches the predicate and return it, or
-        //! std::nullopt if no matches.
+        //! @brief Will search through children and return a mutable reference to the first element that matches the
+        //! predicate (or `std::nullopt` if no matches).
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        [[nodiscard]] OptRefValWrapper Search(Pred&& pred);
-        //! @copybrief Search
+        [[nodiscard]] OptRefValWrapper  Search(Pred&& pred) &;
+        //! @brief Will search through children and return the moved value of the first element that matches the
+        //! predicate (or `std::nullopt` if no matches).
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        [[nodiscard]] OptCRefValWrapper Search(Pred&& pred) const;
-        //! @brief Will search the childs for the first element that matches the predicate and clone it, or
-        //! std::nullopt if no matches.
+        [[nodiscard]] OptValWrapper     Search(Pred&& pred) &&;
+        //! @brief Will search through children and return a reference to the first element that matches the predicate
+        //! (or `std::nullopt` if no matches).
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        [[nodiscard]] OptValWrapper SearchCopy(Pred&& pred) const;
-        //! @brief Will search the childs for the first element that matches the predicate and move it, or std::nullopt
-        //! if no matches.
-        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        OptValWrapper SearchAndMove(Pred&& pred) &&;
+        [[nodiscard]] OptCRefValWrapper Search(Pred&& pred) const&;
 
 
-        //! @brief Will search the childs for the first element that matches the predicate and return it, or
-        //! ThothError if no matches.
+        //! @copydoc Search(Pred&&) const&
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        [[nodiscard]] ExpRefValWrapper SearchOrError(Pred&& pred);
-        //! @copybrief SearchOrError
+        [[nodiscard]] OptValWrapper     SearchByCpy(Pred&& pred) const&;
+        //! @copydoc Search(Pred&&) &
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        [[nodiscard]] ExpCRefValWrapper SearchOrError(Pred&& pred) const;
-        //! @brief Will search the childs for the first element that matches the predicate and clone it, or ThothError
-        //! if no matches.
+        [[nodiscard]] OptRefValWrapper  SearchByMut(Pred&& pred) &;
+        //! @copydoc Search(Pred&&) &&
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        [[nodiscard]] ExpValWrapper SearchCopyOrError(Pred&& pred) const;
-        //! @brief Will search the childs for the first element that matches the predicate and move it, or ThothError
-        //! if no matches.
+        [[nodiscard]] OptValWrapper     SearchByMov(Pred&& pred) &&;
+        //! @copydoc Search(Pred&&) const&
         template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
-        ExpValWrapper SearchAndMoveOrError(Pred&& pred) &&;
+        [[nodiscard]] OptCRefValWrapper SearchByRef(Pred&& pred) const&;
+
+
+        //! @brief Will search through children and return a mutable reference to the first element that matches the
+        //! predicate (or ThothError if no matches).
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        [[nodiscard]] ExpRefValWrapper  SearchOrError(Pred&& pred) &;
+        //! @brief Will search through children and return the moved value of the first element that matches the
+        //! predicate (or ThothError if no matches).
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        [[nodiscard]] ExpValWrapper     SearchOrError(Pred&& pred) &&;
+        //! @brief Will search through children and return a reference to the first element that matches the predicate
+        //! (or ThothError if no matches).
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        [[nodiscard]] ExpCRefValWrapper SearchOrError(Pred&& pred) const&;
+
+
+        //! @copydoc SearchOrError(Pred&&) const&
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        [[nodiscard]] ExpValWrapper     SearchByCpyOrError(Pred&& pred) const&;
+        //! @copydoc SearchOrError(Pred&&) &
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        [[nodiscard]] ExpRefValWrapper  SearchByMutOrError(Pred&& pred) &;
+        //! @copydoc SearchOrError(Pred&&) &&
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        [[nodiscard]] ExpValWrapper     SearchByMovOrError(Pred&& pred) &&;
+        //! @copydoc SearchOrError(Pred&&) const&
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        [[nodiscard]] ExpCRefValWrapper SearchByRefOrError(Pred&& pred) const&;
 
         //! @}
 #pragma endregion
 
+
+
+#pragma region HOF
+        //! @{
+        //! @name HOF methods
+        //! Explicit HOF of the parameterized methods, designed to replace `std::bind_back`/lambdas in monads
+        //! (`and_then`/`transform` chains). They are implemented as lambdas so the compiler will deduce the given
+        //! overload at the call site.
+        //! @note Some values are captured by ref, so the backing storage must outlive the returned HOF.
+
+        //! @hof{Get}
+        static constexpr auto H_Get(KeyView key);
+
+        //! @hof{GetOrError}
+        static constexpr auto H_GetOrError(KeyView key);
+
+        //! @hof{Find}
+        static constexpr auto H_Find(KeysView keys);
+
+        //! @hof{FindOrError}
+        static constexpr auto H_FindOrError(KeysView keys);
+
+        //! @hof{Search}
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        static constexpr auto H_Search(Pred&& pred);
+
+        //! @hof{SearchOrError}
+        template<class Pred = PredicatePointer> requires std::predicate<Pred, Json>
+        static constexpr auto H_SearchOrError(Pred&& pred);
+
+        //! @}
+#pragma endregion
 
 #pragma region Modify Functions
         //! @{
@@ -293,6 +429,25 @@ namespace Thoth::NJson {
         Json Patch(const Json& patch) &&;
 
         //! @}
+#pragma endregion
+
+
+#pragma region Parse
+
+        //! @brief Tries to parse the Json from a string.
+        //! @details Requires only one parameter so it's convenient to monads. Calls ParseText with default parameters.
+        //! @param input the text to parse.
+        //! @return A Json if the parse success, ThothError otherwise.
+        static std::expected<Json, ThothError> Parse(std::string_view input);
+
+
+        //! @copybrief Parse
+        //! @param input the text to parse.
+        //! @param copyData copy the input to an internal buffer if true, keeps a reference otherwise.
+        //! @param checkFinal ensure that there is only space chars after the end of the json.
+        //! @return A Json if the parse success, ThothError otherwise.
+        static std::expected<Json, ThothError> ParseText(std::string_view input, bool copyData = true, bool checkFinal = true);
+
 #pragma endregion
 
 

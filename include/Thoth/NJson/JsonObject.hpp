@@ -87,22 +87,22 @@ namespace Thoth::NJson {
         //! @brief same as @ref SetIfAbsent(JsonPairRef) "SetIfAbsent(JsonPairRef p)".
         bool SetIfAbsent(JsonObjKeyRef key, Json&& val);
 
-        //! @brief Get the reference of a key but don't create if it not exists.
-        //! @param key The key.
-        //! @return JsonVal* if the key exists, std::nullopt otherwise.
-        OptRefValWrapper Get(JsonObjKeyRef key);
-        //! @brief Get the reference of a key but don't create if it not exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, std::nullopt otherwise.
-        [[nodiscard]] OptCRefValWrapper Get(JsonObjKeyRef key) const;
-        //! @brief Copy of a value if it exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, std::nullopt otherwise.
-        [[nodiscard]] OptValWrapper GetCopy(JsonObjKeyRef key) const;
-        //! @brief Copy of a value if it exists.
-        //! @param key The key.
-        //! @return const JsonVal* if the key exists, std::nullopt otherwise.
-        OptValWrapper GetAndMove(JsonObjKeyRef key) &&;
+        //! @brief Get the mutable reference of a key but don't create if it don't exists.
+        [[nodiscard]] OptRefValWrapper  Get(JsonObjKeyRef key) &;
+        //! @brief Get the value of a key but don't create if it don't exists.
+        [[nodiscard]] OptValWrapper     Get(JsonObjKeyRef key) &&;
+        //! @brief Get the reference of a key but don't create if it don't exists.
+        [[nodiscard]] OptCRefValWrapper Get(JsonObjKeyRef key) const&;
+
+
+        //! @copydoc Get(JsonObjKeyRef) const&.
+        [[nodiscard]] OptValWrapper     GetCpy(JsonObjKeyRef key) const&;
+        //! @copydoc Get(JsonObjKeyRef) &.
+        [[nodiscard]] OptRefValWrapper  GetMut(JsonObjKeyRef key) &;
+        //! @copydoc Get(JsonObjKeyRef) &&.
+        [[nodiscard]] OptValWrapper     GetMov(JsonObjKeyRef key) &&;
+        //! @copydoc Get(JsonObjKeyRef) const&.
+        [[nodiscard]] OptCRefValWrapper GetRef(JsonObjKeyRef key) const&;
 
 
 

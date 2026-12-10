@@ -49,7 +49,7 @@ std::expected<void, Thoth::ThothError> MakeRequest() {
 
                 .transform(&NHttp::Response<>::MoveBody)
                 .and_then(extractJson)
-                .and_then(std::bind_back(&Json::FindAndMoveOrError, contentKeys))
+                .and_then(NJson::Json::H_FindOrError(contentKeys))
                 .and_then(&Json::EnsureMovOrError<NJson::Array>)
 
                 .transform(printAlbums);

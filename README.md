@@ -138,7 +138,7 @@ std::expected<std::vector<Json>, Thoth::ThothError> GetMembers(size_t id) {
             .and_then(&NHttp::Response<>::AsJson<>)
 
             // selecting "members" in the first object
-            .and_then(std::bind_back(&Json::GetAndMoveOrError, "members"))
+            .and_then(Json::H_GetMovOrError("members"))
 
             // making sure that it's an array
             .and_then(&Json::EnsureMovOrError<NJson::Array>);
@@ -163,7 +163,7 @@ Thoth::Utils::SyncTask<std::expected<std::vector<Json>, Thoth::ThothError>> Asyn
         auto response{ co_await NHttp::Client::AsyncSend(std::move(request), { .ioLoop = &loop }) };
         Json json{ co_await Await(response.AsJson()) };
 
-        auto members{ co_await Await(std::move(json).GetAndMoveOrError("members")) };
+        auto members{ co_await Await(std::move(json).GetMovOrError("members")) };
 
         co_return co_await Await(std::move(members).EnsureMovOrError<NJson::Array>());
     } catch (const Thoth::ThothError& err) {

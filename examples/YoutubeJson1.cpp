@@ -104,7 +104,7 @@ std::expected<void, Thoth::ThothError> PrintInfo(std::string_view id) {
                 .and_then(processRequest)
                 .and_then(&NHttp::PostResponse::AsJson<>)
 
-                .and_then(std::bind_back(&Json::FindAndMoveOrError, musicTabKeys))
+                .and_then(Json::H_FindOrError(musicTabKeys))
                 .transform(printCollections);
 }
 
